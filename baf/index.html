@@ -401,6 +401,16 @@ body{display:block;padding:0!important}
 .pad b{font-size:19px}
 .pad svg{width:38px;height:38px;right:9px;top:10px}
 .pad .led{left:10px;top:10px;width:7px;height:7px}
+/* ---- portada: último lanzamiento debajo de la radio ---- */
+.rel{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;margin:22px 0 0;padding:12px;border-radius:6px;background:#030303;box-shadow:inset 0 0 0 2px #232323,0 1px 0 #2a2a2a;color:#fff;text-decoration:none}
+.rel .cv{width:88px;height:88px;border-radius:3px;position:relative;overflow:hidden;background:#e00}
+.rel .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rel .rt{display:grid;gap:6px;min-width:0}
+.rel small{font-size:10px;letter-spacing:.14em;color:#ffcf1f;font-family:Silk,monospace}
+.rel b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;text-transform:uppercase}
+.rel .mt{font-size:10px;letter-spacing:.1em;color:#8a8a86}
+.rel .bt{justify-self:start;font-size:10px;letter-spacing:.08em;padding:5px 9px;border-radius:10px;background:#fff;color:var(--ink);margin-top:2px}
+.rel:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
 <div class="phone"><div class="scr">
   <section class="hero">
@@ -412,6 +422,7 @@ body{display:block;padding:0!important}
       <div class="hc"><button class="cb play" id="hplay" aria-label="Reproducir la radio"><svg viewBox="0 0 24 24"><path id="hpi" d="M7 4v16l13-8z"/></svg></button><span class="lb">RADIO</span></div>
       <div class="hc"><button class="knob sm" id="hvol" data-k="vol" aria-label="Volumen de la radio" role="slider" aria-valuemin="0" aria-valuemax="100"></button><span class="lb" data-l="vol">VOL 80</span></div>
     </div>
+    <a class="rel" href="https://open.spotify.com/album/5ed8mI69jkMGGkWa9tMIru" target="_blank" rel="noopener" aria-label="Último lanzamiento: 1114, escuchar en Spotify"><span class="cv"><img src="img/1114.webp" alt="Tapa de 1114"></span><span class="rt"><small>NUEVO · SINGLE</small><b>1114</b><span class="mt">BUENOS AIRES FRONT · 2026</span><span class="bt">▶ ESCUCHAR EN SPOTIFY ↗</span></span></a>
   </section>
   <nav class="grid pads" id="pads" aria-label="Secciones">
     <div class="mode"><span id="mb" class="on">BUTTON</span><button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Modo PLAY: tocar los pads como instrumento"><span class="cap" aria-hidden="true"></span></button><span id="mp">PLAY</span><i class="mled" aria-hidden="true"></i></div>
