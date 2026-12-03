@@ -411,6 +411,19 @@ body{display:block;padding:0!important}
 .rel .mt{font-size:10px;letter-spacing:.1em;color:#8a8a86}
 .rel .bt{justify-self:start;font-size:10px;letter-spacing:.08em;padding:5px 9px;border-radius:10px;background:#fff;color:var(--ink);margin-top:2px}
 .rel:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* ---- Música: videos 9:16 en loop + ficha Links ---- */
+.msl .vid{height:auto;width:68%;aspect-ratio:9/16}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mlk{color:var(--ink);text-decoration:none}
+.mlk .lkb{--pc:var(--grn);position:relative;width:68%;aspect-ratio:9/16;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;
+ background:radial-gradient(130% 100% at 30% 15%,color-mix(in srgb,var(--pc) 62%,#fff),var(--pc) 48%,color-mix(in srgb,var(--pc) 78%,#000));
+ box-shadow:0 6px 0 color-mix(in srgb,var(--pc) 40%,#000),0 12px 18px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.4)}
+.mlk .lkb::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.4px) 0 0/5px 5px}
+.mlk .lkb .led{position:absolute;left:14px;top:14px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.9)}
+.mlk .lkb svg{position:absolute;left:50%;top:38%;width:110px;height:110px;margin:-55px 0 0 -55px;stroke:var(--ink)}
+.mlk .lkb b{position:relative;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1;text-transform:uppercase}
+.mlk:active .lkb{transform:translateY(5px)}
+.mlk:focus-visible{outline:3px solid #fff;outline-offset:4px}
 </style>
 <div class="phone"><div class="scr">
   <section class="hero">
@@ -530,7 +543,7 @@ body{display:block;padding:0!important}
   <section class="mv" id="mv" hidden>
     <div class="rv-top"><a class="back" href="#inicio">← INICIO</a><span class="rtr"><span>MÚSICA</span><button class="rdot" type="button" aria-label="Encender la radio"><i></i>RADIO</button></span></div>
     <div class="mcar" id="mcar" aria-label="Temas: deslizá de costado"></div>
-    <div class="tlh"><span>TEMAS · MÚSICA</span><span>15</span></div>
+    <div class="tlh"><span>TEMAS · MÚSICA</span><span>04</span></div>
     <ol class="tl" id="mtl"></ol>
   </section>
   <div class="foot"><span class="plate">Hecho en Buenos Aires · 2026</span></div>
@@ -604,7 +617,7 @@ requestAnimationFrame(draw);
 /* navegación inicio / radio */
 const scr=document.querySelector(".scr"),home=[...document.querySelectorAll(".hero,.grid,.tools")];
 /* ---- Música: 15 temas (datos de ejemplo, completar) ---- */
-const MUS=Array.from({length:15},(_,i)=>({t:"Tema "+String(i+1).padStart(2,"0"),meta:"AÑO · ÁLBUM",txt:"Texto del tema: dos o tres líneas sobre cómo se hizo, con qué equipos o de qué trata. Se completa con la data.",where:"SPOTIFY",url:"#",video:"",preview:""}));
+const MUS=Array.from({length:4},(_,i)=>({t:"Tema "+String(i+1).padStart(2,"0"),meta:"AÑO · ÁLBUM",txt:"Texto del tema: dos o tres líneas sobre cómo se hizo, con qué equipos o de qué trata. Se completa con la data.",where:"SPOTIFY",url:"#",video:"vid/m"+String(i+1).padStart(2,"0")+".mp4",preview:""}));
 Object.assign(MUS[0],{t:"Perseverance",url:"https://open.spotify.com/track/4Fl5rrGWGAbkVK8rKFDXfy",meta:"MOB DAYS",txt:"Es el movil de la Nasa enviado a marte en 2020, una alusión a la literal perseverancia, en el marco del disco Mob Days es la perseverancia de las madres de los delicuentes, que aunque sean asesinos jamás los abandonan."});
 Object.assign(MUS[1],{t:"Drugstore",url:"https://open.spotify.com/track/3K2gigP5Y9nQVJwi3blri5",txt:"Fui feliz en un viaje a Mar del plata, sacamos muchas fotos. al volver hice un libro de fotos,que aún no publiqué, y llega un qr con esta canción para ver las fotos mientras suenan"});
 Object.assign(MUS[2],{t:"Zwi Migdal",txt:"ZWI MIGDAL fue una organización argentina de trata de personas. La canción habla de los viajes desde europa del este hasta la llegada a Buenos Aires a la zona de barracas y Avellaneda con la inevitable y terrible captura de almas inocentes"});
@@ -612,10 +625,10 @@ const PREV_S=10,MC=[["#01d6f4","#f5d802"],["#f5d802","#1fd67a"],["#1fd67a","#01d
 const IP="M7 4v16l13-8z",IS="M6 6h12v12H6z";
 const mcar=$("mcar"),mtl=$("mtl"),k2=i=>String(i+1).padStart(2,"0");
 const mw=()=>Math.max(1,mcar.firstElementChild?mcar.firstElementChild.offsetWidth:mcar.clientWidth);
-mcar.innerHTML=MUS.map((m,i)=>`<article class="msl mc" aria-label="${k2(i)} de 15: ${m.t}" style="--c1:${MC[i%4][0]};--c2:${MC[i%4][1]};--pd:${PREV_S}s">
- <div class="vid"><div class="fx" style="animation-delay:-${i*.7}s"></div><span class="tag"><b></b>VIDEO LOOP</span><span class="num">${k2(i)}/15</span>
+mcar.innerHTML=MUS.map((m,i)=>`<article class="msl mc" aria-label="${k2(i)} de ${MUS.length}: ${m.t}" style="--c1:${MC[i%4][0]};--c2:${MC[i%4][1]};--pd:${PREV_S}s">
+ <div class="vid">${m.video?`<video src="${m.video}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>`:`<div class="fx" style="animation-delay:-${i*.7}s"></div>`}<span class="tag"><b></b>VIDEO LOOP</span><span class="num">${k2(i)}/${k2(MUS.length-1)}</span>
   <button class="pv" type="button" aria-label="Escuchar unos segundos de ${m.t}"><i></i><svg viewBox="0 0 24 24"><path d="${IP}"/></svg></button><span class="prog"></span></div>
- <b>${m.t}</b><span class="mm">${m.meta}</span><p>${m.txt}</p><div class="mr"><a href="${m.url}" target="_blank" rel="noopener">${m.where} ↗</a></div></article>`).join("");
+ <b>${m.t}</b><span class="mm">${m.meta}</span><p>${m.txt}</p><div class="mr"><a href="${m.url}" target="_blank" rel="noopener">${m.where} ↗</a></div></article>`).join("")+`<a class="msl mlk" href="#links" aria-label="Ir a Links"><span class="lkb"><i class="led"></i><svg viewBox="0 0 100 100" fill="none" stroke-width="6" stroke-linecap="round"><path d="M42 58l16-16"/><path d="M48 30l8-8a15 15 0 0 1 22 22l-8 8"/><path d="M52 70l-8 8a15 15 0 0 1-22-22l8-8"/></svg><b>Links</b></span><b>Links</b><span class="mm">SPOTIFY · YOUTUBE · SOUNDCLOUD · INSTAGRAM</span><p>Todo lo demás de Buenos Aires Front, en un solo lugar.</p></a>`;
 mtl.innerHTML=MUS.map((m,i)=>`<li><button type="button"><span class="i">${k2(i)}</span><span>${m.t}</span><span class="w">${m.where}</span></button></li>`).join("");
 let mix=0;const mui=()=>[...mtl.children].forEach((li,i)=>li.firstChild.classList.toggle("on",i===mix));
 [...mtl.children].forEach((li,i)=>li.firstChild.onclick=()=>{mcar.scrollTo({left:i*mw(),behavior:"smooth"});scr.scrollTo({top:0,behavior:"smooth"})});
@@ -627,7 +640,7 @@ mcar.addEventListener("scroll",()=>{const i=Math.round(mcar.scrollLeft/mw());if(
 document.querySelectorAll(".rdot").forEach(b=>b.onclick=()=>power());
 setInterval(()=>{const on=playing||!!tuning;document.querySelectorAll(".rdot").forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",(on?"Apagar":"Encender")+" la radio")})},150);
 document.querySelectorAll('.mc .mr a[href="#"]').forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
-function route(){const r=location.hash==="#radio",gr=location.hash==="#gear",lk=location.hash==="#links",mu=location.hash==="#musica";home.forEach(e=>e.hidden=r||gr||lk||mu);$("rv").hidden=!r;$("gv").hidden=!gr;$("lv").hidden=!lk;$("mv").hidden=!mu;scr.classList.toggle("is-radio",r);scr.classList.toggle("is-gear",gr);scr.classList.toggle("is-links",lk);scr.classList.toggle("is-musica",mu);if(!mu)pvStop();scr.scrollTop=0}
+function route(){const r=location.hash==="#radio",gr=location.hash==="#gear",lk=location.hash==="#links",mu=location.hash==="#musica";home.forEach(e=>e.hidden=r||gr||lk||mu);$("rv").hidden=!r;$("gv").hidden=!gr;$("lv").hidden=!lk;$("mv").hidden=!mu;scr.classList.toggle("is-radio",r);scr.classList.toggle("is-gear",gr);scr.classList.toggle("is-links",lk);scr.classList.toggle("is-musica",mu);if(!mu)pvStop();document.querySelectorAll(".mc video").forEach(v=>{if(mu)v.play().catch(()=>{});else v.pause()});scr.scrollTop=0}
 addEventListener("hashchange",route);
 /* ---- portada: pads que suenan + pantalla OLED ---- */
 const ac=()=>{graph();if(ctx&&ctx.state==="suspended")ctx.resume();return ctx};
