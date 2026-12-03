@@ -327,7 +327,7 @@ body{margin:0;background:var(--bg);font-family:JBM,ui-monospace,monospace;color:
 .pv:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .mc.on .pv i{background:var(--mag);box-shadow:0 0 6px 1px rgba(245,0,127,.9)}
 .prog{position:absolute;left:0;bottom:0;height:4px;width:0;background:#ffcf1f;box-shadow:0 0 8px rgba(255,207,31,.8);z-index:1}
-.mc.on .prog{animation:prog var(--pd,10s) linear forwards}
+.mc.on .prog{animation:none}
 @keyframes prog{to{width:100%}}
 .mc .ti{font-family:Anton,Impact,sans-serif;font-size:20px;line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
 .mc.big .ti{font-size:28px}
@@ -655,21 +655,26 @@ Object.assign(MUS[0],{t:"Perseverance",url:"https://open.spotify.com/track/4Fl5r
 Object.assign(MUS[1],{t:"Drugstore",meta:"2024",url:"https://open.spotify.com/track/3K2gigP5Y9nQVJwi3blri5",txt:"Fui feliz en un viaje a Mar del Plata, sacamos muchas fotos. Al volver hice un libro de fotos, que aún no publiqué, y lleva un QR con esta canción para ver las fotos mientras suenan"});
 Object.assign(MUS[3],{t:"Guille",url:"https://open.spotify.com/track/76FkkPL4drsWFotpysqG1D",meta:"2026",txt:"Miles de guilles se pierden haciendo mandados para los más grandes, el asfalto los cuece a fuego lento como si el diablo les lamiese los pies."});
 Object.assign(MUS[2],{t:"Zwi Migdal",url:"https://open.spotify.com/track/7dowWZTyH6b3LC28IbohB9",meta:"VILLA METROPOLI · 2024",txt:"ZWI MIGDAL fue una organización argentina de trata de personas. La canción habla de los viajes desde Europa del Este hasta la llegada a Buenos Aires, a la zona de Barracas y Avellaneda con la inevitable y terrible captura de almas inocentes"});
+["pv/perseverance.mp3","pv/drugstore.mp3","pv/zwi-migdal.mp3","pv/guille.mp3"].forEach((f,i)=>{if(MUS[i])MUS[i].preview=f});
 const PREV_S=10,MC=[["#01d6f4","#f5d802"],["#f5d802","#1fd67a"],["#1fd67a","#01d6f4"],["#f5007f","#01d6f4"]];
 const IP="M7 4v16l13-8z",IS="M6 6h12v12H6z";
 const mcar=$("mcar"),mtl=$("mtl"),k2=i=>String(i+1).padStart(2,"0");
 const mw=()=>Math.max(1,mcar.firstElementChild?mcar.firstElementChild.offsetWidth:mcar.clientWidth);
 mcar.innerHTML=MUS.map((m,i)=>`<article class="msl mc" aria-label="${k2(i)} de ${MUS.length}: ${m.t}" style="--c1:${MC[i%4][0]};--c2:${MC[i%4][1]};--pd:${PREV_S}s">
  <div class="vid">${m.video?`<video src="${m.video}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>`:`<div class="fx" style="animation-delay:-${i*.7}s"></div>`}<span class="tag"><b></b>VIDEO LOOP</span><span class="num">${k2(i)}/${k2(MUS.length-1)}</span>
-  <button class="pv" type="button" aria-label="Escuchar unos segundos de ${m.t}"><i></i><svg viewBox="0 0 24 24"><path d="${IP}"/></svg></button><span class="prog"></span></div>
+  <button class="pv" type="button" aria-label="Escuchar un fragmento de ${m.t}"><i></i><svg viewBox="0 0 24 24"><path d="${IP}"/></svg></button><span class="prog"></span></div>
  <b>${m.t}</b><span class="mm">${m.meta}</span><p>${m.txt}</p><div class="mr"><a href="${m.url}" target="_blank" rel="noopener">${m.where} ↗</a></div></article>`).join("")+`<a class="msl mlk" href="#links" aria-label="Ir a Links"><span class="lkb"><i class="led"></i><svg viewBox="0 0 100 100" fill="none" stroke-width="6" stroke-linecap="round"><path d="M42 58l16-16"/><path d="M48 30l8-8a15 15 0 0 1 22 22l-8 8"/><path d="M52 70l-8 8a15 15 0 0 1-22-22l8-8"/></svg><b>Links</b></span><b>Links</b><span class="mm">SPOTIFY · YOUTUBE · SOUNDCLOUD · INSTAGRAM</span><p>Todo lo demás de Buenos Aires Front, en un solo lugar.</p></a>`;
 mtl.innerHTML=MUS.map((m,i)=>`<li><button type="button"><span class="i">${k2(i)}</span><span>${m.t}</span><span class="w">${m.where}</span></button></li>`).join("");
 let mix=0;const mui=()=>[...mtl.children].forEach((li,i)=>li.firstChild.classList.toggle("on",i===mix));
 [...mtl.children].forEach((li,i)=>li.firstChild.onclick=()=>{mcar.scrollTo({left:i*mw(),behavior:"smooth"});scr.scrollTo({top:0,behavior:"smooth"})});
-let pvOn=null,pvT;
-const pvStop=()=>{if(!pvOn)return;pvOn.classList.remove("on");pvOn.querySelector(".pv path").setAttribute("d",IP);pvOn=null;clearTimeout(pvT)};
-document.querySelectorAll(".mc").forEach(c=>c.querySelector(".pv").onclick=()=>{const was=pvOn===c;pvStop();if(was)return;
- void c.offsetWidth;c.classList.add("on");c.querySelector(".pv path").setAttribute("d",IS);pvOn=c;pvT=setTimeout(pvStop,PREV_S*1000)});
+/* previo: el fragmento de cada tema; la barra amarilla sigue al audio y la radio se calla mientras suena */
+let pvOn=null,pvT;const pva=new Audio();pva.preload="none";
+const pvBar=()=>{if(!pvOn)return;const b=pvOn.querySelector(".prog");b.style.width=(pva.duration?pva.currentTime/pva.duration*100:0)+"%";pvT=requestAnimationFrame(pvBar)};
+const pvStop=()=>{if(!pvOn)return;pva.pause();cancelAnimationFrame(pvT);const b=pvOn.querySelector(".prog");b.style.width="0";pvOn.classList.remove("on");pvOn.querySelector(".pv path").setAttribute("d",IP);pvOn=null};
+pva.addEventListener("ended",pvStop);pva.addEventListener("error",pvStop);
+document.querySelectorAll(".mc").forEach((c,i)=>c.querySelector(".pv").onclick=()=>{const was=pvOn===c;pvStop();if(was||!MUS[i]||!MUS[i].preview)return;
+ if(playing||tuning)try{off()}catch(e){}
+ pva.src=MUS[i].preview;pva.currentTime=0;c.classList.add("on","pva");c.querySelector(".pv path").setAttribute("d",IS);pvOn=c;pva.play().then(pvBar).catch(pvStop)});
 mcar.addEventListener("scroll",()=>{const i=Math.round(mcar.scrollLeft/mw());if(i!==mix){mix=i;mui();pvStop()}},{passive:true});mui();
 document.querySelectorAll(".rdot").forEach(b=>b.onclick=()=>power());
 setInterval(()=>{const on=playing||!!tuning;document.querySelectorAll(".rdot").forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",(on?"Apagar":"Encender")+" la radio")})},150);
