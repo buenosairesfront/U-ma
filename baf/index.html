@@ -454,6 +454,11 @@ body{display:block;padding:0!important}
 .mv .msl .mm{font-family:"IBM Plex Mono",JBM,monospace;font-weight:600;letter-spacing:.12em}
 .mv,.mv .msl p,.mv .msl .mm,.mv .tl button,.mv .tlh,.mv .rv-top,.scr.is-musica .foot{text-shadow:0 1px 1px rgba(90,0,40,.22)}
 .mv .tl .on{text-shadow:none}
+
+/* ---- Música: tarjeta Links con el logo de Buenos Aires Front ---- */
+.mlk .lkb .lkl{position:absolute;left:50%;top:42%;width:84%;height:auto;transform:translate(-50%,-50%) rotate(-5deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));pointer-events:none}
+.mlk .lkb .lkf{position:relative;display:flex;align-items:center;gap:10px}
+.mlk .lkb .lkf svg{position:static;width:38px;height:38px;margin:0;flex:none}
 </style>
 <div class="phone"><div class="scr">
   <section class="hero">
@@ -663,7 +668,7 @@ const mw=()=>Math.max(1,mcar.firstElementChild?mcar.firstElementChild.offsetWidt
 mcar.innerHTML=MUS.map((m,i)=>`<article class="msl mc" aria-label="${k2(i)} de ${MUS.length}: ${m.t}" style="--c1:${MC[i%4][0]};--c2:${MC[i%4][1]};--pd:${PREV_S}s">
  <div class="vid">${m.video?`<video src="${m.video}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>`:`<div class="fx" style="animation-delay:-${i*.7}s"></div>`}<span class="tag"><b></b>VIDEO LOOP</span><span class="num">${k2(i)}/${k2(MUS.length-1)}</span>
   <button class="pv" type="button" aria-label="Escuchar un fragmento de ${m.t}"><i></i><svg viewBox="0 0 24 24"><path d="${IP}"/></svg></button><span class="prog"></span></div>
- <b>${m.t}</b><span class="mm">${m.meta}</span><p>${m.txt}</p><div class="mr"><a href="${m.url}" target="_blank" rel="noopener">${m.where} ↗</a></div></article>`).join("")+`<a class="msl mlk" href="#links" aria-label="Ir a Links"><span class="lkb"><i class="led"></i><svg viewBox="0 0 100 100" fill="none" stroke-width="6" stroke-linecap="round"><path d="M42 58l16-16"/><path d="M48 30l8-8a15 15 0 0 1 22 22l-8 8"/><path d="M52 70l-8 8a15 15 0 0 1-22-22l8-8"/></svg><b>Links</b></span><b>Links</b><span class="mm">SPOTIFY · YOUTUBE · SOUNDCLOUD · INSTAGRAM</span><p>Todo lo demás de Buenos Aires Front, en un solo lugar.</p></a>`;
+ <b>${m.t}</b><span class="mm">${m.meta}</span><p>${m.txt}</p><div class="mr"><a href="${m.url}" target="_blank" rel="noopener">${m.where} ↗</a></div></article>`).join("")+`<a class="msl mlk" href="#links" aria-label="Ir a Links"><span class="lkb"><i class="led"></i><img class="lkl" src="img/baf-logo.webp" alt="Buenos Aires Front" draggable="false"><span class="lkf"><svg viewBox="0 0 100 100" fill="none" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M42 58l16-16"/><path d="M48 30l8-8a15 15 0 0 1 22 22l-8 8"/><path d="M52 70l-8 8a15 15 0 0 1-22-22l8-8"/></svg><b>Links</b></span></span><b>Links</b><span class="mm">SPOTIFY · YOUTUBE · SOUNDCLOUD · INSTAGRAM</span><p>Todo lo demás de Buenos Aires Front, en un solo lugar.</p></a>`;
 mtl.innerHTML=MUS.map((m,i)=>`<li><button type="button"><span class="i">${k2(i)}</span><span>${m.t}</span><span class="w">${m.where}</span></button></li>`).join("");
 let mix=0;const mui=()=>[...mtl.children].forEach((li,i)=>li.firstChild.classList.toggle("on",i===mix));
 [...mtl.children].forEach((li,i)=>li.firstChild.onclick=()=>{mcar.scrollTo({left:i*mw(),behavior:"smooth"});scr.scrollTo({top:0,behavior:"smooth"})});
