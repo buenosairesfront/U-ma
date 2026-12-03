@@ -61,6 +61,7 @@ const TR={
 "Patches y procesos":["Patches and process","Patches und Prozesse","パッチと制作過程","音色与过程","पैच और प्रोसेस"],
 "Bocetos y experimentos":["Sketches and experiments","Skizzen und Experimente","スケッチと実験","草稿与实验","स्केच और प्रयोग"],
 "Procesos, videos y novedades":["Process, videos and news","Prozesse, Videos und Neuigkeiten","制作過程、動画、お知らせ","过程、视频和动态","प्रोसेस, वीडियो और ख़बरें"],
+"Colaboraciones y consultas":["Collaborations and inquiries","Kooperationen und Anfragen","コラボとお問い合わせ","合作与咨询","सहयोग और पूछताछ"],
 /* ---------- U-MA ---------- */
 "INSTRUMENTOS DIY":["DIY INSTRUMENTS","DIY-INSTRUMENTE","DIY楽器","DIY 乐器","DIY इंस्ट्रूमेंट"],
 "Instrumentos y herramientas para hacer música.":["Instruments and tools for making music.","Instrumente und Werkzeuge zum Musikmachen.","音楽を作るための楽器とツール。","用来做音乐的乐器和工具。","संगीत बनाने के लिए इंस्ट्रूमेंट और टूल।"],
