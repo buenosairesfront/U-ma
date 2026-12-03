@@ -459,6 +459,12 @@ body{display:block;padding:0!important}
 .mlk .lkb .lkl{position:absolute;left:50%;top:42%;width:84%;height:auto;transform:translate(-50%,-50%) rotate(-5deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));pointer-events:none}
 .mlk .lkb .lkf{position:relative;display:flex;align-items:center;gap:10px}
 .mlk .lkb .lkf svg{position:static;width:38px;height:38px;margin:0;flex:none}
+
+/* ---- radio: power a la derecha y más grande ---- */
+.ky.pwr{width:44px;height:30px;border-radius:4px}
+.ky.pwr svg{width:13px;height:13px}
+.ky.pwr .ld{left:5px;top:5px;width:4px;height:4px}
+.kc.pk .prende{top:-17px}
 </style>
 <div class="phone"><div class="scr">
   <section class="hero">
@@ -548,10 +554,10 @@ body{display:block;padding:0!important}
           <div class="kw"><span class="kn"><button class="knob" id="kcut" data-k="cut" aria-label="Cutoff del filtro" role="slider" aria-valuemin="0" aria-valuemax="100"></button></span><span class="klbl" id="lcut" data-l="cut">CUT 100</span></div>
           <div class="kw"><span class="kn"><button class="knob" id="kdial" aria-label="Dial de sintonía" role="slider" aria-valuemin="87.5" aria-valuemax="108"></button></span><span class="klbl">Tuning</span></div>
           <i class="sep" aria-hidden="true"></i>
-          <div class="kc pk"><span class="prende" id="prende" aria-hidden="true">ON</span><button class="ky dk pwr" id="play" aria-label="Reproducir"><i class="ld"></i><svg viewBox="0 0 24 24"><path id="pi" d="M7 4v16l13-8z"/></svg></button><span class="lab">Power</span></div>
+          <div class="kc"><button class="ky dk scan" id="scan" aria-label="Scan: buscar otra estación"><i class="ld"></i><svg viewBox="0 0 24 24"><path d="M3 11h4l2-5 3 12 3-9 2 2h4v2h-5l-1-1-3 9-3-12-1 3H3z"/></svg></button><span class="lab">Scan</span></div>
           <div class="kc"><button class="ky" id="prev" aria-label="Estación anterior"><svg viewBox="0 0 24 24"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button><span class="lab">Down</span></div>
           <div class="kc"><button class="ky" id="next" aria-label="Estación siguiente"><svg viewBox="0 0 24 24"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button><span class="lab">Up</span></div>
-          <div class="kc"><button class="ky dk scan" id="scan" aria-label="Scan: buscar otra estación"><i class="ld"></i><svg viewBox="0 0 24 24"><path d="M3 11h4l2-5 3 12 3-9 2 2h4v2h-5l-1-1-3 9-3-12-1 3H3z"/></svg></button><span class="lab">Scan</span></div>
+          <div class="kc pk"><span class="prende" id="prende" aria-hidden="true">ON</span><button class="ky dk pwr" id="play" aria-label="Reproducir"><i class="ld"></i><svg viewBox="0 0 24 24"><path id="pi" d="M7 4v16l13-8z"/></svg></button><span class="lab">Power</span></div>
         </div>
       </div>
       <div class="dk-i"><a id="tw" href="#" target="_blank" rel="noopener">SPOTIFY ↗</a><span class="st" id="st"></span></div>
@@ -746,7 +752,7 @@ function arrive(i,tok,mode,skip){
   return startBreak(clipCount(),i,()=>{const t2={};tuning=t2;au.pause();T(mg&&mg.gain,0,.02);T(ng&&ng.gain,.3,.04);setTimeout(()=>{if(tuning===t2)arrive(i,t2,mode,true)},350)},0)}
  load(i);setDial(FQ[i]);$("st").textContent="Sintonizando…";
  const go=()=>{if(tuning!==tok)return;if(mode!=="gap"&&isFinite(au.duration))au.currentTime=au.duration*(.1+Math.random()*.5);
-  au.play().then(()=>{if(tuning!==tok)return;fails=0;tuning=false;playing=true;$("scan").classList.remove("on");T(mg&&mg.gain,1,.12);T(ng&&ng.gain,.022,.3);$("st").textContent="";ui()})
+  au.play().then(()=>{if(tuning!==tok)return;fails=0;tuning=false;playing=true;$("scan").classList.remove("on");T(mg&&mg.gain,1,.12);T(ng&&ng.gain,.002,.6);$("st").textContent="";ui()})
    .catch(e=>{if(tuning!==tok)return;if((e&&e.name==="NotAllowedError")||++fails>=TR.length){fails=0;on=false;tuning=false;$("scan").classList.remove("on");$("st").textContent="No se pudo sintonizar";ui()}else tune(i+1,"gap")})};
  au.addEventListener("loadedmetadata",go,{once:true});au.load()}
 function off(){if(brk>0){const n=brkNext;cancelBreak();load(n)}on=false;fails=0;tuning=false;au.pause();playing=false;T(ng&&ng.gain,0,.05);$("scan").classList.remove("on");ui()}
@@ -754,7 +760,7 @@ let tuned=false,on=false,fails=0;
 /* si un tema falla o se corta, pasa al siguiente: la radio solo se apaga con POWER */
 au.addEventListener("error",()=>{if(!on||held)return;if(brk>0)return endBreak();if(++fails>=TR.length){off();$("st").textContent="No se pudo sintonizar";return}tune(idx+1,"gap")});
 au.addEventListener("pause",()=>{if(on&&!tuning&&!au.ended&&playing)setTimeout(()=>{if(on&&!tuning&&au.paused&&!au.ended)au.play().catch(()=>{})},400)});
-function power(){if(playing||tuning)return off();if(!tuned){tuned=true;return tune(idx,"pick")}on=true;play();T(ng&&ng.gain,.022,.3)}
+function power(){if(playing||tuning)return off();if(!tuned){tuned=true;return tune(idx,"pick")}on=true;play();T(ng&&ng.gain,.002,.6)}
 $("play").onclick=power;$("hplay").onclick=power;
 $("prev").onclick=()=>{tuned=true;tune(idx-1,"step")};$("next").onclick=()=>{tuned=true;tune(idx+1,"step")};
 $("scan").onclick=()=>{tuned=true;tune(idx+1+Math.floor(Math.random()*(TR.length-1)),"scan")};
