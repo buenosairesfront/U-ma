@@ -465,13 +465,19 @@ body{display:block;padding:0!important}
 .ky.pwr svg{width:13px;height:13px}
 .ky.pwr .ld{left:5px;top:5px;width:4px;height:4px}
 .kc.pk .prende{top:-17px}
+
+/* ---- portada: luz de grabación al lado de "NUEVO · SINGLE" ---- */
+.rel small{display:flex;align-items:center;gap:7px}
+.rec{flex:none;width:7px;height:7px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 6px 2px rgba(255,42,42,.75);animation:recb 1.2s steps(1) infinite}
+@keyframes recb{50%{opacity:.15;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}}
 </style>
 <div class="phone"><div class="scr">
   <section class="hero">
     <h1 class="h1">Buenos Aires<br>Front</h1>
     <p class="claim">Máquinas y humanos haciendo música y sonidos.</p>
     <p class="tag">#musicaelectronica #diy #synth</p>
-    <a class="rel" href="https://open.spotify.com/album/5ed8mI69jkMGGkWa9tMIru" target="_blank" rel="noopener" aria-label="Último lanzamiento: 1114, escuchar en Spotify"><span class="cv"><img src="img/1114.webp" alt="Tapa de 1114"></span><span class="rt"><small>NUEVO · SINGLE</small><b>1114</b><span class="mt">BUENOS AIRES FRONT · 2026</span><span class="bt">▶ ESCUCHAR EN SPOTIFY ↗</span></span></a>
+    <a class="rel" href="https://open.spotify.com/album/5ed8mI69jkMGGkWa9tMIru" target="_blank" rel="noopener" aria-label="Último lanzamiento: 1114, escuchar en Spotify"><span class="cv"><img src="img/1114.webp" alt="Tapa de 1114"></span><span class="rt"><small><i class="rec" aria-hidden="true"></i>NUEVO · SINGLE</small><b>1114</b><span class="mt">BUENOS AIRES FRONT · 2026</span><span class="bt">▶ ESCUCHAR EN SPOTIFY ↗</span></span></a>
     <div class="orow">
       <a class="oled" href="#radio" aria-label="Pantalla de la radio: ir a la radio"><span class="ol" id="ol"><span>Radio BAF</span></span><span class="os" id="os">EST 01</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
       <div class="hc"><button class="cb play" id="hplay" aria-label="Reproducir la radio"><svg viewBox="0 0 24 24"><path id="hpi" d="M7 4v16l13-8z"/></svg></button><span class="lb">RADIO</span></div>
