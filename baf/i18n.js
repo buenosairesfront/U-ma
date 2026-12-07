@@ -93,6 +93,8 @@ const TR={
 "Cuerpo 3D":["3D body","3D-Körper","3Dボディ","3D 身体","3D शरीर"],
 "Mar generativo":["Generative sea","Generatives Meer","ジェネラティブな海","生成之海","जनरेटिव समुद्र"],
 "Batería":["Drums","Drums","ドラム","鼓","ड्रम"],
+"Voz":["Voice","Stimme","声","人声","आवाज़"],
+"Una mujer que habla y canta: dice palabras, las canta con melodías o lee en voz alta los poemas que escribe, mientras su cara mueve la boca con cada sílaba.":["A woman who speaks and sings: she says words, sings them as melodies or reads aloud the poems she writes, while her face moves its mouth with every syllable.", "Eine Frau, die spricht und singt: Sie sagt Wörter, singt sie als Melodien oder liest die Gedichte vor, die sie schreibt, während ihr Gesicht bei jeder Silbe den Mund bewegt.", "話して歌う女性：単語を話し、メロディーで歌い、自分で書いた詩を朗読する。顔は音節ごとに口を動かす。", "一个会说话也会唱歌的女人：她说出单词、用旋律唱出来，或朗读她写的诗，脸随每个音节动嘴。", "एक औरत जो बोलती और गाती है: शब्द बोलती है, उन्हें धुन में गाती है या अपनी लिखी कविताएँ पढ़ती है, और उसका चेहरा हर अक्षर के साथ होंठ हिलाता है।"],
 "Poesía":["Poetry","Poesie","詩","诗","कविता"],
 "Semillas":["Seeds","Samen","種","种子","बीज"],
 "Sinte modular web":["Web modular synth","Web-Modularsynth","Webモジュラーシンセ","网页模块合成器","वेब मॉड्यूलर सिंथ"],

@@ -113,6 +113,15 @@ NORNS = [
          "ja": "ひとりでに鳴る海：ヨット、クジラ、鳥が 3 つの声。波が音を選び、あなたは風を操る",
          "zh": "一片会自己演奏的海：帆船、鲸鱼和鸟是三个声部，海浪挑选音符，你来掌控风",
          "hi": "अपने आप बजता समंदर: नाव, व्हेल और चिड़िया तीन आवाज़ें हैं, लहरें सुर चुनती हैं और हवा आप चलाते हैं"}},
+    {"repo": "EMMA_Z", "name": "EMMA Z", "family": None, "thumb": "docs/poem.png",
+     "desc": {
+         "en": "a woman who speaks and sings: a real voice says words, sings them as melodies or reads the poems she writes, while her face moves its mouth",
+         "es": "una mujer que habla y canta: una voz real dice palabras, las canta con melodías o lee los poemas que escribe, mientras su cara mueve la boca",
+         "fr": "une femme qui parle et chante : une vraie voix dit des mots, les chante en mélodie ou lit les poèmes qu'elle écrit, pendant que son visage bouge la bouche",
+         "de": "eine Frau, die spricht und singt: eine echte Stimme sagt Wörter, singt sie als Melodie oder liest ihre eigenen Gedichte, während ihr Gesicht den Mund bewegt",
+         "ja": "話して歌う女性：本物の声が単語を話し、メロディーで歌い、自作の詩を朗読する。顔は口を動かす",
+         "zh": "会说话也会唱歌的女人：真实的人声说出单词、唱成旋律或朗读她写的诗，脸会随之动嘴",
+         "hi": "एक औरत जो बोलती और गाती है: असली आवाज़ शब्द बोलती है, उन्हें धुन में गाती है या अपनी कविताएँ पढ़ती है, और चेहरा होंठ हिलाता है"}},
     {"repo": "bixen", "name": "J. L. Bixen", "family": None, "github": False,
      "video": "https://www.youtube.com/watch?v=zJLjUnmk3z8",
      "desc": {
