@@ -113,7 +113,7 @@ NORNS = [
          "ja": "ひとりでに鳴る海：ヨット、クジラ、鳥が 3 つの声。波が音を選び、あなたは風を操る",
          "zh": "一片会自己演奏的海：帆船、鲸鱼和鸟是三个声部，海浪挑选音符，你来掌控风",
          "hi": "अपने आप बजता समंदर: नाव, व्हेल और चिड़िया तीन आवाज़ें हैं, लहरें सुर चुनती हैं और हवा आप चलाते हैं"}},
-    {"repo": "EMMA_Z", "name": "EMMA Z", "family": None, "thumb": "docs/poem.png",
+    {"repo": "emmaz", "name": "EMMA Z", "family": None, "thumb": "docs/poem.png",
      "desc": {
          "en": "a woman who speaks and sings: a real voice says words, sings them as melodies or reads the poems she writes, while her face moves its mouth",
          "es": "una mujer que habla y canta: una voz real dice palabras, las canta con melodías o lee los poemas que escribe, mientras su cara mueve la boca",
