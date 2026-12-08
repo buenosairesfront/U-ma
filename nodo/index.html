@@ -1,0 +1,946 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nodo a Nodo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: TouchDesigner-style workspace — fixed lesson rail + network editor stage (nodes, viewer, parameter panel). Dark by commitment: it mirrors TD's own UI. */
+:root{
+  color-scheme:dark;
+  --bg:#141519; --grid:#1d1f25; --panel:#1c1e24; --panel2:#24272f; --line:#30333c; --line2:#3c404b;
+  --fg:#e8e9ed; --dim:#a2a6b1; --faint:#6b707c;
+  --top:#a274e0; --chop:#5fbf6e; --sop:#4f97e3; --dat:#dd62b0; --mat:#dcc452; --comp:#9aa0ab;
+  --sel:#ffb53d; --expr:#5aa9ff; --bad:#ff6b5a;
+  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --f-body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--f-body);font-size:15px;line-height:1.55}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+code,kbd,pre{font-family:var(--f-mono)}
+
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding-block:22px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1}
+.brand span{font-size:12px;color:var(--dim)}
+.brand .dots{display:flex;gap:4px;margin-bottom:8px}
+.brand .dots i{width:14px;height:8px;border-radius:2px;display:block}
+.prog{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--dim)}
+.prog .bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--sel);width:0;transition:width .4s}
+nav{display:flex;flex-direction:column;gap:14px}
+.grp h4{margin:0 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.grp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.grp a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:5px;text-decoration:none;color:var(--dim);font-size:14px;line-height:1.25}
+.grp a:hover{background:var(--panel2);color:var(--fg)}
+.grp a.on{background:var(--panel2);color:var(--fg);box-shadow:inset 2px 0 0 var(--sel)}
+.grp .nb{flex:none;width:24px;height:18px;border-radius:3px;display:grid;place-items:center;font:600 11px var(--f-mono);color:#111;background:var(--c,var(--comp))}
+.grp .ck{margin-left:auto;color:var(--chop);font-size:12px;opacity:0}
+.grp a.done .ck{opacity:1}
+
+main{min-width:0;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+
+@media (max-width:880px){
+  .app{grid-template-columns:1fr}
+  aside{position:sticky;top:env(safe-area-inset-top,0px);height:auto;z-index:30;padding-block:10px;flex-direction:row;align-items:center;gap:14px;border-right:0;border-bottom:1px solid var(--line);padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--panel)}
+  .brand b{font-size:18px}.brand span,.brand .dots,.prog{display:none}
+  nav{flex-direction:row;gap:4px}
+  .grp{display:flex;gap:4px}.grp h4{display:none}
+  .grp ul{flex-direction:row;gap:4px}
+  .grp a{white-space:nowrap;padding:6px 8px}
+  .grp a .tt{display:none}
+  .grp a.on .tt{display:inline}
+}
+
+/* lesson header */
+.lhead{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.eyebrow{display:flex;gap:10px;align-items:center;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.pill{padding:2px 8px;border-radius:99px;border:1px solid var(--line2);font-size:11px}
+.pill.medio{border-color:var(--sel);color:var(--sel)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:700;font-size:18px;margin:0}
+.lead{font-size:17px;color:#cfd1d8;margin:0;max-width:68ch}
+.lead b,.prose b{color:var(--fg)}
+.prose{max-width:68ch;color:#cfd1d8;margin:0}
+.fam{font:600 12px var(--f-mono);padding:1px 5px;border-radius:3px;color:#111;white-space:nowrap}
+.fam.TOP{background:var(--top)}.fam.CHOP{background:var(--chop)}.fam.SOP{background:var(--sop)}.fam.DAT{background:var(--dat)}.fam.MAT{background:var(--mat)}.fam.COMP{background:var(--comp)}
+
+/* stage */
+.stage{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.netbar,.vbar{display:flex;gap:12px;align-items:center;padding:7px 12px;font:12px var(--f-mono);color:var(--dim);border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap}
+.netbar b,.vbar b{color:var(--fg);font-weight:600}
+.netbar .hint{margin-left:auto;color:var(--faint);font-family:var(--f-body)}
+.net-wrap{overflow-x:auto;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1.2px,transparent 1.2px);background-size:18px 18px}
+.net{position:relative;margin:0 auto}
+.wires{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.wires .w{fill:none;stroke-width:2.4}
+.wires .flow{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:2 14;animation:flow 1s linear infinite}
+.wires .ref{fill:none;stroke:var(--comp);stroke-width:1.3;stroke-dasharray:5 5;opacity:.85}
+.wires text{font:10px var(--f-mono);fill:var(--dim)}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.node{position:absolute;width:122px;border-radius:4px;background:#2a2d35;border:1px solid #474b56;cursor:pointer;padding:0;text-align:left;transition:transform .15s}
+.node:hover{transform:translateY(-1px)}
+.node .hd{height:20px;background:var(--fam);display:flex;align-items:center;justify-content:space-between;padding:0 6px;font:600 11px var(--f-mono);color:#121216;border-radius:3px 3px 0 0}
+.node .hd .fm{opacity:.6;font-size:9.5px}
+.node canvas{display:block;width:120px;height:68px;background:#000}
+.node .cap{position:absolute;left:0;top:100%;margin-top:3px;font:10.5px var(--f-mono);color:var(--dim);white-space:nowrap}
+.node.sel{outline:2px solid var(--sel);outline-offset:2px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 320px;border-top:1px solid var(--line)}
+.viewer{min-width:0;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.vwrap{background:#000;line-height:0}
+.vwrap canvas{display:block;width:100%}
+.tl{display:flex;align-items:center;gap:12px;padding:7px 12px;font:12px var(--f-mono);color:var(--dim);background:var(--panel2);border-top:1px solid var(--line)}
+.tl button{background:var(--panel);border:1px solid var(--line2);border-radius:4px;width:30px;height:24px;cursor:pointer;display:grid;place-items:center;font-size:11px}
+.tl .fr{color:var(--fg);font-variant-numeric:tabular-nums}
+.tl .sp{margin-left:auto}
+.params{min-width:0;padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px;max-height:520px;overflow-y:auto}
+.ph{display:flex;align-items:center;gap:8px;font:13px var(--f-mono)}
+.ph .chip{width:12px;height:12px;border-radius:2px;background:var(--fam)}
+.ph span:last-child{color:var(--dim);margin-left:auto;font-size:11px}
+.pdesc{margin:0;font-size:13.5px;color:var(--dim);line-height:1.5}
+.prow{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-top:1px solid var(--line)}
+.prow label{font:600 12.5px var(--f-mono);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.prow label code{font-weight:400;color:var(--expr);font-size:11px}
+.prow small{flex-basis:100%;font:12.5px var(--f-body);color:var(--faint)}
+.pc{display:flex;align-items:center;gap:10px}
+.pc output{font:12px var(--f-mono);min-width:42px;text-align:right;color:var(--fg);font-variant-numeric:tabular-nums;background:#111317;border:1px solid var(--line);padding:2px 6px;border-radius:3px}
+input[type=range]{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:20px;background:transparent;accent-color:var(--fam)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line2);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:2px;background:var(--fam,var(--sel));margin-top:-5px;border:0}
+input[type=range]::-moz-range-track{height:4px;background:var(--line2);border-radius:2px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:2px;background:var(--fam,var(--sel));border:0}
+select{background:#111317;border:1px solid var(--line2);border-radius:4px;padding:5px 8px;width:100%}
+.tog,.pulse{background:#111317;border:1px solid var(--line2);border-radius:4px;padding:4px 12px;cursor:pointer;font:12px var(--f-mono)}
+.tog[aria-pressed=true]{background:var(--fam);color:#111;border-color:transparent}
+.pulse:active{background:var(--sel);color:#111}
+.pnone{font-size:13px;color:var(--faint);margin:0}
+@media (max-width:820px){.split{grid-template-columns:1fr}.viewer{border-right:0;border-bottom:1px solid var(--line)}.params{max-height:none}}
+
+/* content blocks */
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line);color:#cfd1d8}
+.steps li::before{content:counter(s);font:600 12px var(--f-mono);width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--fg)}
+.steps code,.prose code,.tip code,.lead code{background:#0f1014;border:1px solid var(--line);padding:0 4px;border-radius:3px;font-size:.88em;color:#e3e4ea}
+kbd{font:600 12px var(--f-mono);background:var(--panel2);border:1px solid var(--line2);border-bottom-width:2px;padding:1px 6px;border-radius:4px;color:var(--fg)}
+.tips{display:flex;flex-direction:column;gap:10px}
+.tip{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:14px;color:#cfd1d8}
+.tip b{display:block;color:var(--sel);font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.code{background:#0d0e12;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.code .ct{font:12px var(--f-mono);padding:7px 12px;border-bottom:1px solid var(--line);color:var(--dim);background:var(--panel2)}
+.code pre{margin:0;padding:14px;overflow-x:auto;font-size:13px;line-height:1.6;color:#dfe1e8}
+.code .cm{color:#6f7686}.code .st{color:#e7b56a}.code .kw{color:#d48cf0}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec>h2 small{font:500 12px var(--f-mono);color:var(--faint);margin-left:8px;letter-spacing:.04em}
+
+/* quiz */
+.quiz{border:1px solid var(--line2);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,var(--panel),var(--bg))}
+.quiz .q{font-size:16.5px;margin:0;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.opts button{text-align:left;background:var(--panel2);border:1px solid var(--line2);border-radius:6px;padding:10px 12px;cursor:pointer;font-size:14px;line-height:1.35}
+.opts button:hover{border-color:var(--dim)}
+.opts button.ok{border-color:var(--chop);background:color-mix(in srgb,var(--chop) 18%,var(--panel2))}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--panel2))}
+.why{margin:0;font-size:14px;color:#cfd1d8}
+.why.good::before{content:"Correcto. ";color:var(--chop);font-weight:700}
+.why.badw::before{content:"Casi. ";color:var(--bad);font-weight:700}
+.lnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lnav a{display:flex;flex-direction:column;gap:2px;text-decoration:none;padding:12px 16px;border:1px solid var(--line);border-radius:6px;min-width:0;flex:1 1 220px;background:var(--panel)}
+.lnav a:hover{border-color:var(--dim)}
+.lnav a small{font:11px var(--f-mono);color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.lnav a.nx{text-align:right}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:10px}
+@media (max-width:880px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:.92}
+.hero h1 em{font-style:normal;color:var(--sel)}
+.hero .cta{display:inline-flex;align-items:center;gap:10px;margin-top:6px;align-self:flex-start;background:var(--sel);color:#16130c;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:6px}
+.hero-l{display:flex;flex-direction:column;gap:16px}
+.hero-c{width:100%;max-width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:block}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;position:relative;min-width:0}
+.card:hover{border-color:var(--dim)}
+.card .top{display:flex;align-items:center;gap:8px;font:12px var(--f-mono);color:var(--faint)}
+.card b{font-family:var(--f-display);font-size:18px;line-height:1.15;font-weight:700}
+.card p{margin:0;font-size:13.5px;color:var(--dim)}
+.card .ck{position:absolute;top:12px;right:12px;color:var(--chop);font-size:12px}
+
+/* families */
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.fcard .fh{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--fam);color:#121216;font:700 13px var(--f-mono)}
+.fcard .fh span{font-weight:400;opacity:.75}
+.fcard canvas{display:block;width:100%;height:140px;background:#000}
+.fcard .fb{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#cfd1d8}
+.fcard .ex{display:flex;flex-wrap:wrap;gap:4px}
+.fcard .ex span{font:11px var(--f-mono);padding:2px 6px;border:1px solid var(--line2);border-radius:3px;color:var(--dim)}
+.conv{display:flex;flex-wrap:wrap;gap:8px}
+.conv span{display:inline-flex;align-items:center;gap:6px;font:12px var(--f-mono);padding:5px 10px;border-radius:4px;background:var(--panel);border:1px solid var(--line)}
+
+/* interface schematic */
+.tdui{display:grid;grid-template-columns:120px minmax(0,1fr) 190px;grid-template-rows:26px 24px minmax(240px,1fr) 34px;gap:3px;background:#0b0c0f;border:1px solid var(--line);border-radius:8px;padding:3px;min-width:560px}
+.tdwrap{overflow-x:auto}
+.z{background:var(--panel2);border:1px solid var(--line);border-radius:3px;cursor:pointer;font:11px var(--f-mono);color:var(--dim);padding:5px 8px;position:relative;text-align:left;display:flex;align-items:flex-start;gap:6px}
+.z:hover,.z.on{border-color:var(--sel);color:var(--fg)}
+.z .n{background:var(--sel);color:#111;border-radius:50%;width:16px;height:16px;display:grid;place-items:center;font-size:10px;font-weight:700;flex:none}
+.z.menu{grid-column:1/-1}.z.path{grid-column:1/-1}.z.tl2{grid-column:1/-1;align-items:center}
+.z.ned{background-color:var(--bg);background-image:radial-gradient(var(--grid) 1.2px,transparent 1.2px);background-size:14px 14px;flex-direction:column}
+.z.ned svg{width:100%;height:auto;flex:1}
+.zinfo{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-height:92px}
+.zinfo h3{margin-bottom:4px}
+.zinfo p{margin:0;color:#cfd1d8;font-size:14.5px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.idea{border-top:2px solid var(--fam,var(--sel));padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.idea b{font-family:var(--f-display);font-size:17px}
+.idea p{margin:0;font-size:14px;color:var(--dim)}
+
+/* console */
+.cons{background:#0d0e12;border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;overflow:hidden}
+.cons .ct{font:12px var(--f-mono);padding:7px 12px;border-bottom:1px solid var(--line);color:var(--dim);background:var(--panel2)}
+.cmds{display:flex;flex-direction:column;padding:8px}
+.cmds button{text-align:left;background:none;border:0;border-radius:4px;padding:6px 8px;font:13px var(--f-mono);color:#dfe1e8;cursor:pointer;overflow-x:auto;white-space:nowrap}
+.cmds button:hover{background:var(--panel2)}
+.cmds button::before{content:"▸ ";color:var(--dat)}
+.out{font:12.5px var(--f-mono);padding:10px 12px;border-top:1px solid var(--line);min-height:90px;max-height:180px;overflow-y:auto;white-space:pre-wrap;color:#b7bbc6}
+.out .e{color:var(--bad)}.out .r{color:var(--chop)}
+.inrow{display:flex;border-top:1px solid var(--line)}
+.inrow span{font:13px var(--f-mono);color:var(--dat);padding:9px 0 9px 12px}
+.inrow input{flex:1;min-width:0;background:transparent;border:0;padding:9px 10px;font:13px var(--f-mono);color:var(--fg)}
+.inrow input:focus{outline:none}
+.inrow button{background:var(--dat);border:0;color:#111;font:600 12px var(--f-mono);padding:0 14px;cursor:pointer}
+
+/* shortcuts */
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.key{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+.key .k{display:flex;gap:4px;flex:none;min-width:86px}
+.key kbd{font-size:13px;padding:4px 9px}
+.key span{font-size:14px;color:#cfd1d8}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 24px}
+.gloss div{padding:10px 0;border-top:1px solid var(--line)}
+.gloss dt{font:600 13px var(--f-mono);color:var(--fg)}
+.gloss dd{margin:2px 0 0;font-size:14px;color:var(--dim)}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.modes span{display:inline-flex;align-items:center;gap:8px;font:12px var(--f-mono);padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.modes i{width:12px;height:12px;border-radius:2px;display:block}
+@media (prefers-reduced-motion:reduce){.wires .flow{animation:none}.node{transition:none}}
+</style>
+
+<div class="app">
+  <aside>
+    <a class="brand" href="#inicio">
+      <div class="dots"><i style="background:var(--top)"></i><i style="background:var(--chop)"></i><i style="background:var(--sop)"></i><i style="background:var(--dat)"></i><i style="background:var(--mat)"></i><i style="background:var(--comp)"></i></div>
+      <b>Nodo a Nodo</b>
+      <span>TouchDesigner, de básico a medio</span>
+    </a>
+    <div class="prog"><span id="progt">0 de 11 lecciones</span><div class="bar"><i id="progb"></i></div></div>
+    <nav id="nav"></nav>
+  </aside>
+  <main><div class="wrap" id="main"></div></main>
+</div>
+
+<script>
+/* ============ utilidades ============ */
+const $=s=>document.querySelector(s);
+const TAU=Math.PI*2, clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
+const DPR=Math.min(2,window.devicePixelRatio||1);
+const FC={TOP:'#a274e0',CHOP:'#5fbf6e',SOP:'#4f97e3',DAT:'#dd62b0',MAT:'#dcc452',COMP:'#9aa0ab'};
+const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function h3(x,y,z){let h=(Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(z,1440662683))|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296;}
+function noise3(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi;
+  const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);
+  const a=lerp(h3(xi,yi,zi),h3(xi+1,yi,zi),u),b=lerp(h3(xi,yi+1,zi),h3(xi+1,yi+1,zi),u),
+        c=lerp(h3(xi,yi,zi+1),h3(xi+1,yi,zi+1),u),d=lerp(h3(xi,yi+1,zi+1),h3(xi+1,yi+1,zi+1),u);
+  return lerp(lerp(a,b,v),lerp(c,d,v),w);}
+function fbm(x,y,z,o){let s=0,a=.5,n=0,f=1;for(let i=0;i<o;i++){s+=a*noise3(x*f,y*f,z*f+i*17.3);n+=a;a*=.5;f*=2;}return s/n;}
+
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return {c,x:c.getContext('2d'),w,h};}
+function mkBuf(w,h){const b=mk(w,h);b.img=b.x.createImageData(w,h);return b;}
+function setupCanvas(c,w,h){c.width=Math.round(w*DPR);c.height=Math.round(h*DPR);c.style.width=w+'px';c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);c._w=w;c._h=h;return x;}
+function blit(c,w,h,src){c.imageSmoothingEnabled=true;c.drawImage(src.c||src,0,0,w,h);}
+
+const PAL={
+  fuego:[[0,[0,0,0]],[.35,[120,12,34]],[.6,[232,82,24]],[.85,[255,200,64]],[1,[255,255,224]]],
+  oceano:[[0,[2,8,30]],[.4,[12,62,122]],[.7,[32,172,192]],[1,[224,255,250]]],
+  acido:[[0,[18,0,40]],[.33,[142,22,200]],[.66,[255,62,160]],[1,[240,255,92]]],
+  mono:[[0,[0,0,0]],[1,[255,255,255]]]
+};
+const LUT={};
+for(const k in PAL){const st=PAL[k],a=new Uint8Array(768);for(let i=0;i<256;i++){const t=i/255;let j=0;while(j<st.length-2&&t>st[j+1][0])j++;const[p0,c0]=st[j],[p1,c1]=st[j+1],f=clamp((t-p0)/(p1-p0));for(let q=0;q<3;q++)a[i*3+q]=lerp(c0[q],c1[q],f);}LUT[k]=a;}
+function rampDraw(c,w,h,pal){const l=LUT[pal]||LUT.fuego;for(let x=0;x<w;x++){const i=(x/(w-1)*255|0)*3;c.fillStyle=`rgb(${l[i]},${l[i+1]},${l[i+2]})`;c.fillRect(x,0,1.5,h);}}
+
+/* ---- noise TOP chain (lecciones 3 y 11) ---- */
+const FW=128,FH=72;
+function computeNoise(S,P,t){
+  if(!S.b)S.b={raw:mkBuf(FW,FH),lev:mkBuf(FW,FH),col:mkBuf(FW,FH)};
+  const oct=(P.harmonics|0)+1,sc=3/P.period,z=t*P.speed,lut=LUT[P.pal]||LUT.fuego;
+  const R=S.b.raw.img.data,Lv=S.b.lev.img.data,C=S.b.col.img.data;
+  for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){
+    let v=fbm(i/FH*sc,j/FH*sc,z,oct);v=clamp((v-.5)*1.9+.5);
+    let l=((v-.5)*P.contrast+.5)*P.brightness;if(P.invert)l=1-l;l=clamp(l);
+    const k=(j*FW+i)*4,g=v*255|0,lg=l*255|0,li=lg*3;
+    R[k]=R[k+1]=R[k+2]=g;R[k+3]=255;Lv[k]=Lv[k+1]=Lv[k+2]=lg;Lv[k+3]=255;
+    C[k]=lut[li];C[k+1]=lut[li+1];C[k+2]=lut[li+2];C[k+3]=255;}
+  for(const b of [S.b.raw,S.b.lev,S.b.col])b.x.putImageData(b.img,0,0);
+}
+
+/* ---- CHOP plotting ---- */
+function chopBg(c,w,h){c.fillStyle='#0b0d0b';c.fillRect(0,0,w,h);}
+function plotFn(c,w,h,fn,t,o={}){const span=o.span||4,lo=o.lo??-1.5,hi=o.hi??1.5;
+  if(!o.noBg)chopBg(c,w,h);
+  if(o.grid){c.strokeStyle='#1f2420';c.lineWidth=1;c.beginPath();for(let v=Math.ceil(lo);v<=hi;v+=.5){const y=h-(v-lo)/(hi-lo)*h;c.moveTo(0,y);c.lineTo(w,y);}for(let s=0;s<=span;s++){const x=w-(s/span)*w+((t%1)/span)*w;c.moveTo(x,0);c.lineTo(x,h);}c.stroke();}
+  const y0=h-(0-lo)/(hi-lo)*h;c.strokeStyle='#2a312b';c.lineWidth=1;c.beginPath();c.moveTo(0,y0);c.lineTo(w,y0);c.stroke();
+  c.strokeStyle=o.col||FC.CHOP;c.lineWidth=o.lw||1.4;c.globalAlpha=o.alpha??1;c.beginPath();const N=Math.max(40,w/2|0);
+  for(let k=0;k<=N;k++){const tt=t-span+span*k/N,v=fn(tt),y=h-(v-lo)/(hi-lo)*h;k?c.lineTo(k/N*w,y):c.moveTo(0,y);}c.stroke();c.globalAlpha=1;}
+function plotArr(c,w,h,arr,lo,hi,o={}){if(!o.noBg)chopBg(c,w,h);c.strokeStyle=o.col||FC.CHOP;c.lineWidth=o.lw||1.4;c.globalAlpha=o.alpha??1;c.beginPath();const n=arr.length;
+  for(let k=0;k<n;k++){const x=n>1?k/(n-1)*w:0,y=h-(arr[k]-lo)/(hi-lo)*h;k?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.globalAlpha=1;}
+function lfo(type,ph){ph-=Math.floor(ph);switch(type){case'tri':return ph<.5?4*ph-1:3-4*ph;case'square':return ph<.5?1:-1;case'ramp':return 2*ph-1;default:return Math.sin(TAU*ph);}}
+const n1=(t,seed)=>(fbm(t,seed,0,3)-.5)*3.2;
+
+/* ---- 3D ---- */
+function torusMesh(R=1,r=.42,nu=30,nv=15){const v=[],f=[];for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const u=i/nu*TAU,w=j/nv*TAU;v.push([(R+r*Math.cos(w))*Math.cos(u),r*Math.sin(w),(R+r*Math.cos(w))*Math.sin(u)]);}
+  const id=(i,j)=>((i+nu)%nu)*nv+((j+nv)%nv);for(let i=0;i<nu;i++)for(let j=0;j<nv;j++)f.push([id(i,j),id(i+1,j),id(i+1,j+1),id(i,j+1)]);return{v,f};}
+function sphereMesh(r=1.15,nu=28,nv=16){const v=[],f=[];for(let j=0;j<=nv;j++)for(let i=0;i<nu;i++){const th=j/nv*Math.PI,ph=i/nu*TAU;v.push([r*Math.sin(th)*Math.cos(ph),r*Math.cos(th),r*Math.sin(th)*Math.sin(ph)]);}
+  const id=(j,i)=>j*nu+((i+nu)%nu);for(let j=0;j<nv;j++)for(let i=0;i<nu;i++)f.push([id(j,i),id(j,i+1),id(j+1,i+1),id(j+1,i)]);return{v,f};}
+function boxMesh(s=.85,n=3){const v=[],f=[];const faces=[[0,1,2,1],[0,-1,2,1],[1,1,0,2],[1,-1,0,2],[2,1,0,1],[2,-1,0,1]];
+  for(const[ax,sg,ua,va]of faces){const base=v.length;for(let a=0;a<=n;a++)for(let b=0;b<=n;b++){const p=[0,0,0];p[ax]=sg*s;p[ua]=(a/n*2-1)*s;p[va]=(b/n*2-1)*s;v.push(p);}
+    for(let a=0;a<n;a++)for(let b=0;b<n;b++){const i0=base+a*(n+1)+b;f.push([i0,i0+n+1,i0+n+2,i0+1]);}}return{v,f};}
+const MESH={torus:torusMesh(),sphere:sphereMesh(),box:boxMesh(),tube:(()=>{const v=[],f=[],nu=28,nv=6;for(let j=0;j<=nv;j++)for(let i=0;i<nu;i++){const a=i/nu*TAU;v.push([.75*Math.cos(a),(j/nv*2-1)*1.1,.75*Math.sin(a)]);}for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const id=(j,i)=>j*nu+(i%nu);f.push([id(j,i),id(j,i+1),id(j+1,i+1),id(j+1,i)]);}return{v,f};})()};
+function norm3(a){const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l];}
+function render3D(c,w,h,m,o){
+  c.fillStyle=o.bg||'#000';c.fillRect(0,0,w,h);
+  const f=Math.min(w,h)*1.35*(o.zoom||1),cx=w/2,cy=h/2,cy_=Math.cos(o.ry),sy=Math.sin(o.ry),cx_=Math.cos(o.rx),sx=Math.sin(o.rx);
+  const V=m.v,n=V.length,T=new Float32Array(n*3),Q=new Float32Array(n*2);
+  for(let i=0;i<n;i++){const[x,y,z]=V[i];const x1=x*cy_+z*sy,z1=-x*sy+z*cy_,y2=y*cx_-z1*sx,z2=y*sx+z1*cx_+o.dist;T[i*3]=x1;T[i*3+1]=y2;T[i*3+2]=z2;Q[i*2]=cx+f*x1/z2;Q[i*2+1]=cy-f*y2/z2;}
+  if(o.wire){c.strokeStyle=o.wireCol||FC.SOP;c.lineWidth=o.lw||.6;c.beginPath();for(const fc of m.f){c.moveTo(Q[fc[0]*2],Q[fc[0]*2+1]);for(let k=1;k<fc.length;k++)c.lineTo(Q[fc[k]*2],Q[fc[k]*2+1]);c.closePath();}c.stroke();return;}
+  const L=norm3(o.light||[.6,.7,-.6]),col=o.col||[230,120,70],shin=o.shin||0,list=[];
+  for(const fc of m.f){const a=fc[0]*3,b=fc[1]*3,cc=fc[2]*3,d=fc[3]*3;
+    const e1=[T[cc]-T[a],T[cc+1]-T[a+1],T[cc+2]-T[a+2]],e2=[T[d]-T[b],T[d+1]-T[b+1],T[d+2]-T[b+2]];
+    let nn=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]];if(!(nn[0]||nn[1]||nn[2]))continue;
+    const p=[(T[a]+T[b]+T[cc]+T[d])/4,(T[a+1]+T[b+1]+T[cc+1]+T[d+1])/4,(T[a+2]+T[b+2]+T[cc+2]+T[d+2])/4];
+    nn=norm3(nn);if(nn[0]*p[0]+nn[1]*p[1]+nn[2]*p[2]>0)nn=[-nn[0],-nn[1],-nn[2]];
+    const dif=Math.max(0,nn[0]*L[0]+nn[1]*L[1]+nn[2]*L[2]);let sp=0;
+    if(shin>0){const Vv=norm3([-p[0],-p[1],-p[2]]),H=norm3([L[0]+Vv[0],L[1]+Vv[1],L[2]+Vv[2]]);sp=Math.pow(Math.max(0,nn[0]*H[0]+nn[1]*H[1]+nn[2]*H[2]),shin)*.75;}
+    const k=.13+.87*dif;list.push([p[2],fc,`rgb(${clamp(col[0]*k+255*sp,0,255)|0},${clamp(col[1]*k+255*sp,0,255)|0},${clamp(col[2]*k+255*sp,0,255)|0})`]);}
+  list.sort((A,B)=>B[0]-A[0]);c.lineWidth=.6;
+  for(const[,fc,cs]of list){c.fillStyle=cs;c.strokeStyle=cs;c.beginPath();c.moveTo(Q[fc[0]*2],Q[fc[0]*2+1]);for(let k=1;k<fc.length;k++)c.lineTo(Q[fc[k]*2],Q[fc[k]*2+1]);c.closePath();c.fill();c.stroke();}
+}
+function isoCube(c,x,y,s,lift,col){const top=y-lift-s*1.15,b=y-lift,[r,g,bb]=col,sh=k=>`rgb(${r*k|0},${g*k|0},${bb*k|0})`;
+  c.fillStyle=sh(.55);c.beginPath();c.moveTo(x-s,top);c.lineTo(x,top+s/2);c.lineTo(x,b+s/2);c.lineTo(x-s,b);c.closePath();c.fill();
+  c.fillStyle=sh(.78);c.beginPath();c.moveTo(x+s,top);c.lineTo(x,top+s/2);c.lineTo(x,b+s/2);c.lineTo(x+s,b);c.closePath();c.fill();
+  c.fillStyle=sh(1);c.beginPath();c.moveTo(x,top-s/2);c.lineTo(x+s,top);c.lineTo(x,top+s/2);c.lineTo(x-s,top);c.closePath();c.fill();}
+
+function iconCam(c,w,h,col){c.fillStyle='#0c0d10';c.fillRect(0,0,w,h);c.strokeStyle=col;c.lineWidth=2;c.strokeRect(w/2-22,h/2-12,30,24);c.beginPath();c.moveTo(w/2+8,h/2-4);c.lineTo(w/2+24,h/2-12);c.lineTo(w/2+24,h/2+12);c.lineTo(w/2+8,h/2+4);c.stroke();}
+function iconLight(c,w,h,t,col){c.fillStyle='#0c0d10';c.fillRect(0,0,w,h);const g=c.createRadialGradient(w/2,h/2,2,w/2,h/2,30);g.addColorStop(0,'rgba(255,240,200,.9)');g.addColorStop(1,'rgba(255,240,200,0)');c.fillStyle=g;c.fillRect(0,0,w,h);c.strokeStyle=col;c.lineWidth=1.5;for(let i=0;i<8;i++){const a=i/8*TAU+t*.5;c.beginPath();c.moveTo(w/2+Math.cos(a)*14,h/2+Math.sin(a)*14);c.lineTo(w/2+Math.cos(a)*24,h/2+Math.sin(a)*24);c.stroke();}}
+function textFrame(c,w,h,lines,col='#cfd1d8'){c.fillStyle='#0c0d10';c.fillRect(0,0,w,h);c.font='9px "JetBrains Mono", monospace';c.fillStyle=col;lines.forEach((l,i)=>c.fillText(l,6,13+i*11));}
+
+/* ============ lecciones ============ */
+const LESSONS=[
+{id:'l1',num:1,lvl:'Básico',fam:'COMP',title:'Cómo piensa TouchDesigner',short:'Interfaz y la idea de red',
+ kicker:'Interfaz y flujo',
+ intro:`TouchDesigner es un entorno de <b>programación visual en tiempo real</b>: en vez de escribir código línea por línea, conectás cajitas llamadas <b>operadores</b> con cables (<b>wires</b>). Cada operador hace una cosa, le pasa el resultado al siguiente, y todo se recalcula (<b>cook</b>) unas 60 veces por segundo.`,
+ custom:'iface',
+ steps:[`Descargá TouchDesigner desde derivative.ca. La licencia <b>Non-Commercial</b> es gratis y alcanza para aprender (limita la resolución a 1280×1280).`,
+ `Abrí el programa: arranca con una red de ejemplo dentro de <code>/project1</code>. Seleccioná todo con <kbd>Ctrl</kbd>+<kbd>A</kbd> y borrá con <kbd>Supr</kbd> para empezar limpio.`,
+ `Con el mouse sobre el Network Editor apretá <kbd>Tab</kbd>: se abre el <b>OP Create Dialog</b>, el menú con todas las familias de operadores.`,
+ `Usá la rueda para hacer zoom y <kbd>H</kbd> para encuadrar toda la red cuando te pierdas.`,
+ `Guardá seguido con <kbd>Ctrl</kbd>+<kbd>S</kbd>. Tu proyecto es un archivo <code>.toe</code>.`],
+ tips:[['Leé de izquierda a derecha','Los datos entran por la izquierda de cada nodo y salen por la derecha. Seguir los wires es seguir el recorrido de la imagen o del número.'],
+ ['Todo es en vivo','No hay botón de “render”. Cambiás un parámetro y lo ves al instante. Por eso TD se usa en shows, instalaciones y visuales para música.'],
+ ['.toe y .tox','<code>.toe</code> es el proyecto entero. <code>.tox</code> es un componente suelto que podés reutilizar en otros proyectos.']],
+ quiz:{q:'¿Qué hace la tecla Tab sobre el Network Editor?',o:['Abre el menú para crear operadores (OP Create Dialog)','Cambia entre ventanas','Guarda el proyecto','Activa Perform mode'],a:0,why:'Tab abre el OP Create Dialog. Vas a usarlo cientos de veces: es la puerta de entrada a todos los operadores.'}},
+
+{id:'l2',num:2,lvl:'Básico',fam:'TOP',title:'Las seis familias de operadores',short:'TOP, CHOP, SOP, DAT, MAT, COMP',
+ kicker:'El código de colores',
+ intro:`Cada operador pertenece a una <b>familia</b> según el tipo de dato que transporta. TD las pinta de colores distintos, así que con mirar la red ya sabés si por un cable viaja una imagen, un número, una forma 3D o texto. Los wires solo conectan operadores de la <b>misma familia</b>.`,
+ custom:'fams',
+ steps:[`Apretá <kbd>Tab</kbd> y mirá las pestañas de arriba del menú: una por familia, cada una con su color.`,
+ `Creá un operador de cada familia (por ejemplo Noise TOP, LFO CHOP, Sphere SOP, Text DAT) y fijate en su color.`,
+ `Probá conectar un CHOP a un TOP arrastrando desde su salida: no te deja. Para cruzar familias usás conversores como <code>CHOP to TOP</code>.`,
+ `Pasá el mouse por un nodo y apretá el botón del medio del mouse: ves la info del operador (resolución, canales, tiempo de cook).`],
+ tips:[['Truco de memoria','<b>TOP</b> = lo que ves. <b>CHOP</b> = lo que se mueve. <b>SOP</b> = la forma. <b>DAT</b> = el texto. <b>MAT</b> = la piel. <b>COMP</b> = la caja que contiene todo.'],
+ ['Familia nueva','Las versiones 2025 suman los <b>POPs</b> (operadores de puntos en GPU). Este curso se queda con las seis clásicas, que son la base de todo.']],
+ quiz:{q:'Querés que el volumen de la música cambie el tamaño de una imagen. ¿Qué familia transporta ese volumen?',o:['TOP','CHOP','SOP','DAT'],a:1,why:'El volumen es un número que cambia en el tiempo: eso es un canal, o sea un CHOP.'}},
+
+{id:'l3',num:3,lvl:'Básico',fam:'TOP',title:'Tu primera red de TOPs',short:'Noise, Level, Ramp, Lookup',
+ kicker:'Imagen generativa en 5 nodos',
+ intro:`Vamos a armar una textura animada a partir de ruido. El <b>Noise TOP</b> genera manchas en blanco y negro, el <b>Level TOP</b> ajusta brillo y contraste, y el <b>Lookup TOP</b> pinta cada gris con el color de una paleta (<b>Ramp TOP</b>). Tocá cada nodo para ver sus parámetros.`,
+ out:'null1',sel:'noise1',
+ net:{nodes:[
+  {id:'noise1',type:'Noise',fam:'TOP',x:20,y:24,d:'Genera ruido procedural en la GPU. Es la semilla de muchísimos visuales.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.b.raw),
+   params:[{k:'period',l:'Period',py:'period',h:'Tamaño del patrón: más alto, manchas más grandes.',min:.5,max:8,step:.1,v:2.5},
+   {k:'harmonics',l:'Harmonics',py:'harmonics',h:'Capas de detalle fino encima del patrón base.',min:0,max:6,step:1,v:3},
+   {k:'speed',l:'Translate Z × tiempo',py:'tz',h:'Velocidad. En TD: escribí absTime.seconds*0.4 en Translate Z.',min:0,max:2,step:.05,v:.4}]},
+  {id:'level1',type:'Level',fam:'TOP',x:200,y:24,d:'Corrige la imagen: brillo, contraste, gamma, invertir. Es el “ajustes” de TD.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.b.lev),
+   params:[{k:'brightness',l:'Brightness',py:'brightness1',h:'Multiplica la luz de la imagen.',min:0,max:2,step:.01,v:1},
+   {k:'contrast',l:'Contrast',py:'contrast',h:'Separa más los claros de los oscuros.',min:0,max:3,step:.01,v:1.3},
+   {k:'invert',l:'Invert',py:'invert',type:'toggle',h:'Da vuelta los valores: lo blanco pasa a negro.',v:false}]},
+  {id:'ramp1',type:'Ramp',fam:'TOP',x:200,y:158,d:'Un degradé. Acá funciona como paleta de colores para el Lookup.',pv:(c,w,h,t,P)=>rampDraw(c,w,h,P.pal),
+   params:[{k:'pal',l:'Paleta',type:'menu',h:'En TD editás los colores en la tabla de keys del Ramp.',opts:[['fuego','Fuego'],['oceano','Océano'],['acido','Ácido'],['mono','Blanco y negro']],v:'fuego'}]},
+  {id:'lookup1',type:'Lookup',fam:'TOP',x:390,y:90,d:'Por cada píxel toma su brillo (entrada 1) y busca ese lugar en el degradé (entrada 2). Negro = izquierda del Ramp, blanco = derecha.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.b.col)},
+  {id:'null1',type:'Null',fam:'TOP',x:570,y:90,d:'No cambia nada. Es un punto fijo de salida: lo que use esta imagen apunta a null1, y podés reorganizar todo lo de atrás sin romper nada.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.b.col)}],
+  wires:[['noise1','level1'],['level1','lookup1',0],['ramp1','lookup1',1],['lookup1','null1']]},
+ frame:(S,P,t)=>computeNoise(S,P,t),
+ view:(c,w,h,t,P,S)=>blit(c,w,h,S.b.col),
+ steps:[`<kbd>Tab</kbd> → pestaña <b>TOP</b> → <b>Noise</b>. Hacé clic en la red para soltarlo.`,
+ `Apretá <kbd>P</kbd> para ver sus parámetros. Probá <code>Period</code> y <code>Harmonics</code>.`,
+ `Clic derecho sobre la salida del noise (el conector de la derecha) → elegí <b>Level</b>. Se crea ya conectado.`,
+ `Creá un <b>Ramp TOP</b> y un <b>Lookup TOP</b>. Conectá level1 a la primera entrada del lookup y ramp1 a la segunda.`,
+ `En noise1, página <b>Transform</b>, escribí <code>absTime.seconds*0.4</code> en <code>Translate Z</code>. El campo se pone azul: es una expresión y ahora el ruido se anima.`,
+ `Terminá la cadena con un <b>Null TOP</b>. Clic derecho sobre null1 → <b>View…</b> para verlo en una ventana grande.`],
+ tips:[['Por qué el Null','Es la convención de todo usuario de TD: cada cadena termina en un Null. Si mañana cambiás el Lookup por otra cosa, lo que apuntaba a null1 sigue funcionando.'],
+ ['Los nodos son monitores','Cada nodo muestra su resultado parcial. Si algo se ve mal, recorré la cadena hacia atrás hasta encontrar el paso donde se rompe.']],
+ quiz:{q:'¿Por qué conviene terminar una cadena en un Null TOP?',o:['Mejora la calidad de imagen','Es un punto fijo: podés cambiar lo de atrás sin romper lo que lo usa','Porque sin Null no se ve nada','Hace que la red cocine más rápido'],a:1,why:'El Null es un enchufe estable. Las referencias apuntan a él y la cadena de atrás queda libre para experimentar.'}},
+
+{id:'l4',num:4,lvl:'Básico',fam:'CHOP',title:'CHOPs: números que se mueven',short:'LFO, Noise, Math',
+ kicker:'Canales en el tiempo',
+ intro:`Un <b>CHOP</b> no es una imagen: es uno o varios <b>canales</b>, listas de números que cambian con el tiempo. Sirven para animar cualquier cosa. Acá un <b>LFO</b> (oscilador lento) se suma a un <b>Noise CHOP</b> en un <b>Math CHOP</b>, que además escala el resultado.`,
+ out:'null1',sel:'lfo1',
+ net:{nodes:[
+  {id:'lfo1',type:'LFO',fam:'CHOP',x:20,y:24,d:'Oscilador de baja frecuencia: una onda que sube y baja sola, ideal para movimientos cíclicos.',
+   pv:(c,w,h,t,P)=>plotFn(c,w,h,tt=>lfo(P.type,tt*P.freq)*P.amp,t),
+   params:[{k:'type',l:'Type',type:'menu',h:'La forma de la onda.',opts:[['sine','Sine'],['tri','Triangle'],['square','Square'],['ramp','Ramp']],v:'sine'},
+   {k:'freq',l:'Frequency',py:'frequency',h:'Ciclos por segundo (Hz).',min:.1,max:4,step:.05,v:.5},
+   {k:'amp',l:'Amplitude',py:'amp',h:'Qué tan alto sube y baja.',min:0,max:1.5,step:.01,v:1}]},
+  {id:'noise1',type:'Noise',fam:'CHOP',x:20,y:160,d:'Un valor que deambula al azar pero de forma suave. Movimiento orgánico.',
+   pv:(c,w,h,t,P)=>plotFn(c,w,h,tt=>n1(tt*P.nrate,7.1)*P.namp,t),
+   params:[{k:'namp',l:'Amplitude',py:'amp',h:'Cuánto se aleja del cero.',min:0,max:1,step:.01,v:.35},
+   {k:'nrate',l:'Period (inverso)',h:'Más alto = cambia más rápido. En TD ajustás Period: más bajo, más nervioso.',min:.2,max:4,step:.05,v:1.2}]},
+  {id:'math1',type:'Math',fam:'CHOP',x:220,y:92,d:'La calculadora de los CHOPs. Combina entradas (Combine CHOPs: Add) y aplica multiplicar/sumar o remapear rangos.',
+   pv:(c,w,h,t,P)=>plotFn(c,w,h,tt=>chopOut(P,tt),t,{lo:-2.5,hi:2.5}),
+   params:[{k:'mult',l:'Multiply',py:'gain',h:'Página Mult-Add. Escala la señal.',min:0,max:2,step:.01,v:1},
+   {k:'add',l:'Post-Add',py:'postoff',h:'Página Mult-Add. Corre toda la señal arriba o abajo.',min:-1,max:1,step:.01,v:0}]},
+  {id:'null1',type:'Null',fam:'CHOP',x:410,y:92,d:'Salida estable del canal. Desde acá se exporta o referencia a cualquier parámetro.',
+   pv:(c,w,h,t,P)=>plotFn(c,w,h,tt=>chopOut(P,tt),t,{lo:-2.5,hi:2.5})}],
+  wires:[['lfo1','math1',0],['noise1','math1',1],['math1','null1']]},
+ view:(c,w,h,t,P)=>{chopBg(c,w,h);const pad=34;const o={span:6,lo:-2.5,hi:2.5,grid:true,noBg:true};
+   c.save();c.translate(pad,10);const W=w-pad-10,H=h-50;plotFn(c,W,H,tt=>lfo(P.type,tt*P.freq)*P.amp,t,{...o,col:'#2f6b39',lw:1.2});plotFn(c,W,H,tt=>n1(tt*P.nrate,7.1)*P.namp,t,{...o,grid:false,col:'#3f5c45',lw:1.2});plotFn(c,W,H,tt=>chopOut(P,tt),t,{...o,grid:false,col:FC.CHOP,lw:2.2});
+   const v=chopOut(P,t),y=H-(v+2.5)/5*H;c.fillStyle='#fff';c.beginPath();c.arc(W,y,4,0,TAU);c.fill();c.restore();
+   c.fillStyle='#6b707c';c.font='11px "JetBrains Mono", monospace';for(let k=-2;k<=2;k++){c.fillText(String(k),8,10+H-(k+2.5)/5*H+4);}
+   c.fillStyle=FC.CHOP;c.font='600 13px "JetBrains Mono", monospace';c.fillText(`chan1 = ${v.toFixed(3)}`,pad,h-16);
+   c.fillStyle='#6b707c';c.font='11px "JetBrains Mono", monospace';c.fillText('verde oscuro: lfo1 y noise1 · verde: math1 (suma × multiply + post-add) · últimos 6 s',pad+150,h-16);},
+ steps:[`<kbd>Tab</kbd> → <b>CHOP</b> → <b>LFO</b>. Mirá cómo el nodo dibuja la onda en vivo.`,
+ `Creá un <b>Noise CHOP</b> y un <b>Math CHOP</b>. Conectá los dos al Math.`,
+ `En math1, página <b>OP</b>, poné <code>Combine CHOPs</code> en <b>Add</b>: las dos señales se suman.`,
+ `En la página <b>Mult-Add</b> probá <code>Multiply</code> y <code>Post-Add</code>. En la página <b>Range</b> podés remapear, por ejemplo de -1…1 a 0…1.`,
+ `Cerrá con un <b>Null CHOP</b>. Botón del medio sobre el nodo: ves cuántos canales y muestras tiene.`],
+ tips:[['Muestras y frames','Los CHOPs de tiempo trabajan por defecto a 60 muestras por segundo, al mismo ritmo que la línea de tiempo del proyecto.'],
+ ['Nombres de canal','Cada canal tiene nombre (chan1, tx, volume…). Con Rename CHOP los cambiás; vas a referenciarlos por nombre.']],
+ quiz:{q:'Un LFO CHOP con Frequency = 2, ¿cuántos ciclos completa por segundo?',o:['Medio','1','2','60'],a:2,why:'Frequency está en Hz: ciclos por segundo. Con 2, la onda sube y baja dos veces cada segundo.'}},
+
+{id:'l5',num:5,lvl:'Básico',fam:'CHOP',title:'Conectar números con parámetros',short:'Export, referencias, expresiones',
+ kicker:'El momento en que todo se mueve',
+ intro:`Los wires conectan operadores de la misma familia, pero ¿cómo hace un CHOP para mover el radio de un círculo (un TOP)? Con <b>referencias</b>: escribís en el parámetro una expresión Python que lee el canal, como <code>op('null1')['chan1']</code>. Elegí el modo en el parámetro <b>Radius</b> de circle1 y mirá el resultado.`,
+ out:'null2',sel:'circle1',
+ net:{nodes:[
+  {id:'lfo1',type:'LFO',fam:'CHOP',x:20,y:30,d:'La fuente del movimiento.',pv:(c,w,h,t,P)=>plotFn(c,w,h,tt=>Math.sin(TAU*tt*P.freq),t),
+   params:[{k:'freq',l:'Frequency',py:'frequency',h:'Ciclos por segundo.',min:.1,max:3,step:.05,v:.6}]},
+  {id:'math1',type:'Math',fam:'CHOP',x:190,y:30,d:'Página Range: convierte la onda de -1…1 al rango que necesita el radio.',
+   pv:(c,w,h,t,P)=>plotFn(c,w,h,tt=>radChop(P,tt),t,{lo:0,hi:.6}),
+   params:[{k:'lo',l:'To Range (mín)',py:'torange1',h:'Radio cuando la onda está abajo.',min:0,max:.3,step:.01,v:.08},
+   {k:'hi',l:'To Range (máx)',py:'torange2',h:'Radio cuando la onda está arriba.',min:.1,max:.5,step:.01,v:.42}]},
+  {id:'null1',type:'Null',fam:'CHOP',x:360,y:30,d:'El canal listo para usar: chan1.',pv:(c,w,h,t,P)=>plotFn(c,w,h,tt=>radChop(P,tt),t,{lo:0,hi:.6})},
+  {id:'circle1',type:'Circle',fam:'TOP',x:540,y:150,d:'Dibuja un círculo. Su parámetro Radius es el que vamos a manejar desde afuera.',
+   pv:(c,w,h,t,P)=>drawCircleTop(c,w,h,radius(P,t)),
+   params:[{k:'mode',l:'Radius',py:'radiusx',type:'menu',h:'Elegí cómo se define el valor. El color del modo se ve abajo y en el visor.',opts:[['const','Constante: 0.25'],['export','Export CHOP (verde)'],['ref',"op('null1')['chan1']"],['time','absTime.seconds % 1 * 0.45'],['sin','math.sin(absTime.seconds*3)*0.15 + 0.3']],v:'ref'}]},
+  {id:'null2',type:'Null',fam:'TOP',x:710,y:150,d:'Salida de imagen.',pv:(c,w,h,t,P)=>drawCircleTop(c,w,h,radius(P,t))}],
+  wires:[['lfo1','math1'],['math1','null1'],['circle1','null2']],
+  refs:[['null1','circle1','Radius']]},
+ view:(c,w,h,t,P)=>{const r=radius(P,t);drawCircleTop(c,w,h,r);
+   const m=MODES[P.mode];c.fillStyle='rgba(0,0,0,.6)';c.fillRect(0,h-40,w,40);c.font='600 13px "JetBrains Mono", monospace';c.fillStyle=m.col;
+   c.fillText(`Radius = ${m.src}`,14,h-15);const s=`→ ${r.toFixed(3)}`;c.fillStyle='#fff';c.fillText(s,w-c.measureText(s).width-14,h-15);
+   c.fillStyle=m.col;c.fillRect(14,h-36,10,10);c.font='11px "JetBrains Mono", monospace';c.fillText(m.name,30,h-27);},
+ extra:`<section class="sec"><h2>Los cuatro modos de un parámetro</h2><p class="prose">Cada parámetro de TD tiene un modo, y se nota por el color del campo. Cuando ves un número de color, sabés que algo lo está manejando.</p>
+ <div class="modes"><span><i style="background:#d8d8d8"></i>Constante: un número fijo</span><span><i style="background:var(--expr)"></i>Expresión: Python que se evalúa cada frame</span><span><i style="background:var(--chop)"></i>Export: un CHOP empuja su canal</span><span><i style="background:#b07ae8"></i>Bind: dos parámetros atados entre sí</span></div></section>`,
+ steps:[`Armá <b>LFO CHOP</b> → <b>Math CHOP</b> → <b>Null CHOP</b>. En math1, página <b>Range</b>: <code>From Range</code> -1 a 1, <code>To Range</code> 0.08 a 0.42.`,
+ `Creá un <b>Circle TOP</b> y abrí sus parámetros con <kbd>P</kbd>.`,
+ `Arrastrá el nodo null1 y soltalo encima del parámetro <code>Radius</code>. En el menú elegí <b>CHOP Reference</b>.`,
+ `El campo se pone azul y muestra <code>op('null1')['chan1']</code>. El círculo late con el LFO.`,
+ `Probá escribir otras expresiones a mano: <code>absTime.seconds % 1</code> o <code>math.sin(absTime.seconds*3)</code>.`],
+ tips:[['Referencia o Export','La referencia (azul) vive en el parámetro y se lee en el lugar. El Export (verde) lo empuja el CHOP. Para empezar, usá referencias: son más fáciles de seguir.'],
+ ['Líneas punteadas','En la red, TD dibuja una línea punteada entre nodos que se referencian. Si no las ves, activá “Display Links” en el menú del Network Editor.']],
+ code:{title:'Expresiones útiles para parámetros',src:`absTime.seconds              # segundos desde que arrancó TD
+absTime.frame                # número de frame
+op('null1')['chan1']         # valor actual de un canal
+op('null1')['chan1'] * 2     # se puede operar
+me.digits                    # el número del nombre: 3 en "circle3"
+math.sin(absTime.seconds)    # onda armada a mano`},
+ quiz:{q:'Un parámetro con el campo azul está en modo…',o:['Constante','Expresión','Export','Bypass'],a:1,why:'Azul es expresión: Python que TD evalúa cada vez que cocina el nodo.'}},
+
+{id:'l6',num:6,lvl:'Básico',fam:'TOP',title:'Componer imágenes',short:'Composite, Text, Blur',
+ kicker:'Capas y modos de fusión',
+ intro:`El <b>Composite TOP</b> combina varias imágenes como las capas de un editor de fotos. Su parámetro <b>Operation</b> decide cómo se mezclan: encima, sumadas, multiplicadas… Cambialo en comp1 y mirá cómo el texto interactúa con el degradé.`,
+ out:'null1',sel:'comp1',
+ net:{nodes:[
+  {id:'ramp1',type:'Ramp',fam:'TOP',x:20,y:24,d:'Un degradé animado que hace de fondo.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.ramp),
+   params:[{k:'rtype',l:'Type',type:'menu',h:'Dirección del degradé.',opts:[['h','Horizontal'],['r','Radial']],v:'h'},
+   {k:'rspeed',l:'Velocidad de color',h:'En TD: una expresión con absTime.seconds en el Phase.',min:0,max:3,step:.05,v:.8}]},
+  {id:'text1',type:'Text',fam:'TOP',x:20,y:156,d:'Escribe texto como imagen. Fondo transparente, ideal para superponer.',
+   pv:(c,w,h,t,P,S)=>{c.fillStyle='#000';c.fillRect(0,0,w,h);blit(c,w,h,S.txt);},
+   params:[{k:'word',l:'Text',py:'text',type:'menu',opts:[['TOUCH','TOUCH'],['NODOS','NODOS'],['LIVE','LIVE']],v:'TOUCH'},
+   {k:'fs',l:'Font Size',py:'fontsizex',h:'Tamaño de letra.',min:.2,max:.7,step:.01,v:.42},
+   {k:'tcol',l:'Font Color',type:'menu',h:'Ojo: blanco en Multiply desaparece.',opts:[['#ff5a3c','Naranja'],['#3cd6ff','Cian'],['#ffffff','Blanco']],v:'#ff5a3c'}]},
+  {id:'comp1',type:'Composite',fam:'TOP',x:210,y:90,d:'Mezcla sus entradas con la operación elegida.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.comp),
+   params:[{k:'op',l:'Operation',py:'operand',type:'menu',h:'Cómo se combinan las capas.',opts:[['source-over','Over'],['lighter','Add'],['multiply','Multiply'],['screen','Screen'],['difference','Difference']],v:'difference'}]},
+  {id:'blur1',type:'Blur',fam:'TOP',x:390,y:90,d:'Desenfoca. Sumado en Add sobre el original genera un glow.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.blur),
+   params:[{k:'blur',l:'Filter Size',py:'size',h:'Radio del desenfoque.',min:0,max:12,step:.5,v:0}]},
+  {id:'null1',type:'Null',fam:'TOP',x:570,y:90,d:'Salida.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.blur)}],
+  wires:[['ramp1','comp1',0],['text1','comp1',1],['comp1','blur1'],['blur1','null1']]},
+ frame:(S,P,t)=>compFrame(S,P,t),
+ view:(c,w,h,t,P,S)=>blit(c,w,h,S.blur),
+ steps:[`Creá un <b>Ramp TOP</b>. En sus parámetros elegí <code>Type</code>: Horizontal o Radial, y editá los colores en la tabla de keys.`,
+ `Creá un <b>Text TOP</b> y escribí algo en <code>Text</code>. Subí el <code>Font Size</code>.`,
+ `Creá un <b>Composite TOP</b> y conectá las dos imágenes. Recorré las opciones de <code>Operation</code>.`,
+ `Agregá un <b>Blur TOP</b> después. Probá también duplicar la cadena: original + versión desenfocada sumadas en Add = glow.`],
+ tips:[['Cómo pensar cada modo','<b>Add</b> suma luz (todo se aclara). <b>Multiply</b> oscurece: el blanco no cambia nada y el negro tapa todo. <b>Screen</b> aclara más suave. <b>Difference</b> invierte donde se superponen.'],
+ ['Resolución','Cada TOP tiene su resolución en la página Common. Si mezclás imágenes de distinto tamaño, Composite las acomoda; revisá esa página cuando algo se vea estirado.']],
+ quiz:{q:'¿Qué operación oscurece siempre, y con blanco no cambia nada?',o:['Add','Multiply','Screen','Over'],a:1,why:'Multiply multiplica valores de 0 a 1: por 1 (blanco) queda igual, por menos de 1 siempre baja.'}},
+
+{id:'l7',num:7,lvl:'Medio',fam:'SOP',title:'3D: geometría, cámara y luz',short:'Geometry COMP, Render TOP, MAT',
+ kicker:'Tu primer render',
+ intro:`Para ver algo en 3D necesitás un equipo: la <b>forma</b> (un SOP) dentro de un <b>Geometry COMP</b>, una <b>cámara</b>, una <b>luz</b>, un <b>material</b> (MAT) y un <b>Render TOP</b> que junta todo y lo convierte en imagen. Fijate que acá casi no hay wires: el Render encuentra a los demás por referencia.`,
+ out:'null1',sel:'geo1',
+ net:{nodes:[
+  {id:'sop1',type:'Torus',fam:'SOP',x:20,y:24,d:'La forma. Vive adentro del geo1: entrás con la tecla I y salís con U.',
+   nameOf:P=>({torus:'torus1',sphere:'sphere1',box:'box1',tube:'tube1'})[P.shape],typeOf:P=>({torus:'Torus',sphere:'Sphere',box:'Box',tube:'Tube'})[P.shape],
+   pv:(c,w,h,t,P)=>render3D(c,w,h,MESH[P.shape],{rx:.5,ry:.5,dist:4.2,wire:true,wireCol:FC.SOP,bg:'#07090c'}),
+   params:[{k:'shape',l:'Tipo de SOP',type:'menu',h:'Cada forma es un SOP distinto: Torus, Sphere, Box, Tube.',opts:[['torus','Torus SOP'],['sphere','Sphere SOP'],['box','Box SOP'],['tube','Tube SOP']],v:'torus'}]},
+  {id:'phong1',type:'Phong',fam:'MAT',x:20,y:156,d:'El material: color y brillo de la superficie. Arrastralo sobre el geo1 para asignarlo.',
+   pv:(c,w,h,t,P)=>render3D(c,w,h,MESH.sphere,{rx:0,ry:t*.4,dist:3.6,col:hex(P.mcol),shin:P.shin,light:[.7,.8,-.7],bg:'#101114'}),
+   params:[{k:'mcol',l:'Diffuse Color',type:'menu',h:'El color base.',opts:[['#ff7a45','Naranja'],['#4fd6e8','Cian'],['#e55bb5','Magenta'],['#e9e9e9','Blanco']],v:'#ff7a45'},
+   {k:'shin',l:'Shininess',py:'shininess',h:'Qué tan concentrado es el brillo especular.',min:0,max:80,step:1,v:24}]},
+  {id:'geo1',type:'Geometry',fam:'COMP',x:210,y:24,d:'El objeto 3D: contiene la forma y tiene su propia posición, rotación y escala (página Xform).',
+   pv:(c,w,h,t,P,S)=>render3D(c,w,h,MESH[P.shape],{rx:P.rx*Math.PI/180,ry:S.ry,dist:4.4,wire:true,wireCol:'#c9ced8',bg:'#07090c'}),
+   params:[{k:'rys',l:'Rotate Y (°/s)',py:'ry',h:'En TD: absTime.seconds*40 en Rotate Y.',min:-120,max:120,step:1,v:35},
+   {k:'rx',l:'Rotate X',py:'rx',h:'Inclinación.',min:-90,max:90,step:1,v:28}]},
+  {id:'cam1',type:'Camera',fam:'COMP',x:210,y:156,d:'Desde dónde se mira. Moverla cambia el encuadre.',pv:(c,w,h)=>iconCam(c,w,h,FC.COMP),
+   params:[{k:'dist',l:'Translate Z',py:'tz',h:'Distancia al objeto.',min:2.6,max:9,step:.1,v:4.6}]},
+  {id:'light1',type:'Light',fam:'COMP',x:210,y:288,d:'Ilumina la escena. Sin luz, un material Phong se ve negro.',pv:(c,w,h,t)=>iconLight(c,w,h,t,FC.COMP),
+   params:[{k:'la',l:'Ángulo de la luz',h:'En TD: movés la luz con Translate/Rotate.',min:0,max:180,step:1,v:55}]},
+  {id:'render1',type:'Render',fam:'TOP',x:420,y:156,d:'Junta geometría, cámara y luces y devuelve una imagen 2D. Por defecto busca cam1 y todas las luces.',pv:(c,w,h,t,P,S)=>draw3DScene(c,w,h,P,S)},
+  {id:'null1',type:'Null',fam:'TOP',x:600,y:156,d:'Salida.',pv:(c,w,h,t,P,S)=>draw3DScene(c,w,h,P,S)}],
+  wires:[['render1','null1']],
+  refs:[['sop1','geo1','adentro'],['phong1','geo1','Material'],['geo1','render1','Geometry'],['cam1','render1','Camera'],['light1','render1','Lights']]},
+ frame:(S,P,t,dt)=>{S.ry=(S.ry||0)+dt*P.rys*Math.PI/180;},
+ view:(c,w,h,t,P,S)=>draw3DScene(c,w,h,P,S),
+ steps:[`<kbd>Tab</kbd> → <b>COMP</b> → <b>Geometry</b>. Viene con un Torus adentro: presioná <kbd>I</kbd> para entrar y <kbd>U</kbd> para salir.`,
+ `Creá un <b>Camera COMP</b> y un <b>Light COMP</b>.`,
+ `<kbd>Tab</kbd> → <b>TOP</b> → <b>Render</b>. Ya muestra el torus: por defecto usa cam1 y todas las luces.`,
+ `<kbd>Tab</kbd> → <b>MAT</b> → <b>Phong</b>. Arrastralo encima del geo1 para asignarle el material, y cambiá su color.`,
+ `En geo1, página <b>Xform</b>, escribí <code>absTime.seconds*35</code> en <code>Rotate Y</code>.`],
+ tips:[['Dentro de los COMPs','Un COMP es una caja con otra red adentro. La ruta arriba del Network Editor (por ejemplo <code>/project1/geo1</code>) te dice en qué nivel estás.'],
+ ['Wireframe','Para ver solo las aristas, asigná un <b>Wireframe MAT</b> en vez del Phong. Muy usado en estéticas técnicas.']],
+ quiz:{q:'¿Qué necesita un Render TOP para mostrar algo sombreado?',o:['Un Geometry COMP, una cámara y una luz','Un Noise TOP, un Level y un Null','Un SOP conectado con wire directo al Render','Solo un MAT'],a:0,why:'El Render TOP renderiza objetos (Geometry COMP) vistos desde una cámara e iluminados por luces. El MAT define cómo responde la superficie a esa luz.'}},
+
+{id:'l8',num:8,lvl:'Medio',fam:'TOP',title:'Feedback: la imagen que se come a sí misma',short:'Feedback TOP y estelas',
+ kicker:'El loop más famoso de TD',
+ intro:`El <b>Feedback TOP</b> te da la imagen del frame anterior. Si a esa imagen la agrandás un poquito, la oscurecés un poquito y le dibujás algo nuevo encima, se forman <b>estelas</b> y túneles infinitos. La línea punteada muestra el truco: el Feedback apunta al final de su propia cadena.`,
+ out:'null1',sel:'transform1',
+ net:{nodes:[
+  {id:'feedback1',type:'Feedback',fam:'TOP',x:20,y:24,d:'Devuelve lo que salió de comp1 en el frame anterior (parámetro Target TOP). Tiene un pulso Reset para limpiar.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.b),
+   params:[{k:'reset',l:'Reset',type:'pulse',h:'Borra la memoria del loop.'}]},
+  {id:'transform1',type:'Transform',fam:'TOP',x:190,y:24,d:'Mueve, rota y escala la imagen del frame anterior. Esto define la dirección de las estelas.',
+   pv:(c,w,h,t,P,S)=>{c.fillStyle='#000';c.fillRect(0,0,w,h);c.save();c.translate(w/2,h/2);c.rotate(P.rot*Math.PI/180);c.scale(P.scale,P.scale);c.translate(-w/2,-h/2);blit(c,w,h,S.b);c.restore();},
+   params:[{k:'scale',l:'Scale',py:'sx',h:'Más de 1: túnel hacia afuera. Menos de 1: se chupa al centro.',min:.9,max:1.1,step:.002,v:1.02},
+   {k:'rot',l:'Rotate',py:'rotate',h:'Grados por frame. Genera espirales.',min:-6,max:6,step:.1,v:1.2}]},
+  {id:'level1',type:'Level',fam:'TOP',x:360,y:24,d:'Con Opacity menor a 1 la imagen vieja se va apagando. Es el “largo” de la estela.',
+   pv:(c,w,h,t,P,S)=>{c.fillStyle='#000';c.fillRect(0,0,w,h);c.globalAlpha=P.opacity;c.save();c.translate(w/2,h/2);c.rotate(P.rot*Math.PI/180);c.scale(P.scale,P.scale);c.translate(-w/2,-h/2);blit(c,w,h,S.b);c.restore();c.globalAlpha=1;},
+   params:[{k:'opacity',l:'Opacity',py:'opacity',h:'0.9 = estela corta · 0.99 = casi infinita.',min:.6,max:.995,step:.005,v:.94}]},
+  {id:'circle1',type:'Circle',fam:'TOP',x:190,y:170,d:'Lo nuevo que se dibuja cada frame: un círculo que se mueve y cambia de color.',
+   pv:(c,w,h,t,P)=>{c.fillStyle='#000';c.fillRect(0,0,w,h);fbCircle(c,w,h,t,P);},
+   params:[{k:'rad',l:'Radius',py:'radiusx',min:.02,max:.2,step:.005,v:.07},
+   {k:'hue',l:'Velocidad de color',h:'Rota el tono con el tiempo.',min:0,max:3,step:.05,v:.6}]},
+  {id:'comp1',type:'Composite',fam:'TOP',x:540,y:96,d:'Pone el círculo nuevo encima de la estela. Su salida vuelve al feedback1.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.a)},
+  {id:'null1',type:'Null',fam:'TOP',x:710,y:96,d:'Salida.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.a)}],
+  wires:[['feedback1','transform1'],['transform1','level1'],['level1','comp1',0],['circle1','comp1',1],['comp1','null1']],
+  refs:[['comp1','feedback1','Target TOP']]},
+ frame:(S,P,t,dt)=>fbFrame(S,P,t,dt),
+ onPulse:(k,S)=>{if(S.a){for(const b of[S.a,S.b]){b.x.fillStyle='#000';b.x.fillRect(0,0,b.w,b.h);}}},
+ view:(c,w,h,t,P,S)=>blit(c,w,h,S.a),
+ steps:[`Creá un <b>Circle TOP</b> y animá su <code>Center</code> con <code>math.sin(absTime.seconds)*0.3</code> en X.`,
+ `Creá un <b>Feedback TOP</b>, seguido de un <b>Transform TOP</b> (Scale 1.02) y un <b>Level TOP</b> (página Post, <code>Opacity</code> 0.94).`,
+ `Creá un <b>Composite TOP</b> con dos entradas: level1 y circle1. Operation en Over o Add.`,
+ `Volvé al feedback1 y en <code>Target TOP</code> escribí <code>comp1</code>. Se cierra el loop.`,
+ `Si se satura, apretá el pulso <code>Reset</code> del Feedback TOP.`],
+ tips:[['Evitar el banding','En las estelas largas aparecen escalones de color. En la página Common de los TOPs del loop subí <code>Pixel Format</code> a 16-bit float.'],
+ ['Variaciones','Cambiá el Transform por un Displace TOP con ruido y obtenés humo líquido. Agregá un HSV Adjust en el loop y el color va rotando en cada vuelta.']],
+ quiz:{q:'¿Qué pasa si subís la Opacity del Level dentro del loop a 1.0?',o:['La estela nunca se borra y la imagen se satura','La imagen se pone negra','El feedback se desactiva','No cambia nada'],a:0,why:'Sin pérdida en cada vuelta, todo lo dibujado queda para siempre y se acumula hasta llenar la pantalla.'}},
+
+{id:'l9',num:9,lvl:'Medio',fam:'CHOP',title:'Audio reactivo',short:'Analyze, Math, Lag',
+ kicker:'Visuales que bailan',
+ intro:`La cadena clásica: audio → <b>Analyze CHOP</b> (cuánta energía hay ahora) → <b>Math</b> (llevarlo a un rango útil) → <b>Lag</b> (suavizar) → referencia a un parámetro. Acá el audio es una base simulada; en TD usarías tu placa de sonido o un archivo.`,
+ out:'circle1',sel:'lag1',
+ net:{nodes:[
+  {id:'audiodevin1',type:'Audio Device In',fam:'CHOP',x:20,y:30,d:'Entra el sonido de tu placa o micrófono. Para probar con un tema, usá Audio File In CHOP.',
+   pv:(c,w,h,t,P)=>scope(c,w,h,t,P,.5),
+   params:[{k:'bpm',l:'Tempo (simulado)',h:'BPM de la base de prueba.',min:80,max:160,step:1,v:122}]},
+  {id:'analyze1',type:'Analyze',fam:'CHOP',x:190,y:30,d:'Resume miles de muestras en un solo número por frame.',pv:(c,w,h,t,P,S)=>plotArr(c,w,h,S.raw||[],0,.8),
+   params:[{k:'fn',l:'Function',py:'function',type:'menu',h:'RMS Power = energía promedio. Maximum = el pico.',opts:[['rms','RMS Power'],['max','Maximum']],v:'rms'}]},
+  {id:'math1',type:'Math',fam:'CHOP',x:360,y:30,d:'Escala el valor para que llegue al rango que querés.',pv:(c,w,h,t,P,S)=>plotArr(c,w,h,(S.raw||[]).map(v=>v*P.gain),0,1.6),
+   params:[{k:'gain',l:'Multiply',py:'gain',h:'Más ganancia = reacción más grande.',min:.2,max:3,step:.05,v:1.4}]},
+  {id:'lag1',type:'Lag',fam:'CHOP',x:530,y:30,d:'Suaviza: el valor sigue al audio pero con inercia. Sin esto todo tiembla.',pv:(c,w,h,t,P,S)=>plotArr(c,w,h,S.lag||[],0,1.6),
+   params:[{k:'lin',l:'Lag (subida)',py:'lag1',h:'Segundos para subir. Bajo = ataque rápido.',min:0,max:.5,step:.01,v:.02},
+   {k:'lout',l:'Lag (bajada)',py:'lag2',h:'Segundos para bajar. Más alto = caída lenta.',min:0,max:1.5,step:.01,v:.35}]},
+  {id:'null1',type:'Null',fam:'CHOP',x:700,y:30,d:'El valor final, listo para referenciar.',pv:(c,w,h,t,P,S)=>plotArr(c,w,h,S.lag||[],0,1.6)},
+  {id:'circle1',type:'Circle',fam:'TOP',x:530,y:180,d:"Radius = op('null1')['chan1'] * 0.3 + 0.05",pv:(c,w,h,t,P,S)=>drawCircleTop(c,w,h,.05+(S.cur||0)*.3)}],
+  wires:[['audiodevin1','analyze1'],['analyze1','math1'],['math1','lag1'],['lag1','null1']],
+  refs:[['null1','circle1','Radius']]},
+ frame:(S,P,t,dt)=>audioFrame(S,P,t,dt),
+ view:(c,w,h,t,P,S)=>audioView(c,w,h,t,P,S),
+ steps:[`Creá un <b>Audio Device In CHOP</b> (o <b>Audio File In</b> con un tema). Para escucharlo, sumá un <b>Audio Device Out</b>.`,
+ `Agregá un <b>Analyze CHOP</b> con <code>Function</code> en <b>RMS Power</b>.`,
+ `Un <b>Math CHOP</b> para escalar (Multiply) o remapear (Range), y un <b>Lag CHOP</b>: el parámetro <code>Lag</code> tiene dos valores, subida y bajada.`,
+ `Cerrá con un <b>Null CHOP</b> y referencialo donde quieras: <code>op('null1')['chan1']</code> en el radio de un círculo, la escala de un Transform o el Period de un Noise.`],
+ tips:[['Separar graves','Antes del Analyze, un <b>Audio Filter CHOP</b> en lowpass deja solo los graves: los visuales reaccionan al bombo y no a todo.'],
+ ['Ver las frecuencias','El <b>Audio Spectrum CHOP</b> te da el espectro completo. Con <b>CHOP to TOP</b> lo convertís en una imagen para hacer barras o texturas.']],
+ quiz:{q:'¿Para qué sirve el Lag CHOP en una cadena audio-reactiva?',o:['Retrasa el audio para sincronizarlo','Suaviza: sube y baja con inercia para que no tiemble','Convierte audio en imagen','Aumenta el volumen'],a:1,why:'El Lag filtra los saltos bruscos. Con subida rápida y bajada lenta tenés golpes marcados que se apagan con elegancia.'}},
+
+{id:'l10',num:10,lvl:'Medio',fam:'SOP',title:'Instancing: mil copias en un render',short:'Grid SOP, SOP to CHOP, instancias',
+ kicker:'Muchos objetos, poco costo',
+ intro:`Con <b>instancing</b> la placa de video dibuja la misma forma muchas veces, cada copia en la posición que le indica un CHOP. Acá los puntos de un <b>Grid SOP</b>, deformados por un <b>Noise SOP</b>, se vuelven canales <code>tx ty tz</code>, y cada muestra ubica un cubo.`,
+ out:'render1',sel:'noise1',
+ net:{nodes:[
+  {id:'grid1',type:'Grid',fam:'SOP',x:20,y:30,d:'Una grilla de puntos. Cada punto va a ser un cubo.',pv:(c,w,h,t,P)=>gridThumb(c,w,h,P,t,false),
+   params:[{k:'cols',l:'Columns',py:'cols',min:4,max:22,step:1,v:14},{k:'rows',l:'Rows',py:'rows',min:4,max:22,step:1,v:14}]},
+  {id:'noise1',type:'Noise',fam:'SOP',x:180,y:30,d:'Desplaza los puntos con ruido. Animado con absTime.seconds en su página Transform.',pv:(c,w,h,t,P)=>gridThumb(c,w,h,P,t,true),
+   params:[{k:'amp',l:'Amplitude',py:'amp',h:'Cuánto suben y bajan los puntos.',min:0,max:2,step:.05,v:1},
+   {k:'nspd',l:'Velocidad',h:'Translate × absTime.seconds.',min:0,max:2,step:.05,v:.45},
+   {k:'nper',l:'Period',py:'period',h:'Tamaño de las olas.',min:.3,max:3,step:.05,v:1}]},
+  {id:'soptochop1',type:'SOP to CHOP',fam:'CHOP',x:340,y:30,d:'Convierte cada punto en una muestra. Ojo: acá el eje horizontal no es tiempo, es el número de punto.',pv:(c,w,h,t,P)=>sopChopThumb(c,w,h,P,t)},
+  {id:'null1',type:'Null',fam:'CHOP',x:500,y:30,d:'Canales tx, ty, tz con una muestra por punto.',pv:(c,w,h,t,P)=>sopChopThumb(c,w,h,P,t)},
+  {id:'box1',type:'Box',fam:'SOP',x:500,y:170,d:'La forma que se copia. Vive dentro de geo1.',pv:(c,w,h,t)=>render3D(c,w,h,MESH.box,{rx:.5,ry:t*.5,dist:4.5,wire:true,wireCol:FC.SOP,bg:'#07090c'}),
+   params:[{k:'bsize',l:'Size',py:'sizex',h:'Tamaño de cada cubo.',min:.3,max:1,step:.02,v:.62}]},
+  {id:'geo1',type:'Geometry',fam:'COMP',x:670,y:100,d:'Página Instance: Instancing On, Instance OP = null1, Translate X/Y/Z = tx/ty/tz.',pv:(c,w,h,t,P)=>isoScene(c,w,h,t,P),
+   params:[{k:'colH',l:'Color por altura',type:'toggle',h:'Las instancias también aceptan canales de color.',v:true}]},
+  {id:'render1',type:'Render',fam:'TOP',x:830,y:100,d:'Renderiza todas las instancias en una sola pasada.',pv:(c,w,h,t,P)=>isoScene(c,w,h,t,P)}],
+  wires:[['grid1','noise1'],['noise1','soptochop1'],['soptochop1','null1']],
+  refs:[['null1','geo1','Instance OP'],['box1','geo1','adentro'],['geo1','render1','Geometry']]},
+ view:(c,w,h,t,P)=>isoScene(c,w,h,t,P,true),
+ steps:[`Creá un <b>Grid SOP</b>. En <code>Orientation</code> elegí <b>ZX Plane</b> para que quede como un piso, y ajustá <code>Rows</code> y <code>Columns</code>.`,
+ `Agregá un <b>Noise SOP</b>: subí <code>Amplitude</code> y animalo poniendo <code>absTime.seconds*0.5</code> en un Translate de su página Transform.`,
+ `Agregá un <b>SOP to CHOP</b> y un <b>Null CHOP</b>. Botón del medio: vas a ver tx, ty, tz con tantas muestras como puntos.`,
+ `Dentro de un <b>Geometry COMP</b> poné un <b>Box SOP</b> chico. En la página <b>Instance</b> activá <code>Instancing</code>, poné <code>null1</code> en <code>Instance OP</code> y asigná tx, ty, tz.`,
+ `Con cámara, luz y Render TOP ya ves cientos de cubos moviéndose.`],
+ tips:[['Por qué es rápido','Sin instancing, 400 cubos serían 400 objetos. Con instancing es uno solo dibujado 400 veces por la GPU. Escala a decenas de miles.'],
+ ['Más canales','Además de posición podés mandar rotación, escala y color por instancia. Un Noise CHOP o un Pattern CHOP con la misma cantidad de muestras sirve como fuente.']],
+ quiz:{q:'Con un Grid SOP de 10×10 y SOP to CHOP, ¿cuántas muestras tiene el canal tx?',o:['10','20','100','60 por segundo'],a:2,why:'Una muestra por punto: 10 × 10 = 100. En este CHOP las muestras representan puntos, no tiempo.'}},
+
+{id:'l11',num:11,lvl:'Medio',fam:'DAT',title:'Python dentro de TouchDesigner',short:'op(), par, callbacks',
+ kicker:'Controlar la red con código',
+ intro:`Todo lo que hacés con el mouse se puede hacer con Python. <code>op('noise1')</code> te da un operador y <code>.par</code> sus parámetros. Probá la consola de abajo: hacé clic en un comando o escribí el tuyo, y mirá cómo cambia la red de arriba.`,
+ out:'null1',sel:'switch1',
+ net:{nodes:[
+  {id:'noise1',type:'Noise',fam:'TOP',x:20,y:24,d:'par.period · par.harmonics · par.tz',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.b.raw),
+   params:[{k:'period',l:'Period',py:'period',min:.5,max:8,step:.1,v:2.5},{k:'harmonics',l:'Harmonics',py:'harmonics',min:0,max:6,step:1,v:3},{k:'speed',l:'Translate Z × tiempo',py:'tz',min:0,max:2,step:.05,v:.4}]},
+  {id:'level1',type:'Level',fam:'TOP',x:180,y:24,d:'par.brightness1 · par.contrast · par.invert',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.b.lev),
+   params:[{k:'brightness',l:'Brightness',py:'brightness1',min:0,max:2,step:.01,v:1},{k:'contrast',l:'Contrast',py:'contrast',min:0,max:3,step:.01,v:1.3},{k:'invert',l:'Invert',py:'invert',type:'toggle',v:false}]},
+  {id:'ramp1',type:'Ramp',fam:'TOP',x:20,y:150,d:'Paleta fuego.',pv:(c,w,h)=>rampDraw(c,w,h,'fuego')},
+  {id:'ramp2',type:'Ramp',fam:'TOP',x:20,y:260,d:'Paleta océano.',pv:(c,w,h)=>rampDraw(c,w,h,'oceano')},
+  {id:'ramp3',type:'Ramp',fam:'TOP',x:20,y:370,d:'Paleta ácida.',pv:(c,w,h)=>rampDraw(c,w,h,'acido')},
+  {id:'switch1',type:'Switch',fam:'TOP',x:200,y:240,d:'Elige una de sus entradas según par.index (0, 1, 2…). Perfecto para cambiar con código.',pv:(c,w,h,t,P)=>rampDraw(c,w,h,P.pal),
+   params:[{k:'index',l:'Index',py:'index',h:'Qué entrada deja pasar.',min:0,max:2,step:1,v:0}]},
+  {id:'lookup1',type:'Lookup',fam:'TOP',x:380,y:120,d:'Colorea el ruido con la paleta elegida.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.b.col)},
+  {id:'null1',type:'Null',fam:'TOP',x:550,y:120,d:'Salida.',pv:(c,w,h,t,P,S)=>blit(c,w,h,S.b.col)}],
+  wires:[['noise1','level1'],['level1','lookup1',0],['switch1','lookup1',1],['ramp1','switch1',0],['ramp2','switch1',1],['ramp3','switch1',2],['lookup1','null1']]},
+ frame:(S,P,t)=>{P.pal=['fuego','oceano','acido'][P.index|0];computeNoise(S,P,t);},
+ view:(c,w,h,t,P,S)=>blit(c,w,h,S.b.col),
+ extra:`<section class="sec"><h2>Textport de práctica <small>simulado</small></h2>
+ <div class="cons"><div class="ct">Textport · /project1</div>
+ <div class="cmds" id="cmds"></div>
+ <div class="out" id="pyout" aria-live="polite"># Hacé clic en un comando o escribí uno abajo.
+# Operadores en esta red: noise1, level1, switch1, lookup1, null1</div>
+ <form class="inrow" id="pyform"><span>&gt;&gt;&gt;</span><input id="pyin" autocomplete="off" spellcheck="false" placeholder="op('noise1').par.period = 4"><button type="submit">Run</button></form></div></section>`,
+ mount:mountConsole,
+ steps:[`Abrí el <b>Textport</b> desde el menú <b>Dialogs → Textport and DATs</b> (atajo <kbd>Alt</kbd>+<kbd>T</kbd>). Es la consola de Python de TD.`,
+ `Escribí <code>op('noise1').par.period = 4</code> y apretá Enter. El parámetro cambia como si lo hubieras movido a mano.`,
+ `Para scripts más largos, creá un <b>Text DAT</b>, escribí tu código y hacé clic derecho → <b>Run Script</b>.`,
+ `Para reaccionar a eventos usá un <b>CHOP Execute DAT</b>: apuntalo a un CHOP y TD llama a tus funciones cuando el valor cambia.`],
+ tips:[['me y parent()','<code>me</code> es el operador donde está escrito el código. <code>parent()</code> es el COMP que lo contiene. Sirven para escribir código que funcione aunque copies el componente.'],
+ ['Leer vs. escribir',`<code>op('noise1').par.period</code> devuelve el parámetro; con <code>.eval()</code> obtenés el número. Para asignar alcanza con <code>=</code>.`]],
+ code:{title:'CHOP Execute DAT · CHOPs: null1',src:`# Se ejecuta cada vez que cambia el valor del canal
+def onValueChange(channel, sampleIndex, val, prev):
+    op('level1').par.brightness1 = 0.5 + val
+    return
+
+# Se ejecuta cuando el canal pasa de 0 a distinto de 0
+def onOffToOn(channel, sampleIndex, val, prev):
+    sw = op('switch1')
+    sw.par.index = (sw.par.index.eval() + 1) % 3
+    return`},
+ quiz:{q:"¿Qué devuelve op('noise9') si no existe ningún operador con ese nombre?",o:['Crea uno nuevo','None','Un error de sintaxis','El último operador creado'],a:1,why:"op() devuelve None si no encuentra nada. Por eso op('noise9').par falla con un error de NoneType."}}
+];
+
+/* ---- helpers de lecciones ---- */
+function hex(s){return[parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5,7),16)];}
+function chopOut(P,t){return(lfo(P.type,t*P.freq)*P.amp+n1(t*P.nrate,7.1)*P.namp)*P.mult+P.add;}
+function radChop(P,t){return P.lo+(Math.sin(TAU*t*P.freq)+1)/2*(P.hi-P.lo);}
+const MODES={const:{src:'0.25',col:'#d8d8d8',name:'CONSTANTE'},export:{src:"null1:chan1 (export)",col:FC.CHOP,name:'EXPORT'},ref:{src:"op('null1')['chan1']",col:'#5aa9ff',name:'EXPRESIÓN'},time:{src:'absTime.seconds % 1 * 0.45',col:'#5aa9ff',name:'EXPRESIÓN'},sin:{src:'math.sin(absTime.seconds*3)*0.15 + 0.3',col:'#5aa9ff',name:'EXPRESIÓN'}};
+function radius(P,t){switch(P.mode){case'const':return .25;case'time':return(t%1)*.45;case'sin':return Math.sin(t*3)*.15+.3;default:return radChop(P,t);}}
+function drawCircleTop(c,w,h,r){c.fillStyle='#000';c.fillRect(0,0,w,h);const R=Math.max(1,r*h);const g=c.createRadialGradient(w/2,h/2,R*.9,w/2,h/2,R*1.05);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.arc(w/2,h/2,R*1.05,0,TAU);c.fill();}
+
+function compFrame(S,P,t){const W=480,H=270;if(!S.ramp){S.ramp=mk(W,H);S.txt=mk(W,H);S.comp=mk(W,H);S.small=mk(W,H);S.blur=mk(W,H);}
+  const hue=t*P.rspeed*40,r=S.ramp.x;let g;
+  if(P.rtype==='r'){g=r.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.6);}else{g=r.createLinearGradient(0,0,W,0);}
+  g.addColorStop(0,`hsl(${hue%360},85%,55%)`);g.addColorStop(.5,`hsl(${(hue+90)%360},80%,40%)`);g.addColorStop(1,`hsl(${(hue+200)%360},90%,60%)`);r.fillStyle=g;r.fillRect(0,0,W,H);
+  const x=S.txt.x;x.clearRect(0,0,W,H);x.fillStyle=P.tcol;x.font=`800 ${P.fs*H}px "Bricolage Grotesque", sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(P.word,W/2,H/2+Math.sin(t*1.4)*H*.05);
+  x.beginPath();x.arc(W/2+Math.cos(t)*W*.32,H/2+Math.sin(t*1.7)*H*.28,H*.13,0,TAU);x.fill();
+  const cc=S.comp.x;cc.globalCompositeOperation='source-over';cc.drawImage(S.ramp.c,0,0);cc.globalCompositeOperation=P.op;cc.drawImage(S.txt.c,0,0);cc.globalCompositeOperation='source-over';
+  const b=S.blur.x;if(P.blur>0){const f=1/(1+P.blur*.7),sw=Math.max(2,W*f|0),sh=Math.max(2,H*f|0);S.small.x.clearRect(0,0,W,H);S.small.x.imageSmoothingEnabled=true;S.small.x.drawImage(S.comp.c,0,0,sw,sh);b.imageSmoothingEnabled=true;b.drawImage(S.small.c,0,0,sw,sh,0,0,W,H);}else b.drawImage(S.comp.c,0,0);}
+
+function fbCircle(c,w,h,t,P){const x=w/2+Math.cos(t*1.3)*w*.3,y=h/2+Math.sin(t*2.1)*h*.3;c.fillStyle=`hsl(${(t*P.hue*60)%360},90%,62%)`;c.beginPath();c.arc(x,y,Math.max(1,P.rad*h),0,TAU);c.fill();}
+function fbFrame(S,P,t,dt){const W=480,H=270;if(!S.a){S.a=mk(W,H);S.b=mk(W,H);for(const b of[S.a,S.b]){b.x.fillStyle='#000';b.x.fillRect(0,0,W,H);}}
+  if(dt<=0)return;const B=S.b.x;B.globalAlpha=1;B.fillStyle='#000';B.fillRect(0,0,W,H);B.save();B.globalAlpha=P.opacity;B.translate(W/2,H/2);B.rotate(P.rot*Math.PI/180);B.scale(P.scale,P.scale);B.translate(-W/2,-H/2);B.drawImage(S.a.c,0,0);B.restore();B.globalAlpha=1;fbCircle(B,W,H,t,P);
+  const tmp=S.a;S.a=S.b;S.b=tmp;}
+
+function draw3DScene(c,w,h,P,S){const a=P.la*Math.PI/180;render3D(c,w,h,MESH[P.shape],{rx:P.rx*Math.PI/180,ry:S.ry||0,dist:P.dist,col:hex(P.mcol),shin:P.shin,light:[Math.cos(a),.65,-Math.sin(a)],bg:'#0a0b0e'});}
+
+function audioSample(tau,bpm){const beat=tau*bpm/60,ph=beat-Math.floor(beat),k=Math.exp(-ph*7),kick=k*Math.sin(TAU*(45+90*k*k)*tau);
+  const ob=beat+.5,off=ob-Math.floor(ob),hat=Math.exp(-off*38)*(h3(Math.floor(tau*22050),3,5)*2-1)*.38;
+  const bar=Math.floor(beat/4),bass=.16*Math.sin(TAU*(bar%2?55:41.2)*tau)*(.55+.45*Math.sin(TAU*beat*.5));return kick*.9+hat+bass;}
+function audioFrame(S,P,t,dt){let s=0,m=0;const N=600;for(let i=0;i<N;i++){const v=audioSample(t-i/22050,P.bpm);s+=v*v;m=Math.max(m,Math.abs(v));}
+  const raw=P.fn==='max'?m*.7:Math.sqrt(s/N);S.rawNow=raw;const target=raw*P.gain;
+  if(S.cur==null)S.cur=0;if(dt>0){const lag=target>S.cur?P.lin:P.lout;S.cur+=(target-S.cur)*(lag<=0?1:1-Math.exp(-dt/lag));
+    (S.raw=S.raw||[]).push(raw);(S.lag=S.lag||[]).push(S.cur);if(S.raw.length>240){S.raw.shift();S.lag.shift();}}}
+function scope(c,w,h,t,P,span){chopBg(c,w,h);c.strokeStyle=FC.CHOP;c.lineWidth=1;c.beginPath();const N=Math.max(60,w|0);for(let k=0;k<=N;k++){const tau=t-span+span*k/N,v=audioSample(tau,P.bpm);const y=h/2-v*h*.42;k?c.lineTo(k/N*w,y):c.moveTo(0,y);}c.stroke();}
+function audioView(c,w,h,t,P,S){c.fillStyle='#07080a';c.fillRect(0,0,w,h);const L=w*.56,pad=12;
+  c.save();c.translate(pad,pad);scope(c,L-pad*2,h*.42,t,P,1.2);c.restore();
+  c.save();c.translate(pad,h*.42+pad*2);const gh=h*.58-pad*3,gw=L-pad*2;chopBg(c,gw,gh);plotArr(c,gw,gh,(S.raw||[]).map(v=>v*P.gain),0,1.6,{noBg:true,col:'#3c6e45',lw:1});plotArr(c,gw,gh,S.lag||[],0,1.6,{noBg:true,col:FC.CHOP,lw:2.2});
+  c.font='11px "JetBrains Mono", monospace';c.fillStyle='#6b707c';c.fillText('math1 (crudo)',8,14);c.fillStyle=FC.CHOP;c.fillText('lag1 (suave)',110,14);c.restore();
+  c.fillStyle='#6b707c';c.font='11px "JetBrains Mono", monospace';c.fillText('audiodevin1 · forma de onda',pad+6,pad+14);
+  const cx=L+(w-L)/2,cy=h/2,v=S.cur||0,R=Math.min(w-L,h)*(.12+v*.28);
+  for(let i=4;i>=1;i--){c.strokeStyle=`rgba(162,116,224,${.12*i})`;c.lineWidth=2;c.beginPath();c.arc(cx,cy,R+i*10*v*3,0,TAU);c.stroke();}
+  c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,R,0,TAU);c.fill();
+  c.fillStyle=FC.CHOP;c.font='600 13px "JetBrains Mono", monospace';const s=`chan1 = ${v.toFixed(3)}`;c.fillText(s,cx-c.measureText(s).width/2,h-16);}
+
+function hAt(P,i,j,t){return(fbm(i*.22/P.nper,j*.22/P.nper,t*P.nspd,3)-.5)*2.4*P.amp;}
+function gridThumb(c,w,h,P,t,disp){c.fillStyle='#07090c';c.fillRect(0,0,w,h);const C=P.cols,R=P.rows,cell=Math.min(w/(C+R+2),h/((C+R)/2+4))*1.0,ox=w/2-((C-R)/2)*cell,oy=h/2-(C+R-2)*cell/4+(disp?cell:0);
+  c.fillStyle=FC.SOP;c.strokeStyle='rgba(79,151,227,.35)';c.lineWidth=.6;
+  for(let j=0;j<R;j++)for(let i=0;i<C;i++){const x=ox+(i-j)*cell,y=oy+(i+j)*cell/2-(disp?hAt(P,i,j,t)*cell*2:0);c.fillRect(x-1,y-1,2,2);}}
+function sopChopThumb(c,w,h,P,t){chopBg(c,w,h);const C=P.cols,R=P.rows,n=C*R,tx=[],ty=[],tz=[];for(let j=0;j<R;j++)for(let i=0;i<C;i++){tx.push(i/(C-1)*2-1);tz.push(j/(R-1)*2-1);ty.push(hAt(P,i,j,t));}
+  plotArr(c,w,h,tx,-1.6,1.6,{noBg:true,col:'#ff6b5a',lw:1});plotArr(c,w,h,tz,-1.6,1.6,{noBg:true,col:'#5aa9ff',lw:1});plotArr(c,w,h,ty,-1.6,1.6,{noBg:true,col:FC.CHOP,lw:1.2});}
+function isoScene(c,w,h,t,P,big){c.fillStyle='#0a0b0e';c.fillRect(0,0,w,h);const C=P.cols,R=P.rows,cell=Math.min(w*.92/(C+R),h*.8/((C+R)/2+5)),ox=w/2-((C-R)/2)*cell,oy=h/2-(C+R-2)*cell/4+cell*1.4,s=cell*P.bsize;
+  const lut=LUT.acido;for(let d=0;d<C+R-1;d++)for(let i=0;i<C;i++){const j=d-i;if(j<0||j>=R)continue;const hh=hAt(P,i,j,t),x=ox+(i-j)*cell,y=oy+(i+j)*cell/2;let col=[150,160,180];
+    if(P.colH){const k=(clamp(hh/2.4+.5)*255|0)*3;col=[lut[k],lut[k+1],lut[k+2]].map(v=>Math.max(40,v));}isoCube(c,x,y,s,hh*cell*1.6,col);}
+  if(big){c.fillStyle='#6b707c';c.font='11px "JetBrains Mono", monospace';c.fillText(`${C*R} instancias · 1 Geometry COMP`,12,h-12);}}
+
+/* ============ estado y loop ============ */
+let CUR=null,playing=!REDUCED,T=0,last=performance.now();
+let DONE=new Set();try{DONE=new Set(JSON.parse(localStorage.getItem('nan-done')||'[]'));}catch(e){}
+function saveDone(){try{localStorage.setItem('nan-done',JSON.stringify([...DONE]));}catch(e){}updateNav();}
+
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;const d=playing?dt:0;T+=d;
+  if(CUR){const{L,P,S}=CUR;try{
+    if(L&&L.frame)L.frame(S,P,T,d);
+    for(const th of CUR.thumbs){const c=th.ctx;c.setTransform(DPR,0,0,DPR,0,0);th.n.pv&&th.n.pv(c,120,68,T,P,S);}
+    if(CUR.view&&L.view){const c=CUR.view,cv=c.canvas;c.setTransform(DPR,0,0,DPR,0,0);L.view(c,cv._w,cv._h,T,P,S);}
+    for(const ex of CUR.extra){ex.ctx.setTransform(DPR,0,0,DPR,0,0);ex.fn(ex.ctx,ex.w,ex.h,T);}
+    const fr=document.getElementById('frame');if(fr)fr.textContent=`frame ${1+Math.floor(T*60)}`;
+  }catch(e){console.error(e);}}
+  requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+/* ============ navegación ============ */
+function updateNav(){const g=(lvl)=>LESSONS.filter(l=>l.lvl===lvl).map(l=>`<li><a href="#${l.id}" data-id="${l.id}" class="${DONE.has(l.id)?'done':''}" style="--c:${FC[l.fam]}"><span class="nb">${l.num}</span><span class="tt">${l.title}</span><span class="ck">✓</span></a></li>`).join('');
+  $('#nav').innerHTML=`<div class="grp"><h4>Básico</h4><ul>${g('Básico')}</ul></div><div class="grp"><h4>Medio</h4><ul>${g('Medio')}</ul></div><div class="grp"><h4>Referencia</h4><ul><li><a href="#atajos" data-id="atajos"><span class="nb" style="background:var(--sel)">⌘</span><span class="tt">Atajos y vocabulario</span></a></li></ul></div>`;
+  const n=DONE.size;$('#progt').textContent=`${n} de ${LESSONS.length} lecciones completas`;$('#progb').style.width=(n/LESSONS.length*100)+'%';markActive();}
+function markActive(){const id=location.hash.slice(1)||'inicio';document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.id===id);if(a.dataset.id===id&&window.innerWidth<880)a.scrollIntoView({block:'nearest',inline:'center'});});}
+
+function go(id){CUR=null;const L=LESSONS.find(l=>l.id===id);
+  if(L)renderLesson(L);else if(id==='atajos')renderShortcuts();else renderHome();
+  markActive();window.scrollTo(0,0);}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+function hl(src){return esc(src).split('\n').map(line=>{const i=line.indexOf('#');let code=i>=0?line.slice(0,i):line,cm=i>=0?line.slice(i):'';
+  code=code.replace(/(&#39;|')([^']*?)(')/g,'<span class="st">\'$2\'</span>').replace(/\b(def|return|import|for|in|if|else)\b/g,'<span class="kw">$1</span>');return code+(cm?`<span class="cm">${cm}</span>`:'');}).join('\n');}
+
+function lessonNav(L){const i=LESSONS.indexOf(L),p=LESSONS[i-1],n=LESSONS[i+1];
+  return `<nav class="lnav">${p?`<a href="#${p.id}"><small>← Anterior</small>${p.num}. ${p.title}</a>`:`<a href="#inicio"><small>← Volver</small>Mapa del curso</a>`}${n?`<a class="nx" href="#${n.id}"><small>Siguiente →</small>${n.num}. ${n.title}</a>`:`<a class="nx" href="#atajos"><small>Referencia →</small>Atajos y vocabulario</a>`}</nav>`;}
+
+function renderLesson(L){
+  const P={},S={};
+  if(L.net)for(const n of L.net.nodes)for(const p of(n.params||[]))if(p.type!=='pulse')P[p.k]=p.v;
+  CUR={L,P,S,thumbs:[],view:null,extra:[]};
+  let stage='';
+  if(L.net)stage=`<section class="stage"><div class="netbar"><span>Network Editor</span><b>/project1</b><span class="hint">Tocá un nodo para ver sus parámetros</span></div>
+   <div class="net-wrap"><div class="net" id="net"></div></div>
+   <div class="split"><div class="viewer"><div class="vbar">Viewer · <b>${L.out}</b><span>1280×720</span></div><div class="vwrap" id="vwrap"><canvas id="view"></canvas></div>
+   <div class="tl"><button id="play" aria-label="Pausa o play">${playing?'❚❚':'▶'}</button><span class="fr" id="frame"></span><span class="sp">60 fps</span></div></div>
+   <div class="params" id="params"></div></div></section>`;
+  else if(L.custom==='iface')stage=ifaceHTML();else if(L.custom==='fams')stage=famsHTML();
+  const steps=`<section class="sec"><h2>Hacelo en TouchDesigner</h2><ol class="steps">${L.steps.map(s=>`<li><span>${s}</span></li>`).join('')}</ol></section>`;
+  const tips=`<section class="sec"><h2>Para tener en cuenta</h2><div class="tips">${L.tips.map(([a,b])=>`<div class="tip"><b>${a}</b>${b}</div>`).join('')}</div>${L.code?`<div class="code"><div class="ct">${L.code.title}</div><pre>${hl(L.code.src)}</pre></div>`:''}</section>`;
+  const q=L.quiz,quiz=`<section class="quiz"><h3>Chequeo rápido</h3><p class="q">${esc(q.q)}</p><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="why" id="why" hidden></p></section>`;
+  $('#main').innerHTML=`<header class="lhead"><div class="eyebrow"><span>Lección ${L.num}</span><span class="pill ${L.lvl==='Medio'?'medio':''}">${L.lvl}</span><span>${L.kicker}</span></div><h1>${L.title}</h1><p class="lead">${L.intro}</p></header>
+   ${stage}${L.extra||''}<div class="cols">${steps}${tips}</div>${quiz}${lessonNav(L)}`;
+  if(L.net){buildNet(L);setupViewer();const pb=$('#play');pb.onclick=()=>{playing=!playing;pb.textContent=playing?'❚❚':'▶';};}
+  if(L.custom==='iface')mountIface();if(L.custom==='fams')mountFams();
+  if(L.mount)L.mount();
+  document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===q.a,why=$('#why');
+    document.querySelectorAll('.opts button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
+    why.hidden=false;why.className='why '+(ok?'good':'badw');why.textContent=ok?q.why:'Probá otra opción. Pista: releé la lección de arriba.';
+    if(ok){DONE.add(L.id);saveDone();}});
+}
+
+function buildNet(L){const net=$('#net'),nodes=L.net.nodes,byId=Object.fromEntries(nodes.map(n=>[n.id,n]));
+  const W=Math.max(...nodes.map(n=>n.x))+160,H=Math.max(...nodes.map(n=>n.y))+128;net.style.width=W+'px';net.style.height=H+'px';
+  const nIn={};for(const[a,b,i=0]of L.net.wires)nIn[b]=Math.max(nIn[b]||1,i+1);
+  const bez=(x1,y1,x2,y2)=>{const dx=Math.max(46,Math.abs(x2-x1)*.45);return`M${x1} ${y1} C${x1+dx} ${y1}, ${x2-dx} ${y2}, ${x2} ${y2}`;};
+  let svg=`<svg class="wires" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+  for(const[a,b,lab]of(L.net.refs||[])){const A=byId[a],B=byId[b],x1=A.x+122,y1=A.y+70,x2=B.x,y2=B.y+76,d=bez(x1,y1,x2,y2);
+    svg+=`<path class="ref" d="${d}"/><circle cx="${x2}" cy="${y2}" r="2.5" fill="#9aa0ab"/>`;if(lab){const mx=(x1+x2)/2,my=(y1+y2)/2;svg+=`<text x="${mx}" y="${my-5}" text-anchor="middle">${esc(lab)}</text>`;}}
+  for(const[a,b,i=0]of L.net.wires){const A=byId[a],B=byId[b],x1=A.x+122,y1=A.y+54,x2=B.x,y2=B.y+20+(i+1)*68/(nIn[b]+1),d=bez(x1,y1,x2,y2);
+    svg+=`<path class="w" d="${d}" stroke="${FC[A.fam]}"/>${REDUCED?'':`<path class="flow" d="${d}"/>`}<circle cx="${x1}" cy="${y1}" r="3" fill="${FC[A.fam]}"/><circle cx="${x2}" cy="${y2}" r="3" fill="${FC[A.fam]}"/>`;}
+  svg+='</svg>';
+  const P=CUR.P;
+  net.innerHTML=svg+nodes.map(n=>`<button class="node" data-id="${n.id}" style="left:${n.x}px;top:${n.y}px;--fam:${FC[n.fam]}" aria-label="${n.id}"><div class="hd"><span class="nm">${n.nameOf?n.nameOf(P):n.id}</span><span class="fm">${n.fam}</span></div><canvas></canvas><div class="cap">${n.typeOf?n.typeOf(P):n.type} ${n.fam}</div></button>`).join('');
+  for(const n of nodes){const el=net.querySelector(`[data-id="${n.id}"]`);CUR.thumbs.push({n,ctx:setupCanvas(el.querySelector('canvas'),120,68)});el.onclick=()=>selectNode(n);}
+  selectNode(byId[L.sel]||nodes[0]);}
+
+function selectNode(n){CUR.sel=n;document.querySelectorAll('.node').forEach(e=>e.classList.toggle('sel',e.dataset.id===n.id));renderParams();}
+function fmt(v,st){return st>=1?String(Math.round(v)):(+v).toFixed(st<.01?3:2);}
+function renderParams(){const n=CUR.sel,P=CUR.P,el=$('#params');if(!el||!n)return;const L=CUR.L,lid=L.id;
+  const rows=(n.params||[]).map(p=>{const id=`p-${lid}-${p.k}`,lab=`<label for="${id}">${p.l}${p.py?`<code>par.${p.py}</code>`:''}${p.h?`<small>${p.h}</small>`:''}</label>`;
+    if(p.type==='menu')return`<div class="prow">${lab}<select id="${id}" data-k="${p.k}">${p.opts.map(([v,t])=>`<option value="${esc(v)}" ${P[p.k]===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
+    if(p.type==='toggle')return`<div class="prow">${lab}<div class="pc"><button class="tog" id="${id}" data-k="${p.k}" aria-pressed="${!!P[p.k]}">${P[p.k]?'On':'Off'}</button></div></div>`;
+    if(p.type==='pulse')return`<div class="prow">${lab}<div class="pc"><button class="pulse" id="${id}" data-k="${p.k}">Pulse</button></div></div>`;
+    return`<div class="prow">${lab}<div class="pc"><input type="range" id="${id}" data-k="${p.k}" min="${p.min}" max="${p.max}" step="${p.step}" value="${P[p.k]}"><output>${fmt(P[p.k],p.step)}</output></div></div>`;}).join('');
+  el.style.setProperty('--fam',FC[n.fam]);
+  el.innerHTML=`<div class="ph" style="--fam:${FC[n.fam]}"><span class="chip"></span><b>${n.nameOf?n.nameOf(P):n.id}</b><span>${n.typeOf?n.typeOf(P):n.type} ${n.fam}</span></div><p class="pdesc">${esc(n.d||'')}</p>${rows||'<p class="pnone">Este nodo no tiene parámetros para tocar acá. Probá con otro de la red.</p>'}`;
+  el.querySelectorAll('input[type=range]').forEach(i=>i.oninput=()=>{const p=n.params.find(q=>q.k===i.dataset.k);setParam(p.k,+i.value);i.nextElementSibling.textContent=fmt(+i.value,p.step);});
+  el.querySelectorAll('select').forEach(s=>s.onchange=()=>setParam(s.dataset.k,s.value));
+  el.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{const v=!CUR.P[b.dataset.k];setParam(b.dataset.k,v);b.setAttribute('aria-pressed',v);b.textContent=v?'On':'Off';});
+  el.querySelectorAll('.pulse').forEach(b=>b.onclick=()=>{CUR.L.onPulse&&CUR.L.onPulse(b.dataset.k,CUR.S,CUR.P);});}
+function setParam(k,v){CUR.P[k]=v;if(CUR.L.net)for(const n of CUR.L.net.nodes)if(n.nameOf){const el=document.querySelector(`.node[data-id="${n.id}"]`);if(el){el.querySelector('.nm').textContent=n.nameOf(CUR.P);el.querySelector('.cap').textContent=n.typeOf(CUR.P)+' '+n.fam;}}}
+function setupViewer(){const box=$('#vwrap');if(!box)return;const w=box.clientWidth;CUR.view=setupCanvas($('#view'),w,Math.round(w*9/16));}
+let rT;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(CUR&&CUR.view)setupViewer();if(CUR&&CUR.resize)CUR.resize();},120);});
+
+/* ---- Lección 1: interfaz ---- */
+const ZONES={menu:['Barra de menú','File, Edit, Add, Dialogs… Desde Dialogs abrís el Textport (la consola de Python) y otras ventanas útiles. Arriba también ves los FPS reales del proyecto.'],
+ path:['Ruta de la red','Te dice en qué red estás: /project1 es la principal. Cuando entrás a un COMP con la tecla I, la ruta crece (/project1/geo1). Con U subís.'],
+ pal:['Palette','Una biblioteca de componentes listos (.tox): herramientas, efectos y ejemplos. Se arrastran a tu red.'],
+ net:['Network Editor','Donde vive tu trabajo: los operadores y sus wires. Tab crea operadores, la rueda hace zoom, H encuadra todo.'],
+ par:['Parámetros','Las perillas del operador seleccionado. Se muestran y ocultan con P. Cada parámetro puede ser constante, expresión o estar exportado.'],
+ tl:['Timeline','La línea de tiempo: play, pausa y número de frame. El proyecto corre por defecto a 60 frames por segundo.']};
+function ifaceHTML(){return`<section class="sec"><h2>El mapa de la pantalla</h2><p class="prose">Tocá cada zona para saber qué hace.</p>
+ <div class="tdwrap"><div class="tdui">
+  <button class="z menu" data-z="menu"><span class="n">1</span>File · Edit · Add · Dialogs · Help <span style="margin-left:auto">60.0 fps</span></button>
+  <button class="z path" data-z="path"><span class="n">2</span>/project1</button>
+  <button class="z pal" data-z="pal"><span class="n">3</span>Palette</button>
+  <button class="z ned on" data-z="net"><span class="n">4</span>Network Editor
+   <svg viewBox="0 0 320 150" aria-hidden="true"><path d="M86 52 C110 52,110 52,130 52" stroke="${FC.TOP}" stroke-width="2.5" fill="none"/><path d="M210 52 C230 52,226 96,246 96" stroke="${FC.TOP}" stroke-width="2.5" fill="none"/><path d="M86 112 C120 112,214 104,246 104" stroke="${FC.CHOP}" stroke-width="2.5" fill="none" stroke-dasharray="4 4"/>
+    <rect x="16" y="34" width="70" height="40" rx="3" fill="#2a2d35" stroke="#474b56"/><rect x="16" y="34" width="70" height="10" fill="${FC.TOP}"/>
+    <rect x="130" y="34" width="80" height="40" rx="3" fill="#2a2d35" stroke="#474b56"/><rect x="130" y="34" width="80" height="10" fill="${FC.TOP}"/>
+    <rect x="246" y="80" width="64" height="40" rx="3" fill="#2a2d35" stroke="#474b56"/><rect x="246" y="80" width="64" height="10" fill="${FC.TOP}"/>
+    <rect x="16" y="94" width="70" height="40" rx="3" fill="#2a2d35" stroke="#474b56"/><rect x="16" y="94" width="70" height="10" fill="${FC.CHOP}"/></svg></button>
+  <button class="z par" data-z="par"><span class="n">5</span>Parámetros</button>
+  <button class="z tl2" data-z="tl"><span class="n">6</span>▶ ❚❚ &nbsp; Timeline · frame 1 … 600</button>
+ </div></div>
+ <div class="zinfo" id="zinfo"></div></section>
+ <section class="sec"><h2>Tres ideas que ordenan todo</h2><div class="ideas">
+  <div class="idea" style="--fam:var(--top)"><b>Operadores</b><p>Cajas que hacen una sola cosa: generar ruido, desenfocar, sumar dos números. Se combinan como piezas de Lego.</p></div>
+  <div class="idea" style="--fam:var(--chop)"><b>Wires</b><p>Cables que llevan el resultado de un operador al siguiente, siempre de izquierda a derecha.</p></div>
+  <div class="idea" style="--fam:var(--sop)"><b>Cook</b><p>TD recalcula la red en cada frame, pero solo los nodos que cambiaron o que alguien está mirando. Eso lo hace rápido.</p></div>
+ </div></section>`;}
+function mountIface(){const show=z=>{const[a,b]=ZONES[z];$('#zinfo').innerHTML=`<h3>${a}</h3><p>${b}</p>`;document.querySelectorAll('.z').forEach(e=>e.classList.toggle('on',e.dataset.z===z));};
+  document.querySelectorAll('.z').forEach(e=>e.onclick=()=>show(e.dataset.z));show('net');}
+
+/* ---- Lección 2: familias ---- */
+const FAMS=[
+ ['TOP','Texture Operators','Imágenes y video. Corren en la GPU, píxel por píxel.',['Movie File In','Noise','Level','Composite','Blur','Feedback']],
+ ['CHOP','Channel Operators','Números que cambian en el tiempo: animación, audio, sensores, MIDI.',['LFO','Noise','Math','Audio Device In','Lag','Mouse In']],
+ ['SOP','Surface Operators','Geometría 3D: puntos, líneas y polígonos.',['Sphere','Torus','Grid','Transform','Noise','Box']],
+ ['DAT','Data Operators','Texto, tablas y código Python. También red: OSC, web, serial.',['Text','Table','Script','OSC In','Web Client','CHOP Execute']],
+ ['MAT','Materials','Cómo se ve una superficie 3D cuando le da la luz.',['Phong','PBR','Constant','Wireframe','GLSL']],
+ ['COMP','Components','Contenedores: objetos 3D, cámaras, luces, interfaces con botones y sliders.',['Geometry','Camera','Light','Container','Base','Window']]];
+function famsHTML(){return`<section class="sec"><div class="fams">${FAMS.map(([f,n,d,ex])=>`<article class="fcard" style="--fam:${FC[f]}"><div class="fh">${f}<span>${n}</span></div><canvas data-f="${f}"></canvas><div class="fb"><p style="margin:0">${d}</p><div class="ex">${ex.map(e=>`<span>${e}</span>`).join('')}</div></div></article>`).join('')}</div></section>
+ <section class="sec"><h2>Cruzar de familia</h2><p class="prose">Un wire no puede unir un CHOP con un TOP. Para pasar datos de una familia a otra hay operadores conversores, y se llaman exactamente así:</p>
+ <div class="conv">${[['CHOP','TOP'],['TOP','CHOP'],['SOP','CHOP'],['CHOP','SOP'],['DAT','CHOP'],['CHOP','DAT'],['SOP','DAT'],['DAT','SOP']].map(([a,b])=>`<span><span class="fam ${a}">${a}</span> to <span class="fam ${b}">${b}</span></span>`).join('')}</div></section>`;}
+const FAMDRAW={
+ TOP:(c,w,h,t)=>{c.fillStyle='#000';c.fillRect(0,0,w,h);for(let i=0;i<5;i++){const x=w/2+Math.cos(t*.6+i*1.3)*w*.32,y=h/2+Math.sin(t*.8+i*2.1)*h*.32,g=c.createRadialGradient(x,y,0,x,y,h*.55);g.addColorStop(0,`hsla(${(i*70+t*30)%360},90%,60%,.85)`);g.addColorStop(1,'hsla(0,0%,0%,0)');c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(0,0,w,h);}c.globalCompositeOperation='source-over';},
+ CHOP:(c,w,h,t)=>{chopBg(c,w,h);['#5fbf6e','#3f8a4b','#9be0a6'].forEach((col,i)=>plotFn(c,w,h,tt=>i===0?Math.sin(tt*TAU*.5):i===1?lfo('tri',tt*.8+.3):n1(tt,i*3),t,{noBg:true,col,lw:1.6,span:4}));},
+ SOP:(c,w,h,t)=>render3D(c,w,h,MESH.sphere,{rx:.4,ry:t*.4,dist:3.4,wire:true,wireCol:FC.SOP,bg:'#05070a'}),
+ DAT:(c,w,h,t)=>{c.fillStyle='#0c0d10';c.fillRect(0,0,w,h);const rows=[['nombre','valor','tipo'],['period','2.5','float'],['speed','0.4','float'],['palette','fuego','str'],['index','1','int'],['active','True','bool']];const hi=Math.floor(t*1.2)%5+1,rh=h/6.6;
+   c.font='12px "JetBrains Mono", monospace';rows.forEach((r,i)=>{if(i===hi){c.fillStyle='rgba(221,98,176,.22)';c.fillRect(8,6+i*rh,w-16,rh);}r.forEach((v,j)=>{c.fillStyle=i===0?FC.DAT:'#cfd1d8';c.fillText(v,16+j*(w-24)/3,6+i*rh+rh*.68);});});},
+ MAT:(c,w,h,t)=>render3D(c,w,h,MESH.sphere,{rx:0,ry:t*.3,dist:3.3,col:[220,196,82],shin:30,light:[Math.cos(t),.7,-Math.abs(Math.sin(t))-.3],bg:'#101114'}),
+ COMP:(c,w,h,t)=>{c.fillStyle='#0c0d10';c.fillRect(0,0,w,h);c.strokeStyle=FC.COMP;c.lineWidth=1.5;c.strokeRect(14,12,w-28,h-24);c.strokeRect(28,26,w*.45,h-52);
+   c.fillStyle='#2a2d35';c.fillRect(w*.58,30,w*.3,16);c.fillStyle=FC.COMP;c.fillRect(w*.58,30,w*.3*(.5+.5*Math.sin(t)),16);
+   c.fillStyle=Math.sin(t*2)>0?FC.TOP:'#2a2d35';c.fillRect(w*.58,58,40,22);c.fillStyle='#cfd1d8';c.font='10px "JetBrains Mono", monospace';c.fillText('container1',34,42);c.fillText('slider',w*.58,26);
+   render3D(c,w*.45,h-52,MESH.torus,{rx:.6,ry:t*.5,dist:4.2,wire:true,wireCol:'#6c7280',bg:'rgba(0,0,0,0)'});}
+};
+function mountFams(){const setup=()=>{CUR.extra=[];document.querySelectorAll('.fcard canvas').forEach(cv=>{const w=cv.clientWidth,h=140;CUR.extra.push({ctx:setupCanvas(cv,w,h),w,h,fn:FAMDRAW[cv.dataset.f]});});};setup();CUR.resize=setup;}
+
+/* ---- Lección 11: consola ---- */
+const PYMAP={'noise1.period':['period','n'],'noise1.harmonics':['harmonics','n'],'noise1.tz':['speed','tz'],'level1.brightness1':['brightness','n'],'level1.contrast':['contrast','n'],'level1.invert':['invert','b'],'switch1.index':['index','i']};
+const PYCMDS=["op('noise1').par.period = 1","op('noise1').par.period = 6","op('noise1').par.harmonics = 0","op('noise1').par.tz.expr = 'absTime.seconds * 1.5'","op('level1').par.invert = 1","op('level1').par.invert = 0","op('switch1').par.index = 1","op('switch1').par.index = 2","op('noise1').par.period.eval()","op('noise9').par.period = 3"];
+function findParam(k){for(const n of CUR.L.net.nodes)for(const p of(n.params||[]))if(p.k===k)return p;}
+function runPy(src){const out=$('#pyout'),line=t=>{out.innerHTML+=`\n${t}`;out.scrollTop=out.scrollHeight;};line(`<span style="color:#e3e4ea">&gt;&gt;&gt; ${esc(src)}</span>`);
+  const known=['noise1','level1','switch1','lookup1','null1','ramp1','ramp2','ramp3'];
+  let m=src.trim().match(/^(?:print\()?op\(\s*['"](\w+)['"]\s*\)\.par\.(\w+)(?:\.eval\(\))?\)?$/);
+  if(m){const[,o,p]=m;if(!known.includes(o))return line(`<span class="e">AttributeError: 'NoneType' object has no attribute 'par'\n# op('${esc(o)}') no existe y devolvió None</span>`);
+    const map=PYMAP[o+'.'+p];if(!map)return line(`<span class="e">AttributeError: '${esc(o)}' no tiene un parámetro llamado '${esc(p)}' (en esta práctica)</span>`);
+    let v=CUR.P[map[0]];if(map[1]==='b')v=v?1:0;return line(`<span class="r">${typeof v==='number'?+v.toFixed(3):v}</span>`);}
+  m=src.trim().match(/^op\(\s*['"](\w+)['"]\s*\)\.par\.(\w+)(\.expr)?\s*=\s*(.+)$/);
+  if(!m)return line(`<span class="e"># Esta consola de práctica entiende:\n#   op('nombre').par.parametro = valor\n#   op('nombre').par.parametro.eval()</span>`);
+  const[,o,p,isExpr,rhs]=m;if(!known.includes(o))return line(`<span class="e">AttributeError: 'NoneType' object has no attribute 'par'\n# op('${esc(o)}') no existe y devolvió None</span>`);
+  const map=PYMAP[o+'.'+p];if(!map)return line(`<span class="e">AttributeError: '${esc(o)}' no tiene un parámetro llamado '${esc(p)}' (en esta práctica)</span>`);
+  let v;if(map[1]==='tz'){if(isExpr){const mm=rhs.match(/absTime\.seconds\s*(?:\*\s*([\d.]+))?/);v=mm?(mm[1]?+mm[1]:1):0;}else v=0;}
+  else{v=parseFloat(rhs);if(isNaN(v))return line(`<span class="e">td.tdError: valor inválido para par.${esc(p)}</span>`);}
+  const prm=findParam(map[0]);if(map[1]==='b')v=v>=.5;else{if(prm)v=clamp(v,prm.min,prm.max);if(map[1]==='i')v=Math.round(v);}
+  setParam(map[0],v);const owner=CUR.L.net.nodes.find(n=>n.id===o);if(owner)selectNode(owner);
+  line(`<span class="r"># listo: ${o}.par.${p}${isExpr?'.expr':''} → ${map[1]==='b'?(v?1:0):v}</span>`);}
+function mountConsole(){$('#cmds').innerHTML=PYCMDS.map(c=>`<button>${esc(c)}</button>`).join('');
+  document.querySelectorAll('#cmds button').forEach((b,i)=>b.onclick=()=>runPy(PYCMDS[i]));
+  $('#pyform').addEventListener('submit',e=>{e.preventDefault();const v=$('#pyin').value.trim();if(v){runPy(v);$('#pyin').value='';}});}
+
+/* ---- Inicio ---- */
+function renderHome(){CUR={L:null,P:{},S:{},thumbs:[],view:null,extra:[]};
+  $('#main').innerHTML=`<section class="hero"><div class="hero-l"><div class="eyebrow"><span>Curso visual</span><span class="pill">11 lecciones</span></div>
+   <h1>Nodo<br>a <em>Nodo</em></h1>
+   <p class="lead">Aprendé TouchDesigner conectando operadores. Cada lección trae una red viva: tocás un nodo, movés sus parámetros y ves el resultado al instante, como en el programa. Después, los pasos exactos para armarla vos.</p>
+   <a class="cta" href="#l1">Empezar por la lección 1 →</a></div>
+   <canvas class="hero-c" id="heroc" aria-label="Animación de una red de nodos"></canvas></section>
+   <section class="sec"><h2>Básico <small>de cero a tu primera animación</small></h2><div class="map">${cards('Básico')}</div></section>
+   <section class="sec"><h2>Medio <small>3D, feedback, audio y Python</small></h2><div class="map">${cards('Medio')}</div></section>`;
+  const cv=$('#heroc'),setup=()=>{const w=cv.clientWidth,h=Math.round(w*3/4);CUR.extra=[{ctx:setupCanvas(cv,w,h),w,h,fn:heroDraw}];cv.style.height=h+'px';};setup();CUR.resize=setup;}
+function cards(lvl){return LESSONS.filter(l=>l.lvl===lvl).map(l=>`<a class="card" href="#${l.id}"><div class="top"><span class="fam ${l.fam}">${l.fam}</span>Lección ${l.num}</div><b>${l.title}</b><p>${l.short}</p>${DONE.has(l.id)?'<span class="ck">✓ completa</span>':''}</a>`).join('');}
+function heroDraw(c,w,h,t){c.fillStyle='#141519';c.fillRect(0,0,w,h);c.fillStyle='#1d1f25';for(let x=9;x<w;x+=18)for(let y=9;y<h;y+=18)c.fillRect(x,y,1.5,1.5);
+  const nw=w*.24,nh=nw*.62,N=[[.05,.12,'TOP'],[.05,.58,'CHOP'],[.38,.12,'TOP'],[.38,.58,'CHOP'],[.71,.35,'TOP']];
+  const pos=N.map(([x,y,f])=>[x*w,y*h,f]);const wire=(a,b)=>{const[x1,y1,f]=pos[a],[x2,y2]=pos[b],sx=x1+nw,sy=y1+nh*.55,ex=x2,ey=y2+nh*.55;c.strokeStyle=FC[f];c.lineWidth=2.5;c.setLineDash(f==='CHOP'&&b===4?[5,5]:[]);c.beginPath();c.moveTo(sx,sy);c.bezierCurveTo(sx+40,sy,ex-40,ey,ex,ey);c.stroke();c.setLineDash([]);
+    const k=(t*.6+a*.2)%1,u=1-k,px=u*u*u*sx+3*u*u*k*(sx+40)+3*u*k*k*(ex-40)+k*k*k*ex,py=u*u*u*sy+3*u*u*k*sy+3*u*k*k*ey+k*k*k*ey;c.fillStyle='#fff';c.beginPath();c.arc(px,py,2.5,0,TAU);c.fill();};
+  wire(0,2);wire(1,3);wire(2,4);wire(3,4);
+  const v=Math.sin(t*TAU*.4);
+  const thumbs=[(x,y,W,H)=>{for(let i=0;i<6;i++){const g=c.createRadialGradient(x+W*(.5+.4*Math.cos(t*.5+i)),y+H*(.5+.4*Math.sin(t*.7+i*2)),0,x+W/2,y+H/2,W*.6);g.addColorStop(0,`hsla(${i*50+t*20},80%,55%,.6)`);g.addColorStop(1,'hsla(0,0%,0%,0)');c.fillStyle=g;c.fillRect(x,y,W,H);}},
+   (x,y,W,H)=>{c.strokeStyle=FC.CHOP;c.lineWidth=1.5;c.beginPath();for(let k=0;k<=40;k++){const tt=t-2+k/20,yy=y+H/2-Math.sin(tt*TAU*.4)*H*.35;k?c.lineTo(x+k/40*W,yy):c.moveTo(x,yy);}c.stroke();},
+   (x,y,W,H)=>{thumbs[0](x,y,W,H);c.fillStyle='rgba(0,0,0,.35)';c.fillRect(x,y,W,H);},
+   (x,y,W,H)=>{c.strokeStyle=FC.CHOP;c.lineWidth=1.5;c.beginPath();for(let k=0;k<=40;k++){const tt=t-2+k/20,yy=y+H*.85-(Math.sin(tt*TAU*.4)+1)/2*H*.7;k?c.lineTo(x+k/40*W,yy):c.moveTo(x,yy);}c.stroke();},
+   (x,y,W,H)=>{thumbs[2](x,y,W,H);c.fillStyle='#fff';c.beginPath();c.arc(x+W/2,y+H/2,H*(.18+.14*v),0,TAU);c.fill();}];
+  const names=['noise1','lfo1','level1','math1','comp1'];
+  pos.forEach(([x,y,f],i)=>{c.fillStyle='#2a2d35';c.fillRect(x,y,nw,nh);c.fillStyle=FC[f];c.fillRect(x,y,nw,14);c.fillStyle='#121216';c.font='600 10px "JetBrains Mono", monospace';c.fillText(names[i],x+5,y+10.5);
+    c.save();c.beginPath();c.rect(x+1,y+15,nw-2,nh-16);c.clip();c.fillStyle='#000';c.fillRect(x+1,y+15,nw-2,nh-16);thumbs[i](x+1,y+15,nw-2,nh-16);c.restore();});}
+
+/* ---- Atajos ---- */
+function renderShortcuts(){CUR={L:null,P:{},S:{},thumbs:[],view:null,extra:[]};
+  const K=[[['Tab'],'Abrir el menú para crear operadores'],[['P'],'Mostrar u ocultar parámetros'],[['H'],'Encuadrar toda la red (Home)'],[['I'],'Entrar a un COMP'],[['U'],'Subir un nivel'],[['Rueda'],'Zoom en el Network Editor'],[['Medio'],'Botón del medio sobre un nodo: info del operador'],[['F1'],'Entrar a Perform mode (solo la salida)'],[['Esc'],'Salir de Perform mode'],[['Ctrl','S'],'Guardar el proyecto .toe'],[['Ctrl','Z'],'Deshacer'],[['Alt','T'],'Abrir el Textport (Python)'],[['Ctrl','C'],'Copiar nodos'],[['Ctrl','V'],'Pegar nodos']];
+  const G=[['Operador (OP)','Cada nodo de la red. Hace una sola tarea.'],['Wire','Cable entre operadores de la misma familia. Lleva datos de izquierda a derecha.'],['Cook','Cuando TD recalcula un operador. Solo cocina lo que cambió o lo que se está usando.'],['Null','Operador que no modifica nada. Se usa como salida estable de una cadena.'],['Referencia','Expresión que lee el valor de otro operador, como op(\'null1\')[\'chan1\'].'],['Export','Un CHOP que empuja un canal directo a un parámetro. Se ve verde.'],['absTime.seconds','El tiempo desde que arrancó TD. La forma más simple de animar.'],['Canal / muestra','Un CHOP tiene canales (chan1, tx…) y cada canal tiene muestras.'],['Perform mode','Modo de presentación: muestra la ventana de salida y oculta la red.'],['.toe / .tox','Proyecto completo / componente reutilizable.'],['Instancing','Dibujar la misma geometría muchas veces con datos de un CHOP o un DAT.'],['Feedback','Usar la imagen del frame anterior para crear la del actual.']];
+  $('#main').innerHTML=`<header class="lhead"><div class="eyebrow"><span>Referencia</span></div><h1>Atajos y vocabulario</h1><p class="lead">Lo que vas a usar todos los días. Los atajos son los de Windows; en Mac, <kbd>Ctrl</kbd> suele ser <kbd>⌘</kbd>. Pueden variar un poco entre versiones de TD.</p></header>
+   <section class="sec"><h2>Teclado y mouse</h2><div class="keys">${K.map(([k,d])=>`<div class="key"><span class="k">${k.map(x=>`<kbd>${x}</kbd>`).join('')}</span><span>${d}</span></div>`).join('')}</div></section>
+   <section class="sec"><h2>Familias</h2><div class="conv">${Object.keys(FC).map(f=>`<span><span class="fam ${f}">${f}</span>${{TOP:'imagen',CHOP:'canales',SOP:'geometría',DAT:'texto y datos',MAT:'materiales',COMP:'componentes'}[f]}</span>`).join('')}</div></section>
+   <section class="sec"><h2>Vocabulario</h2><dl class="gloss">${G.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
+   <nav class="lnav"><a href="#l11"><small>← Anterior</small>11. Python dentro de TouchDesigner</a><a class="nx" href="#inicio"><small>Volver →</small>Mapa del curso</a></nav>`;}
+
+updateNav();
+go(location.hash.slice(1)||'inicio');
+</script>
+
+</body></html>
