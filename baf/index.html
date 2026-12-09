@@ -73,6 +73,7 @@ body{margin:0;background:var(--bg);font-family:JBM,ui-monospace,monospace;color:
 .gph{position:relative;height:260px;display:grid;place-items:center;font-size:10px;letter-spacing:.14em;font-weight:700;color:rgba(11,11,11,.45);border:2px dashed rgba(11,11,11,.3);border-radius:8px}
 .gph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .is-gear .gph{background:var(--yel)}
+.gph.big{height:340px}
 .gph.has{border-color:transparent}.gph.has span{display:none}
 /* barrita de zoom + navegar con el dedo (todos los equipos) */
 .gph:not(.has) .gz{display:none}
@@ -813,7 +814,7 @@ Object.assign(GEAR[15],{n:"MODULAR",m:"",h:"La primera vez que hice un sintetiza
 Object.assign(GEAR[16],{n:"Coron Ds-7",m:"Clon · Coron Ds-7",url:"http://m.bareille.free.fr/ds7clone/ds7.htm",h:'Lo armé en el taller de Manu Osorio, <a href="https://www.instagram.com/tercerbrazoestudio/" target="_blank" rel="noopener">Tercer Brazo</a>. Entra en cualquier set, sonido ammmplio y súper versátil, le podés meter CV y Gate además del golpe. Lo armé en la carcasa de un módem viejo pero tengo otros 5 armados en el modular con distintos rangos.'});
 Object.assign(GEAR[17],{ns:1,n:"KEYSTEP 37",m:"Arturia · KeyStep 37",url:"https://www.hispasonic.com/reviews/arturia-keystep-37-controlador-aumenta-opciones/45319",lb:"SITIO NO OFICIAL",t:"Por lejos, la mejor opción del mercado en su rango de $, transportable, acordes, sequencer, arpegiador, hace lo que tiene que hacer por demás, aún no entiendo por qué no tiene función Hold, como el teclado del MicroFreak????????"});
 Object.assign(GEAR[18],{n:"MÓDULO RÍTMICO DE BAJO RENDIMIENTO",m:"U-MA · MRBR V01",url:"https://buenosairesfront.github.io/U-ma/baf/u-ma/#diy",t:"Purísimo sonido analógico, un IC CD4021 y un CD40106, un sonido único, que no se escucha mucho, con un random genial. Esta es la V01 del MRBR, la v02 tiene potes para los 3 sonidos y es un poco más liviana de perillas y potes."});
-Object.assign(GEAR[19],{n:"Slicer",m:"Boss · SL-2",url:"https://www.boss.info/global/products/sl-2/"});
+Object.assign(GEAR[19],{big:1,n:"Slicer",m:"Boss · SL-2",url:"https://www.boss.info/global/products/sl-2/"});
 Object.assign(GEAR[20],{n:"PEDALERA BAJO",m:"",url:""});
 Object.assign(GEAR[21],{n:"ME80",m:"Boss · ME-80",url:"https://www.boss.info/global/products/me-80/"});
 const gau=new Audio();gau.preload="none";let gcur=-1,gix=0;
@@ -822,7 +823,7 @@ const gcar=$("gcar"),gtl=$("gtl");
 const gw=()=>Math.max(1,gcar.firstElementChild?gcar.firstElementChild.offsetWidth:gcar.clientWidth);
 const GS=GEAR.map((e,i)=>{const d=document.createElement("article");d.className="gsl";const k=String(i+1).padStart(2,"0");d.setAttribute("aria-label",k+" de "+GEAR.length+": "+e.n);
  d.innerHTML=`<div class="gph"><span>FOTO ${k}</span><img alt=""></div><b></b><span class="mm"></span><p></p><div class="gr"><button type="button" class="gp"><svg viewBox="0 0 24 24"><path d="${PLAY}"/></svg><span>ESCUCHALO</span></button><span class="gq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><a class="gl" target="_blank" rel="noopener">SITIO OFICIAL ↗</a><span class="gs"></span></div>`;
- d.querySelector(".gph").classList.add("fl");const im=d.querySelector("img");im.onload=()=>d.querySelector(".gph").classList.add("has");im.onerror=()=>im.remove();im.alt=e.n+" · "+e.m;im.src=e.img;
+ d.querySelector(".gph").classList.add("fl");if(e.big)d.querySelector(".gph").classList.add("big");const im=d.querySelector("img");im.onload=()=>d.querySelector(".gph").classList.add("has");im.onerror=()=>im.remove();im.alt=e.n+" · "+e.m;im.src=e.img;
  d.querySelector("b").textContent=e.n;d.querySelector(".mm").textContent=e.m;const tx=d.querySelector("p");if(e.h)tx.innerHTML=e.h;else if(e.t)tx.textContent=e.t;else tx.remove();
  const a=d.querySelector(".gl");if(!e.url)a.remove();a.href=e.url;if(e.lb)a.textContent=e.lb+" ↗";a.setAttribute("aria-label","Link de referencia de "+e.n);
  const b=d.querySelector(".gp");if(e.ns){b.remove();d.querySelector(".gq").remove()}else b.onclick=()=>gplay(i);
