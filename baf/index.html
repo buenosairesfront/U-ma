@@ -852,6 +852,7 @@ function gplay(i){GS.forEach(d=>d.querySelector(".gs").textContent="");
  if(i===gcur&&!gau.paused){gau.pause();return gui()}
  if(i!==gcur){gcur=i;gau.src=GEAR[i].snd}
  gau.play().then(gui).catch(()=>{GS[i].querySelector(".gs").textContent="Sin audio todavía";gui()})}
+/* al salir de Gear se corta el sonido */addEventListener("hashchange",()=>{if(location.hash!=="#gear"&&!gau.paused)gau.pause()});
 gau.addEventListener("ended",gui);gau.addEventListener("pause",gui);gau.addEventListener("playing",gui);
 gau.addEventListener("error",()=>{if(gcur>=0)GS[gcur].querySelector(".gs").textContent="Sin audio todavía";gui()});
 const gfit=()=>{const s=GS[gix];if(s&&s.offsetHeight)gcar.style.height=s.offsetHeight+"px"};
