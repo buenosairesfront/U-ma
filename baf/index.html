@@ -1102,9 +1102,9 @@ function kaoss(box,pads,dl,ring,cell){
  const bus=()=>{const c=ac();if(!c)return null;if(!out){const m=c.createDynamicsCompressor();m.threshold.value=-14;m.ratio.value=4;m.connect(c.destination);
   out=c.createGain();out.gain.value=.9;out.connect(m);send=c.createGain();send.gain.value=0;const d=c.createDelay(2);d.delayTime.value=.33;const fb=c.createGain();fb.gain.value=.52;
   const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2600;const wet=c.createGain();wet.gain.value=.8;send.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(wet);wet.connect(m)}return c};
- /* escala: menor pentatónica de La (el ring una octava más arriba). Cada dedo toca un acorde: la nota de X más la segunda y la cuarta
+ /* escala: menor pentatónica de La desde La 3 (220 Hz), dos octavas: en el parlante del celular no hay graves. Cada dedo toca un acorde: la nota de X más la segunda y la cuarta
    nota de la escala por encima. En la pentatónica eso da siempre acordes consonantes (La m, Do, suspendidos), nunca disminuidos */
- const SC=[],B=ring?110:55,N=16;for(let o=0;o<5;o++)for(const s of [0,3,5,7,10])SC.push(B*2**(o+s/12));
+ const SC=[],B=220,N=11;for(let o=0;o<4;o++)for(const s of [0,3,5,7,10])SC.push(B*2**(o+s/12));
  const chord=x=>{const i=Math.min(N-1,Math.floor(x*N));return[SC[i],SC[i+2],SC[i+4]]},cut=y=>130*2**((1-y)*6.3),V=new Map();
  function vOn(id,x,y){const c=bus();if(!c||V.size>=5)return;const t=c.currentTime,ch=chord(x);
   const f=c.createBiquadFilter();f.type="lowpass";f.Q.value=ring?4:7;f.frequency.value=cut(y);
@@ -1113,7 +1113,7 @@ function kaoss(box,pads,dl,ring,cell){
    const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.35;lg.gain.value=22;lfo.connect(lg);lfo.start(t);ex=[lfo];
    ch.forEach((fr,k)=>{const car=c.createOscillator(),mod=c.createOscillator(),rm=c.createGain();car.type="triangle";mod.type="sine";car.frequency.value=fr;mod.frequency.value=fr*2.41;rm.gain.value=0;
     mod.connect(rm.gain);car.connect(rm).connect(f);lg.connect(mod.detune);car.start(t);mod.start(t);os.push({o:car,k,m:1},{o:mod,k,m:2.41})})}
-  else ch.forEach((fr,k)=>[["sawtooth",1,0,1],["sawtooth",1,8,.8]].concat(k?[]:[["sine",.5,0,.9]]).forEach(([ty,m,dt,gv])=>{const o=c.createOscillator(),og=c.createGain();o.type=ty;o.frequency.value=fr*m;o.detune.value=dt;og.gain.value=gv;o.connect(og).connect(f);o.start(t);os.push({o,k,m})}));
+  else ch.forEach((fr,k)=>[["sawtooth",1,0,1],["sawtooth",1,8,.8]].forEach(([ty,m,dt,gv])=>{const o=c.createOscillator(),og=c.createGain();o.type=ty;o.frequency.value=fr*m;o.detune.value=dt;og.gain.value=gv;o.connect(og).connect(f);o.start(t);os.push({o,k,m})}));
   f.connect(a);a.connect(out);a.connect(send);V.set(id,{f,a,os,ex})}
  function vMove(id,x,y){const v=V.get(id);if(!v)return;const t=ctx.currentTime,ch=chord(x);v.os.forEach(({o,k,m})=>o.frequency.setTargetAtTime(ch[k]*m,t,.025));v.f.frequency.setTargetAtTime(cut(y),t,.03)}
  function vOff(id){const v=V.get(id);if(!v)return;V.delete(id);const t=ctx.currentTime;v.a.gain.cancelScheduledValues(t);v.a.gain.setTargetAtTime(0,t,.09);v.os.concat(v.ex.map(o=>({o}))).forEach(({o})=>o.stop(t+.6))}
