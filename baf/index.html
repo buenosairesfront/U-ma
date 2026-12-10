@@ -778,9 +778,8 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
 .cr .ky,.rdot,.lng-b,.gsl .gr .gl,.msl .mr a,#tw,#sw{position:relative}
 .cr .ky::after,.rdot::after,.lng-b::after,.gsl .gr .gl::after,.msl .mr a::after,#tw::after,#sw::after{content:"";position:absolute;inset:-11px -4px}
 .lng-b::after{inset:-10px}
-/* ---- Links como botonera: pads de 138 px sobre franja negra + switch BUTTON/PLAY (pisa los estilos #lv de arriba) ---- */
-#lv .lpl{grid-template-columns:repeat(2,minmax(0,138px));justify-content:center;gap:16px;padding:22px 0 30px;margin-top:6px;background:var(--ink)}
-#lv .lpl::before{display:none}
+/* ---- Links como botonera: pads de 138 px + switch BUTTON/PLAY (pisa los estilos #lv de arriba) ---- */
+#lv .lpl{grid-template-columns:repeat(2,minmax(0,138px));justify-content:center;gap:16px;padding:22px 0 30px}
 #lv .lrow{display:block;padding:0;min-height:0;border:0}
 #lv .lrow::after{display:none}
 #lv .lpad{width:auto;height:auto;aspect-ratio:1;padding:12px;border-radius:14px;border:0;background:radial-gradient(130% 100% at 30% 15%,color-mix(in srgb,var(--pc) 62%,#fff),var(--pc) 48%,color-mix(in srgb,var(--pc) 78%,#000));box-shadow:0 6px 0 color-mix(in srgb,var(--pc) 40%,#000),0 12px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -8px 14px rgba(0,0,0,.18)}
@@ -795,8 +794,7 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
 #lv .lmode{aspect-ratio:1;border-radius:14px;background:#151515;box-shadow:inset 0 0 0 1px #262626;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:10px;letter-spacing:.14em;color:#6f6f6b}
 #lv .lmode .on{color:#fff}
 #lv .lpl.play .mled{background:#ffcf1f;box-shadow:0 0 8px 2px rgba(255,207,31,.8)}
-#lv .lpl.play .lpad .lg{opacity:.35}
-@media(min-width:760px){#lv .lpl{grid-template-columns:repeat(3,minmax(0,150px))}}
+#lv .lpl.play .lpad b,#lv .lpl.play .lpad .cap{opacity:0}
 </style>
 <div class="phone"><div class="scr">
   <section class="hero">
