@@ -778,6 +778,11 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
 .cr .ky,.rdot,.lng-b,.gsl .gr .gl,.msl .mr a,#tw,#sw{position:relative}
 .cr .ky::after,.rdot::after,.lng-b::after,.gsl .gr .gl::after,.msl .mr a::after,#tw::after,#sw::after{content:"";position:absolute;inset:-11px -4px}
 .lng-b::after{inset:-10px}
+/* ---- U-MA Tools: la tecla ABRIR más chica y pegada al texto ---- */
+.tools{grid-template-columns:auto auto auto;justify-content:start;column-gap:18px}
+.tools .key{width:56px;height:56px;padding:7px 8px;font-size:12px;border-radius:10px}
+.tools .key i{left:8px;top:8px;width:6px;height:6px}
+.tools .key em{right:7px;top:5px;font-size:12px}
 /* ---- Links como botonera: pads de 138 px + switch BUTTON/PLAY (pisa los estilos #lv de arriba) ---- */
 #lv .lpl{grid-template-columns:repeat(2,minmax(0,138px));justify-content:center;gap:16px;padding:22px 0 30px}
 #lv .lrow{display:block;padding:0;min-height:0;border:0}
