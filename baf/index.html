@@ -1201,11 +1201,13 @@ try{THREE=await import("three");({RoomEnvironment}=await import("three/addons/en
 if(THREE){try{init()}catch(e){console.warn(e)}try{await cdInit()}catch(e){console.warn(e)}}
 function init(){
  const hp=document.querySelector(".hp"),cv=document.getElementById("hp3d"),PX=15.5,CY=-2.18;let W=355,H=430;
+ /* escala: nunca más de PX px por unidad, y siempre entran enteros (vincha arriba, copas abajo, girados) aunque el lienzo sea bajo, como en celular */
+ const fovFit=()=>2*Math.atan(H/Math.min(PX,H/30,W/26)/2/60)*180/Math.PI;
  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.setSize(W,H,false);r.setClearColor(0,0);
  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
- const cam=new THREE.PerspectiveCamera(2*Math.atan(H/PX/2/60)*180/Math.PI,W/H,1,200);cam.position.set(0,CY,60);cam.lookAt(0,CY,0);
+ const cam=new THREE.PerspectiveCamera(fovFit(),W/H,1,200);cam.position.set(0,CY,60);cam.lookAt(0,CY,0);
  const key=new THREE.DirectionalLight(0xffffff,1.8);key.position.set(-10,16,22);scene.add(key);
  const rim=new THREE.DirectionalLight(0xffffff,1.1);rim.position.set(14,4,-16);scene.add(rim);
  /* texturas procedurales */
@@ -1278,7 +1280,7 @@ function init(){
  (function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;if(rv.hidden)return;
   if(!drag){vel+=(BASE-vel)*Math.min(1,dt*.9);yaw+=vel*dt;pitch*=.96}
   /* el lienzo toma el ancho real de la pantalla: sin esto, en celulares anchos los auriculares se veían estirados */
-  if(cv.clientWidth&&(cv.clientWidth!==W||cv.clientHeight!==H)){W=cv.clientWidth;H=cv.clientHeight;r.setSize(W,H,false);cam.aspect=W/H;cam.fov=2*Math.atan(H/PX/2/60)*180/Math.PI;cam.updateProjectionMatrix()}
+  if(cv.clientWidth&&(cv.clientWidth!==W||cv.clientHeight!==H)){W=cv.clientWidth;H=cv.clientHeight;r.setSize(W,H,false);cam.aspect=W/H;cam.fov=fovFit();cam.updateProjectionMatrix()}
   root.rotation.set(.07+pitch,yaw,0);paint();r.render(scene,cam)})(0);
 }
 
