@@ -35,6 +35,11 @@ const TR={
 "No se pudo reproducir":["Couldn't play","Wiedergabe nicht möglich","再生できませんでした","无法播放","चल नहीं सका"],
 "ESTACIONES":["STATIONS","SENDER","局","电台列表","स्टेशन"],
 /* ---------- música ---------- */
+"Procesos":["Processes","Prozesse","プロセス","过程","प्रोसेस"],
+"cosas":["stuff","Zeug","いろいろ","杂项","चीज़ें"],
+"Sandbox":["Sandbox","Sandbox","サンドボックス","沙盒","सैंडबॉक्स"],
+"Diaria":["Daily","Täglich","日々","日常","रोज़ाना"],
+"Contacto":["Contact","Kontakt","連絡先","联系","संपर्क"],
 "TEMAS":["TRACKS","TRACKS","曲","曲目","ट्रैक"],
 "AÑO":["YEAR","JAHR","年","年份","वर्ष"],
 "ÁLBUM":["ALBUM","ALBUM","アルバム","专辑","एल्बम"],

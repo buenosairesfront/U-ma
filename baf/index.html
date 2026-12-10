@@ -778,6 +778,25 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
 .cr .ky,.rdot,.lng-b,.gsl .gr .gl,.msl .mr a,#tw,#sw{position:relative}
 .cr .ky::after,.rdot::after,.lng-b::after,.gsl .gr .gl::after,.msl .mr a::after,#tw::after,#sw::after{content:"";position:absolute;inset:-11px -4px}
 .lng-b::after{inset:-10px}
+/* ---- Links como botonera: pads de 138 px sobre franja negra + switch BUTTON/PLAY (pisa los estilos #lv de arriba) ---- */
+#lv .lpl{grid-template-columns:repeat(2,minmax(0,138px));justify-content:center;gap:16px;padding:22px 0 30px;margin-top:6px;background:var(--ink)}
+#lv .lpl::before{display:none}
+#lv .lrow{display:block;padding:0;min-height:0;border:0}
+#lv .lrow::after{display:none}
+#lv .lpad{width:auto;height:auto;aspect-ratio:1;padding:12px;border-radius:14px;border:0;background:radial-gradient(130% 100% at 30% 15%,color-mix(in srgb,var(--pc) 62%,#fff),var(--pc) 48%,color-mix(in srgb,var(--pc) 78%,#000));box-shadow:0 6px 0 color-mix(in srgb,var(--pc) 40%,#000),0 12px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -8px 14px rgba(0,0,0,.18)}
+#lv .lpad::before{background:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.4px) 0 0/5px 5px}
+#lv .lpad b{display:block;font-size:19px;font-weight:700;line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:#0b0b0b}
+#lv .lpad .led{display:block;left:12px;top:12px}
+#lv .lpad .lg{left:auto;right:10px;top:11px;margin:0;width:42px;height:42px}
+#lv .lpad .cap{position:relative;display:block;font-size:10px;font-weight:700;letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;color:#0b0b0b;margin-top:6px;padding-top:5px;border-top:1.5px solid rgba(11,11,11,.55)}
+#lv .lt{display:none}
+#lv .lrow:active .lpad,#lv .lrow.hit .lpad{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--pc) 40%,#000),0 3px 6px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.3),inset 0 -3px 8px rgba(0,0,0,.15);filter:brightness(1.18) saturate(1.1)}
+#lv .lrow.hit .lpad .led{background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.9)}
+#lv .lmode{aspect-ratio:1;border-radius:14px;background:#151515;box-shadow:inset 0 0 0 1px #262626;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:10px;letter-spacing:.14em;color:#6f6f6b}
+#lv .lmode .on{color:#fff}
+#lv .lpl.play .mled{background:#ffcf1f;box-shadow:0 0 8px 2px rgba(255,207,31,.8)}
+#lv .lpl.play .lpad .lg{opacity:.35}
+@media(min-width:760px){#lv .lpl{grid-template-columns:repeat(3,minmax(0,150px))}}
 </style>
 <div class="phone"><div class="scr">
   <section class="hero">
@@ -890,11 +909,12 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
       <div class="cdv"><canvas class="cd3d" id="cd3d" aria-label="Discos de Buenos Aires Front en 3D: van cambiando solos; arrastrá para girarlos"></canvas><img class="cdflat" id="cdflat" src="img/cd-guille.webp" alt="Tapa: Guille"></div>
     </div>
     <ul class="lpl">
-      <li><a class="lrow" href="https://open.spotify.com/artist/4WwSPbaTML2zbb2mxpWLth" target="_blank" rel="noopener" aria-label="Spotify: Álbumes y singles"><span class="lpad" style="--pc:var(--mag)" aria-hidden="true"><i class="led"></i><em>↗</em><svg class="lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0b0b0b"/><path d="M6.5 9.2c3.8-1.2 8-.9 11.2 1M7.2 12.4c3.1-.9 6.4-.6 9.1.9M7.9 15.4c2.4-.6 4.9-.4 7 .7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><b>Spotify</b></span><span class="lt"><b>Spotify</b><span>Álbumes y singles</span><small>open.spotify.com</small></span></a></li>
-      <li><a class="lrow" href="https://www.youtube.com/@BuenosAiresFront/shorts" target="_blank" rel="noopener" aria-label="YouTube: Patches y procesos"><span class="lpad" style="--pc:var(--yel)" aria-hidden="true"><i class="led"></i><em>↗</em><svg class="lg" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4" fill="#0b0b0b"/><path d="M10 8.8v6.4l5.6-3.2z" fill="#fff"/></svg><b>YouTube</b></span><span class="lt"><b>YouTube</b><span>Patches y procesos</span><small>youtube.com/@BuenosAiresFront</small></span></a></li>
-      <li><a class="lrow" href="https://soundcloud.com/buenos-aires-front" target="_blank" rel="noopener" aria-label="SoundCloud: Bocetos y experimentos"><span class="lpad" style="--pc:var(--cya)" aria-hidden="true"><i class="led"></i><em>↗</em><svg class="lg" viewBox="0 0 24 24"><path d="M9.5 8.5a5 5 0 0 1 9.6 1.6 3.3 3.3 0 0 1 .4 6.6H9.5z" fill="#0b0b0b"/><path d="M1.5 13v3.5M3.5 11.5v5.2M5.5 10.5v6.2M7.5 9.5v7.2" stroke="#0b0b0b" stroke-width="1.4" stroke-linecap="round"/></svg><b>SoundCloud</b></span><span class="lt"><b>SoundCloud</b><span>Bocetos y experimentos</span><small>soundcloud.com/buenos-aires-front</small></span></a></li>
-      <li><a class="lrow" href="https://www.instagram.com/buenos.aires.front/" target="_blank" rel="noopener" aria-label="Instagram: Procesos, videos y novedades"><span class="lpad" style="--pc:#ff7a00" aria-hidden="true"><i class="led"></i><em>↗</em><svg class="lg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#0b0b0b" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#0b0b0b" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#0b0b0b"/></svg><b>Instagram</b></span><span class="lt"><b>Instagram</b><span>Procesos, videos y novedades</span><small>instagram.com/buenos.aires.front</small></span></a></li>
-      <li><a class="lrow" href="mailto:buenosairesfront@gmail.com" aria-label="Mail: Colaboraciones y consultas"><span class="lpad" style="--pc:#c9cbd0" aria-hidden="true"><i class="led"></i><em>↗</em><svg class="lg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="#0b0b0b" stroke-width="2.2"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="#0b0b0b" stroke-width="2.2" stroke-linejoin="round"/></svg><b>Mail</b></span><span class="lt"><b>Mail</b><span>Colaboraciones y consultas</span><small>buenosairesfront@gmail.com</small></span></a></li>
+      <li><a class="lrow" data-s="kick" href="https://open.spotify.com/artist/4WwSPbaTML2zbb2mxpWLth" target="_blank" rel="noopener" aria-label="Spotify: Álbumes y singles"><span class="lpad" style="--pc:var(--mag)" aria-hidden="true"><i class="led"></i><em>↗</em><svg class="lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0b0b0b"/><path d="M6.5 9.2c3.8-1.2 8-.9 11.2 1M7.2 12.4c3.1-.9 6.4-.6 9.1.9M7.9 15.4c2.4-.6 4.9-.4 7 .7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><b>Spotify</b><span class="cap">Temas</span></span><span class="lt"><b>Spotify</b><span>Álbumes y singles</span><small>open.spotify.com</small></span></a></li>
+      <li><a class="lrow" data-s="stab" href="https://www.youtube.com/@BuenosAiresFront/shorts" target="_blank" rel="noopener" aria-label="YouTube: Patches y procesos"><span class="lpad" style="--pc:var(--yel)" aria-hidden="true"><i class="led"></i><em>↗</em><svg class="lg" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4" fill="#0b0b0b"/><path d="M10 8.8v6.4l5.6-3.2z" fill="#fff"/></svg><b>YouTube</b><span class="cap">Procesos · cosas</span></span><span class="lt"><b>YouTube</b><span>Patches y procesos</span><small>youtube.com/@BuenosAiresFront</small></span></a></li>
+      <li><a class="lrow" data-s="acid" href="https://soundcloud.com/buenos-aires-front" target="_blank" rel="noopener" aria-label="SoundCloud: Bocetos y experimentos"><span class="lpad" style="--pc:var(--cya)" aria-hidden="true"><i class="led"></i><em>↗</em><svg class="lg" viewBox="0 0 24 24"><path d="M9.5 8.5a5 5 0 0 1 9.6 1.6 3.3 3.3 0 0 1 .4 6.6H9.5z" fill="#0b0b0b"/><path d="M1.5 13v3.5M3.5 11.5v5.2M5.5 10.5v6.2M7.5 9.5v7.2" stroke="#0b0b0b" stroke-width="1.4" stroke-linecap="round"/></svg><b>SoundCloud</b><span class="cap">Sandbox</span></span><span class="lt"><b>SoundCloud</b><span>Bocetos y experimentos</span><small>soundcloud.com/buenos-aires-front</small></span></a></li>
+      <li><a class="lrow" data-s="hat" href="https://www.instagram.com/buenos.aires.front/" target="_blank" rel="noopener" aria-label="Instagram: Procesos, videos y novedades"><span class="lpad" style="--pc:#ff7a00" aria-hidden="true"><i class="led"></i><em>↗</em><svg class="lg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#0b0b0b" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#0b0b0b" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#0b0b0b"/></svg><b>Instagram</b><span class="cap">Diaria</span></span><span class="lt"><b>Instagram</b><span>Procesos, videos y novedades</span><small>instagram.com/buenos.aires.front</small></span></a></li>
+      <li><a class="lrow" data-s="bell" href="mailto:buenosairesfront@gmail.com" aria-label="Mail: Colaboraciones y consultas"><span class="lpad" style="--pc:#c9cbd0" aria-hidden="true"><i class="led"></i><em>↗</em><svg class="lg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="#0b0b0b" stroke-width="2.2"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="#0b0b0b" stroke-width="2.2" stroke-linejoin="round"/></svg><b>Mail</b><span class="cap">Contacto</span></span><span class="lt"><b>Mail</b><span>Colaboraciones y consultas</span><small>buenosairesfront@gmail.com</small></span></a></li>
+    <li class="lmode"><span id="lmb" class="on">BUTTON</span><button class="sw" id="lsw" role="switch" aria-checked="false" aria-label="Modo PLAY: tocar los pads de Links como instrumento"><span class="cap" aria-hidden="true"></span></button><span id="lmp">PLAY</span><i class="mled" aria-hidden="true"></i></li>
     </ul>
   </section>
   <section class="mv" id="mv" hidden>
@@ -1012,6 +1032,7 @@ const SND={
  kick(c,t){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(42,t+.22);env(c,g,t,.9,.4);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.45)},
  stab(c,t){const f=c.createBiquadFilter(),g=c.createGain();f.type="lowpass";f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(380,t+.45);env(c,g,t,.18,.6);f.connect(g).connect(c.destination);[261.6,311.1,392,466.2].forEach(h=>{const o=c.createOscillator();o.type="sawtooth";o.frequency.value=h;o.detune.value=(Math.random()-.5)*14;o.connect(f);o.start(t);o.stop(t+.65)})},
  acid(c,t){const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type="sawtooth";o.frequency.setValueAtTime(82.4,t);o.frequency.setValueAtTime(110,t+.12);f.type="lowpass";f.Q.value=14;f.frequency.setValueAtTime(3200,t);f.frequency.exponentialRampToValueAtTime(180,t+.32);env(c,g,t,.32,.38);o.connect(f).connect(g).connect(c.destination);o.start(t);o.stop(t+.4)},
+ bell(c,t){[[880,.22],[1320,.1],[2640,.05]].forEach(([h,a])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=h;env(c,g,t,a,.9);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.95)})},
  hat(c,t){const n=c.createBuffer(1,c.sampleRate*.12,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=n;f.type="highpass";f.frequency.value=7000;env(c,g,t,.5,.09);s.connect(f).connect(g).connect(c.destination);s.start(t)}
 };
 const OL=document.querySelector("#ol span"),OS=$("os");
@@ -1029,6 +1050,14 @@ document.querySelectorAll(".pad").forEach(p=>{
  /* modo PLAY: suena al apoyar el dedo. Modo BUTTON: abre solo con un toque completo, así al scrollear no se abre nada */
  p.addEventListener("pointerdown",e=>{if(playMode)hit(e)});p.addEventListener("click",e=>{e.preventDefault();if(!playMode)hit(e)});
  p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")hit(e)})});
+/* Links: switch BUTTON/PLAY. En PLAY los pads suenan y no abren el link */
+const LPL=document.querySelector(".lpl"),LSW=$("lsw");let lPlay=false;
+LSW.onclick=()=>{lPlay=!lPlay;LSW.setAttribute("aria-checked",lPlay);LPL.classList.toggle("play",lPlay);$("lmp").classList.toggle("on",lPlay);$("lmb").classList.toggle("on",!lPlay)};
+LPL.querySelectorAll(".lrow").forEach(r=>{
+ const hit=()=>{r.classList.add("hit");setTimeout(()=>r.classList.remove("hit"),140);const c=ac();if(c)SND[r.dataset.s](c,c.currentTime+.01)};
+ r.addEventListener("pointerdown",e=>{if(lPlay){e.preventDefault();hit()}});
+ r.addEventListener("click",e=>{if(lPlay)e.preventDefault()});
+ r.addEventListener("keydown",e=>{if(lPlay&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hit()}})});
 $("hplay").onclick=()=>playing?pause():play();
 /* medidor de la OLED y LEDs al ritmo de la radio */
 const MB=[...document.querySelectorAll(".meter i")],root=document.documentElement;
