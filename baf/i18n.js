@@ -9,6 +9,7 @@ const TR={
 "← INICIO":["← HOME","← START","← ホーム","← 首页","← होम"],
 "Abrir":["Open","Öffnen","開く","打开","खोलें"],
 "Próximamente":["Coming soon","Demnächst","近日公開","即将推出","जल्द आ रहा है"],
+"Hecho en San Telmo, Ciudad autónoma de Buenos Aires":["Made in San Telmo, Autonomous City of Buenos Aires","Gemacht in San Telmo, Autonome Stadt Buenos Aires","ブエノスアイレス自治市サン・テルモ製","布宜诺斯艾利斯自治市圣特尔莫制造","सान तेल्मो, ब्यूनस आयर्स स्वायत्त शहर में बना"],
 "Hecho en Buenos Aires":["Made in Buenos Aires","Gemacht in Buenos Aires","ブエノスアイレス製","布宜诺斯艾利斯制造","ब्यूनस आयर्स में बना"],
 "código abierto":["open source","Open Source","オープンソース","开源","ओपन सोर्स"],
 "Música":["Music","Musik","音楽","音乐","संगीत"],
