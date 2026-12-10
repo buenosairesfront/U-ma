@@ -796,6 +796,42 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
 .kdl.big.on{background:#f2eee5;transform:translateY(5px);box-shadow:0 1px 0 #5a5b5e}
 .kdl.big i{display:none}
 .kdl:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* ---- radio: frente estilo grabador de cassette profesional, chico; el cable de PHONES se va por detrás ---- */
+#rv .deck{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;padding-top:14px}
+#rv .deck .fp.wk{z-index:2}
+.fp.wk{position:relative;zoom:.8;width:min(304px,115%);display:grid;grid-template-columns:24px minmax(0,1fr) auto 24px;gap:7px;align-items:center;padding:9px 9px 8px 8px;border-radius:7px 7px 9px 9px;color:#e4e4e4;
+ background:linear-gradient(180deg,#3a3a3d 0,#232326 3%,#1a1a1c 50%,#121214 96%,#060607 100%);
+ box-shadow:inset 0 1px 0 #ffffff30,inset 1px 0 0 #ffffff10,inset -1px 0 0 #00000080,0 1px 0 #000,0 6px 10px #0007,0 16px 26px #0005}
+.fp.wk::before{content:"";display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 3px),radial-gradient(120% 80% at 30% 0,#ffffff12,transparent 60%)}
+.fp.wk::after{display:none}
+.wk .scw{width:4px;height:4px}
+.wk .wl,.wk .wk2{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;z-index:1}
+.wk .jack{position:relative;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#000 0 2.6px,#b9bbbf 3px 4px,#4a4b4e 4.4px 5.4px,#d9dbde 5.8px 6.6px,#6b6d71 7px 7.6px,#151516 8px);box-shadow:0 1px 1px #000}
+.wk .wlab,.wk .leds span,.wk .klbl{font:700 4.5px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.12em;color:#dcdcdc;text-transform:uppercase;text-shadow:none}
+.wk .win{position:relative;z-index:1;padding:3px;border-radius:2px;background:#030303;box-shadow:inset 0 2px 4px #000,0 0 0 1px #000,0 1px 0 #ffffff1c}
+.wk .win::after{content:"";position:absolute;inset:3px;pointer-events:none;background:linear-gradient(160deg,#ffffff1f,transparent 38%)}
+.wk .scrn{height:28px}.wk .scrn .fq{font-size:9px;left:5px;top:3px}.wk .scrn .mhz{font-size:4.5px;right:5px;top:4px}.wk .scrn .in{left:5px;right:5px;bottom:2px;height:10px}.wk .scrn .lb{font-size:4px;top:5px}
+.wk .tp{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:0;margin-top:5px}
+.wk .brand{font:800 7px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#efefef;white-space:nowrap}
+.wk .kc{position:relative}.wk .kc .lab{display:none}
+.wk .ky,.wk .ky.dk,.wk .ky.pwr{width:16px;height:12px;min-height:0;background:transparent;box-shadow:none;color:#ededed}
+.wk .ky svg,.wk .ky.pwr svg{width:7px;height:7px}.wk .scan svg{fill:#e0453b}
+.wk .ky::after{content:"";position:absolute;inset:-10px -5px}
+.wk .ky .ld{display:none}
+.wk .prende{transform:translate(-50%,0) scale(.7);top:-20px}
+.wk .wr{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.wk .leds{display:flex;gap:10px}.wk .leds span{display:flex;align-items:center;gap:3px}
+.wk .leds i{width:4px;height:4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a2a24,#2a0806);box-shadow:0 0 0 1px #000}
+.fp.wk.on .leds .lr{background:radial-gradient(circle at 35% 30%,#ffd2c8,#ff3b2f 55%);box-shadow:0 0 0 1px #000,0 0 5px 1px #ff3b2fcc}
+.wk .leds .lp.on{background:radial-gradient(circle at 35% 30%,#ffe2b8,#ff8a1f 55%);box-shadow:0 0 0 1px #000,0 0 5px 1px #ff8a1fcc}
+.wk .vus{display:flex;gap:3px}
+.wk .vu{width:38px;height:27px;border-radius:50%/46%;background:#000;box-shadow:0 0 0 1.5px #050505,0 0 0 2.5px #4a4a4d,0 1px 2px 2.5px #000}
+.wk .vn{transform-origin:50px 62px;transform:rotate(-48deg);transition:transform .08s linear}
+.wk .vuw{position:relative}.wk .vuw::after{content:"";position:absolute;inset:0;border-radius:50%/46%;pointer-events:none;background:linear-gradient(165deg,#ffffff55,transparent 35%,transparent 70%,#00000030)}
+.wk .lr2{display:flex;justify-content:space-around;width:100%}
+.wk .knob{width:16px;height:16px}.wk #kdial{width:22px;height:22px}.wk #kcut{width:14px;height:14px}
+.wk .kw{display:flex;flex-direction:column;align-items:center;gap:3px}
+#rv .cab{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:visible}#rv .plg{position:absolute;pointer-events:none;z-index:3;overflow:visible}
 /* ---- U-MA Tools: la tecla ABRIR más chica y pegada al texto ---- */
 .tools{grid-template-columns:auto auto auto;justify-content:start;column-gap:18px}
 .tools .key{width:56px;height:56px;padding:7px 8px;font-size:12px;border-radius:10px}
@@ -901,21 +937,30 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
       </div>
     </div>
     <div class="deck">
-      <div class="fp" id="fp">
+      <div class="fp wk" id="fp">
         <i class="scw a"></i><i class="scw b"></i><i class="scw c"></i><i class="scw d"></i>
-        <div class="hd">
-          <div class="mdl"><b>BAF-26</b><span>FM Radio</span></div>
-          <div class="scrn" aria-hidden="true"><span class="fq" id="fq">FM 88.3</span><span class="mhz">MHz</span><div class="in"><span class="tk"></span><span class="lb" style="left:2.44%">88</span><span class="lb" style="left:21.95%">92</span><span class="lb" style="left:41.46%">96</span><span class="lb" style="left:60.98%">100</span><span class="lb" style="left:80.49%">104</span><span class="lb" style="left:100.00%">108</span><i class="needle" id="needle"></i></div></div>
-        </div>
-        <div class="cr">
+        <div class="wl">
           <div class="kw"><span class="kn"><button class="knob" id="kvol" data-k="vol" aria-label="Volumen" role="slider" aria-valuemin="0" aria-valuemax="100"></button></span><span class="klbl" id="lvol" data-l="vol">VOL 80</span></div>
-          <div class="kw"><span class="kn"><button class="knob" id="kcut" data-k="cut" aria-label="Cutoff del filtro" role="slider" aria-valuemin="0" aria-valuemax="100"></button></span><span class="klbl" id="lcut" data-l="cut">CUT 100</span></div>
+          <span class="jack" aria-hidden="true"></span><span class="wlab">Phones</span>
+        </div>
+        <div class="wc">
+          <div class="win"><div class="scrn" aria-hidden="true"><span class="fq" id="fq">FM 88.3</span><span class="mhz">MHz</span><div class="in"><span class="tk"></span><span class="lb" style="left:2.44%">88</span><span class="lb" style="left:21.95%">92</span><span class="lb" style="left:41.46%">96</span><span class="lb" style="left:60.98%">100</span><span class="lb" style="left:80.49%">104</span><span class="lb" style="left:100.00%">108</span><i class="needle" id="needle"></i></div></div></div>
+          <div class="tp">
+            <b class="brand">BAF-26</b>
+            <div class="kc"><button class="ky" id="prev" aria-label="Estación anterior"><svg viewBox="0 0 24 24"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button></div>
+            <div class="kc pk"><span class="prende" id="prende" aria-hidden="true">ON</span><button class="ky dk pwr" id="play" aria-label="Reproducir"><i class="ld"></i><svg viewBox="0 0 24 24"><path id="pi" d="M7 4v16l13-8z"/></svg></button></div>
+            <div class="kc"><button class="ky" id="next" aria-label="Estación siguiente"><svg viewBox="0 0 24 24"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button></div>
+            <div class="kc"><button class="ky dk scan" id="scan" aria-label="Scan: buscar otra estación"><i class="ld"></i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg></button></div>
+          </div>
+        </div>
+        <div class="wr">
+          <div class="leds"><span><i class="lr"></i>On air</span><span><i class="lp" id="pk"></i>Peak</span></div>
+          <div class="vus"><span class="vuw"><svg class="vu" id="vuL" viewBox="0 0 100 70" aria-hidden="true"><rect x="1" y="1" width="98" height="68" rx="34" ry="30" fill="#e9dcc0"/><path d="M14 44A44 44 0 0 1 86 44" fill="none" stroke="#2a2420" stroke-width="1"/><path d="M66 28A44 44 0 0 1 86 44" fill="none" stroke="#c8322a" stroke-width="4"/><g stroke="#2a2420" stroke-width="1"><path d="M16.3 15.7L20.9 19.6"/><path d="M24.8 8.0L28.2 12.9"/><path d="M35.0 2.7L37.0 8.3"/><path d="M46.2 0.2L46.7 6.1"/><path d="M57.6 0.7L56.6 6.6"/><path d="M68.6 4.1L66.1 9.6"/><path d="M78.3 10.3L74.4 14.9"/><path d="M83.7 15.7L79.1 19.6"/></g><text x="20" y="34" font-size="6" fill="#2a2420">-20</text><text x="44" y="22" font-size="6" fill="#2a2420">-3</text><text x="76" y="30" font-size="6" fill="#c8322a">+3</text><text x="44" y="52" font-size="7" font-weight="700" fill="#2a2420">VU</text><g class="vn"><path d="M50 62L50 18" stroke="#111" stroke-width="1.2"/></g><path d="M8 66Q50 50 92 66" fill="#1a1716"/><circle cx="50" cy="62" r="4" fill="#111"/></svg></span><span class="vuw"><svg class="vu" id="vuR" viewBox="0 0 100 70" aria-hidden="true"><rect x="1" y="1" width="98" height="68" rx="34" ry="30" fill="#e9dcc0"/><path d="M14 44A44 44 0 0 1 86 44" fill="none" stroke="#2a2420" stroke-width="1"/><path d="M66 28A44 44 0 0 1 86 44" fill="none" stroke="#c8322a" stroke-width="4"/><g stroke="#2a2420" stroke-width="1"><path d="M16.3 15.7L20.9 19.6"/><path d="M24.8 8.0L28.2 12.9"/><path d="M35.0 2.7L37.0 8.3"/><path d="M46.2 0.2L46.7 6.1"/><path d="M57.6 0.7L56.6 6.6"/><path d="M68.6 4.1L66.1 9.6"/><path d="M78.3 10.3L74.4 14.9"/><path d="M83.7 15.7L79.1 19.6"/></g><text x="20" y="34" font-size="6" fill="#2a2420">-20</text><text x="44" y="22" font-size="6" fill="#2a2420">-3</text><text x="76" y="30" font-size="6" fill="#c8322a">+3</text><text x="44" y="52" font-size="7" font-weight="700" fill="#2a2420">VU</text><g class="vn"><path d="M50 62L50 18" stroke="#111" stroke-width="1.2"/></g><path d="M8 66Q50 50 92 66" fill="#1a1716"/><circle cx="50" cy="62" r="4" fill="#111"/></svg></span></div>
+          <div class="lr2"><span class="wlab">Left</span><span class="wlab">Right</span></div>
+        </div>
+        <div class="wk2">
           <div class="kw"><span class="kn"><button class="knob" id="kdial" aria-label="Dial de sintonía" role="slider" aria-valuemin="87.5" aria-valuemax="108"></button></span><span class="klbl">Tuning</span></div>
-          <i class="sep" aria-hidden="true"></i>
-          <div class="kc"><button class="ky dk scan" id="scan" aria-label="Scan: buscar otra estación"><i class="ld"></i><svg viewBox="0 0 24 24"><path d="M3 11h4l2-5 3 12 3-9 2 2h4v2h-5l-1-1-3 9-3-12-1 3H3z"/></svg></button><span class="lab">Scan</span></div>
-          <div class="kc"><button class="ky" id="prev" aria-label="Estación anterior"><svg viewBox="0 0 24 24"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button><span class="lab">Down</span></div>
-          <div class="kc"><button class="ky" id="next" aria-label="Estación siguiente"><svg viewBox="0 0 24 24"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg></button><span class="lab">Up</span></div>
-          <div class="kc pk"><span class="prende" id="prende" aria-hidden="true">ON</span><button class="ky dk pwr" id="play" aria-label="Reproducir"><i class="ld"></i><svg viewBox="0 0 24 24"><path id="pi" d="M7 4v16l13-8z"/></svg></button><span class="lab">Power</span></div>
+          <div class="kw"><span class="kn"><button class="knob" id="kcut" data-k="cut" aria-label="Cutoff del filtro" role="slider" aria-valuemin="0" aria-valuemax="100"></button></span><span class="klbl" id="lcut" data-l="cut">CUT 100</span></div>
         </div>
       </div>
       <div class="dk-i"><a id="tw" href="#" target="_blank" rel="noopener">SPOTIFY ↗</a><span class="st" id="st"></span></div>
@@ -1084,6 +1129,26 @@ LPL.querySelectorAll(".lrow").forEach(r=>{
  r.addEventListener("pointerdown",e=>{if(lPlay){e.preventDefault();hit()}});
  r.addEventListener("click",e=>{if(lPlay)e.preventDefault()});
  r.addEventListener("keydown",e=>{if(lPlay&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hit()}})});
+/* cable de PHONES: la ficha entra en el jack y el cable sale a la izquierda y se va por detrás de la radio (no sube a los auriculares) */
+{const dk=document.querySelector("#rv .deck"),jk=dk.querySelector(".wk .jack"),fp=dk.querySelector(".wk"),NS="http://www.w3.org/2000/svg";
+ const mk=c=>{const e=document.createElementNS(NS,"svg");e.setAttribute("class",c);e.setAttribute("aria-hidden","true");dk.appendChild(e);return e};
+ const sv=mk("cab"),pg=mk("plg");
+ sv.innerHTML='<path class="c1" fill="none" stroke="#0a0a0b" stroke-width="3" stroke-linecap="round"/><path class="c2" fill="none" stroke="#ffffff40" stroke-width=".8" stroke-linecap="round"/>';
+ pg.innerHTML='<defs><linearGradient id="cbp" x1="0" x2="1"><stop offset="0" stop-color="#5d6064"/><stop offset=".45" stop-color="#f1f2f4"/><stop offset="1" stop-color="#6b6e72"/></linearGradient></defs><path d="M-15 0h9" stroke="#2b2b2e" stroke-width="5" stroke-linecap="round"/><path d="M-15 -1.5h9" stroke="#ffffff30" stroke-width="1"/><circle r="7.5" fill="#000" opacity=".5" cy="1.4"/><circle r="7" fill="url(#cbp)"/><circle r="5.5" fill="#2a2a2d"/><circle r="3.5" fill="#3c3c40"/><circle cx="-1.8" cy="-2" r="1.8" fill="#ffffff40"/>';
+ const draw=()=>{const K=dk.getBoundingClientRect(),J=jk.getBoundingClientRect(),F=fp.getBoundingClientRect();if(!J.width)return;
+  const x1=J.left-K.left+J.width/2,y1=J.top-K.top+J.height/2,xl=F.left-K.left,yb=F.bottom-K.top;
+  Object.assign(pg.style,{left:x1+"px",top:y1+"px",width:"1px",height:"1px"});
+  Object.assign(sv.style,{width:K.width+"px",height:K.height+"px"});sv.setAttribute("viewBox",`0 0 ${K.width} ${K.height}`);
+  const d=`M${x1-12} ${y1}C${xl-10} ${y1},${xl-22} ${y1+10},${xl-20} ${yb-6}S${xl+6} ${yb+10},${xl+40} ${yb-14}`;
+  sv.querySelector(".c1").setAttribute("d",d);sv.querySelector(".c2").setAttribute("d",d)};
+ new ResizeObserver(draw).observe(dk);addEventListener("hashchange",()=>setTimeout(draw,60));setTimeout(draw,300)}
+/* VU: cada aguja mide su canal (izquierdo y derecho) con un divisor de canales colgado del analizador de la radio */
+{const nL=document.querySelector("#vuL .vn"),nR=document.querySelector("#vuR .vn"),PK=document.getElementById("pk");let l=0,r=0,aL,aR,tb;
+ const tap=()=>{if(aL||!ctx||!an)return;try{const sp=ctx.createChannelSplitter(2),z=ctx.createGain();z.gain.value=0;aL=ctx.createAnalyser();aR=ctx.createAnalyser();aL.fftSize=aR.fftSize=512;tb=new Float32Array(512);
+  an.connect(sp);sp.connect(aL,0);sp.connect(aR,1);aL.connect(z);aR.connect(z);z.connect(ctx.destination)}catch(e){aL=null}};
+ const lev=a=>{a.getFloatTimeDomainData(tb);let q=0;for(let i=0;i<tb.length;i++)q+=tb[i]*tb[i];return Math.min(1,Math.sqrt(q/tb.length)*3.2)};
+ (function vu(){requestAnimationFrame(vu);let a=0,b=0;if(playing){tap();if(aL){a=lev(aL);b=lev(aR)}}
+  l+=(a-l)*(a>l?.45:.1);r+=(b-r)*(b>r?.45:.1);nL.style.transform=`rotate(${-48+l*96}deg)`;nR.style.transform=`rotate(${-48+r*96}deg)`;PK.classList.toggle("on",Math.max(l,r)>.85)})()}
 /* ---- PLAY como pad táctil tipo Kaoss: X = acorde de grave a agudo, Y = filtro, varios dedos a la vez, DELAY que se prende y apaga.
    Inicio: sinte de sierras. Links: ring modulator. El pad tapa los pads de colores y toma sus colores en las esquinas ---- */
 function kaoss(box,pads,dl,ring,cell){
