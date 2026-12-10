@@ -778,6 +778,24 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
 .cr .ky,.rdot,.lng-b,.gsl .gr .gl,.msl .mr a,#tw,#sw{position:relative}
 .cr .ky::after,.rdot::after,.lng-b::after,.gsl .gr .gl::after,.msl .mr a::after,#tw::after,#sw::after{content:"";position:absolute;inset:-11px -4px}
 .lng-b::after{inset:-10px}
+/* ---- PLAY: pad táctil tipo Kaoss sobre los pads (inicio y Links) ---- */
+.kxy{position:absolute;z-index:3;border-radius:12px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .35s ease .1s;touch-action:none;cursor:crosshair}
+.lpl .kxy{border-radius:14px}
+.kxy::before{content:"";position:absolute;inset:0;background:radial-gradient(#08080855 .65px,transparent 1px) 0 0/3px 3px}
+.kxy canvas{position:absolute;inset:0;width:100%;height:100%}
+.kxy span{position:absolute;font-size:10px;letter-spacing:.1em;color:#0b0b0bb0;pointer-events:none}
+.kxy .kax{left:12px;bottom:9px}.kxy .kay{right:10px;top:10px;writing-mode:vertical-rl}
+.pads.play .kxy,.lpl.play .kxy{opacity:1;pointer-events:auto}
+.kdl{margin-right:auto;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid #444;border-radius:8px;background:#111;color:#8a8a86;font-size:11px;font-weight:700;letter-spacing:.12em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.kdl::before{content:"";width:6px;height:6px;border-radius:50%;background:#333}
+.kdl.on{color:#0b0b0b;background:#f2eee5;border-color:#f2eee5}
+.kdl.on::before{background:#f5007f;box-shadow:0 0 6px 1px #f5007fcc}
+.pads.play .kdl,.lpl.play .kdl{opacity:1;pointer-events:auto}
+.kdl.big{position:absolute;z-index:3;height:auto;margin:0;padding:12px;border-radius:14px;border:0;background:#c9cbd0;color:#0b0b0b;font-size:19px;flex-direction:column;align-items:flex-start;justify-content:flex-end;box-shadow:0 6px 0 #5a5b5e}
+.kdl.big::before{position:absolute;left:12px;top:12px;width:9px;height:9px;background:#0006}
+.kdl.big.on{background:#f2eee5;transform:translateY(5px);box-shadow:0 1px 0 #5a5b5e}
+.kdl.big i{display:none}
+.kdl:focus-visible{outline:2px solid #fff;outline-offset:3px}
 /* ---- U-MA Tools: la tecla ABRIR más chica y pegada al texto ---- */
 .tools{grid-template-columns:auto auto auto;justify-content:start;column-gap:18px}
 .tools .key{width:56px;height:56px;padding:7px 8px;font-size:12px;border-radius:10px}
@@ -804,6 +822,7 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
 #lv .lpl.play .lpad .lg,#lv .lpl.play .lpad .led,#lv .lpl.play .lpad::before{opacity:0}
 #lv .lpl.play .mled{background:#ffcf1f;box-shadow:0 0 8px 2px rgba(255,207,31,.8)}
 #lv .lpl.play .lpad b,#lv .lpl.play .lpad .cap{opacity:0}
+#lv .lpl.play .lpad{box-shadow:none;transform:none}
 </style>
 <div class="phone"><div class="scr">
   <section class="hero">
@@ -1065,6 +1084,64 @@ LPL.querySelectorAll(".lrow").forEach(r=>{
  r.addEventListener("pointerdown",e=>{if(lPlay){e.preventDefault();hit()}});
  r.addEventListener("click",e=>{if(lPlay)e.preventDefault()});
  r.addEventListener("keydown",e=>{if(lPlay&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hit()}})});
+/* ---- PLAY como pad táctil tipo Kaoss: X = nota de grave a agudo, Y = filtro, varios dedos a la vez, DELAY mientras se mantiene.
+   Inicio: sinte de sierras. Links: ring modulator. El pad tapa los pads de colores y toma sus colores en las esquinas ---- */
+function kaoss(box,pads,dl,ring,cell){
+ const XY=document.createElement("div");XY.className="kxy";XY.setAttribute("aria-label","Pad táctil: horizontal de grave a agudo, vertical abre el filtro");
+ XY.innerHTML='<canvas></canvas><span class="kax">GRAVE → AGUDO</span><span class="kay">FILTRO →</span>';box.appendChild(XY);
+ const CV=XY.querySelector("canvas"),g=CV.getContext("2d"),RMo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const col=pads.slice(0,4).map(p=>getComputedStyle(p).getPropertyValue("--pc").trim()||"#888");
+ XY.style.background=["0 0","100% 0","0 100%","100% 100%"].map((a,i)=>`radial-gradient(75% 85% at ${a},${col[i]},transparent 80%)`).join(",")+",#d9d3dc";
+ let W=0,H=0,on=false;
+ const place=(el,list)=>{const b=box.getBoundingClientRect();let l=1e9,t=1e9,r=-1e9,d=-1e9;list.forEach(p=>{const q=p.getBoundingClientRect();l=Math.min(l,q.left);t=Math.min(t,q.top);r=Math.max(r,q.right);d=Math.max(d,q.bottom)});
+  Object.assign(el.style,{left:l-b.left-box.clientLeft+"px",top:t-b.top-box.clientTop+"px",width:r-l+"px",height:d-t+"px"});return[r-l,d-t]};
+ const fit=()=>{if(!on)return;[W,H]=place(XY,pads);const k=Math.min(devicePixelRatio||1,2);CV.width=W*k;CV.height=H*k;g.setTransform(k,0,0,k,0,0);if(cell)place(dl,[cell])};
+ const RO=new ResizeObserver(fit);RO.observe(box);
+ /* audio: compresor + delay con filtro en la realimentación (las repeticiones se oscurecen) */
+ let out,send;
+ const bus=()=>{const c=ac();if(!c)return null;if(!out){const m=c.createDynamicsCompressor();m.threshold.value=-14;m.ratio.value=4;m.connect(c.destination);
+  out=c.createGain();out.gain.value=.9;out.connect(m);send=c.createGain();send.gain.value=0;const d=c.createDelay(2);d.delayTime.value=.33;const fb=c.createGain();fb.gain.value=.52;
+  const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2600;const wet=c.createGain();wet.gain.value=.8;send.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(wet);wet.connect(m)}return c};
+ /* escala: menor pentatónica de La, tres octavas (el ring una octava más arriba) */
+ const SC=[],B=ring?110:55;for(let o=0;o<3;o++)for(const s of [0,3,5,7,10])SC.push(B*2**(o+s/12));SC.push(B*8);
+ const note=x=>SC[Math.min(SC.length-1,Math.floor(x*SC.length))],cut=y=>130*2**((1-y)*6.3),V=new Map();
+ function vOn(id,x,y){const c=bus();if(!c||V.size>=5)return;const t=c.currentTime,fr=note(x);
+  const f=c.createBiquadFilter();f.type="lowpass";f.Q.value=ring?4:7;f.frequency.value=cut(y);
+  const a=c.createGain();a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(ring?.26:.17,t+.02);let os,ex=[];
+  if(ring){/* ring modulator: portadora triangular multiplicada por una senoidal en relación inarmónica, que además se mece despacio */
+   const car=c.createOscillator(),mod=c.createOscillator(),rm=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();
+   car.type="triangle";mod.type="sine";car.frequency.value=fr;mod.frequency.value=fr*2.41;rm.gain.value=0;lfo.frequency.value=.35;lg.gain.value=22;
+   mod.connect(rm.gain);car.connect(rm).connect(f);lfo.connect(lg).connect(mod.detune);[car,mod,lfo].forEach(o=>o.start(t));os=[{o:car,m:1},{o:mod,m:2.41}];ex=[lfo]}
+  else os=[["sawtooth",1,0,1],["sawtooth",1,8,.8],["sine",.5,0,.9]].map(([ty,m,dt,gv])=>{const o=c.createOscillator(),og=c.createGain();o.type=ty;o.frequency.value=fr*m;o.detune.value=dt;og.gain.value=gv;o.connect(og).connect(f);o.start(t);return{o,m}});
+  f.connect(a);a.connect(out);a.connect(send);V.set(id,{f,a,os,ex})}
+ function vMove(id,x,y){const v=V.get(id);if(!v)return;const t=ctx.currentTime,fr=note(x);v.os.forEach(({o,m})=>o.frequency.setTargetAtTime(fr*m,t,.025));v.f.frequency.setTargetAtTime(cut(y),t,.03)}
+ function vOff(id){const v=V.get(id);if(!v)return;V.delete(id);const t=ctx.currentTime;v.a.gain.cancelScheduledValues(t);v.a.gain.setTargetAtTime(0,t,.09);v.os.concat(v.ex.map(o=>({o}))).forEach(({o})=>o.stop(t+.6))}
+ const delay=x=>{dl.classList.toggle("on",x);dl.setAttribute("aria-pressed",x);if(bus())send.gain.setTargetAtTime(x?.7:0,ctx.currentTime,.03)};
+ dl.addEventListener("pointerdown",e=>{e.preventDefault();try{dl.setPointerCapture(e.pointerId)}catch(_){}delay(true)});
+ ["pointerup","pointercancel","lostpointercapture"].forEach(k=>dl.addEventListener(k,()=>delay(false)));
+ dl.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();delay(true)}});
+ dl.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")delay(false)});dl.addEventListener("contextmenu",e=>e.preventDefault());
+ const T=new Map(),pos=e=>{const r=XY.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+ XY.addEventListener("pointerdown",e=>{e.preventDefault();try{XY.setPointerCapture(e.pointerId)}catch(_){}const[x,y]=pos(e);T.set(e.pointerId,{x,y,r:0});vOn(e.pointerId,x,y)});
+ XY.addEventListener("pointermove",e=>{const p=T.get(e.pointerId);if(!p)return;const[x,y]=pos(e);p.x=x;p.y=y;vMove(e.pointerId,x,y)});
+ const up=e=>{if(!T.has(e.pointerId))return;T.delete(e.pointerId);vOff(e.pointerId)};
+ ["pointerup","pointercancel","lostpointercapture"].forEach(k=>XY.addEventListener(k,up));XY.addEventListener("contextmenu",e=>e.preventDefault());
+ /* estela: un punto que pasea solo mientras nadie toca, para mostrar que se puede tocar */
+ const TR=[];let tt=ring?2:0,ta=1,idle=0,last=performance.now();
+ (function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(!on||!W||!XY.offsetParent)return;
+  g.clearRect(0,0,W,H);g.fillStyle="#0b0b0b40";for(let i=1;i<SC.length;i++)g.fillRect(Math.round(i/SC.length*W),H-(i%5?5:9),1,i%5?5:9);
+  idle=T.size?0:idle+dt;ta+=((T.size||idle<1.2?0:1)-ta)*Math.min(1,dt*(T.size?8:1.5));
+  if(!RMo){tt+=dt*.8;TR.unshift([W*(.5+.38*Math.sin(tt*1.3)+.06*Math.sin(tt*3.1)),H*(.5+.34*Math.sin(tt*.9+1.2)+.05*Math.cos(tt*2.3))]);TR.length=Math.min(TR.length,70)}
+  if(ta>.01&&TR.length){g.lineCap="round";for(let i=TR.length-1;i>0;i--){const k=1-i/TR.length;g.strokeStyle=`rgba(11,11,11,${.55*k*ta})`;g.lineWidth=1+4*k;g.beginPath();g.moveTo(TR[i][0],TR[i][1]);g.lineTo(TR[i-1][0],TR[i-1][1]);g.stroke()}
+   g.fillStyle=`rgba(11,11,11,${.8*ta})`;g.beginPath();g.arc(TR[0][0],TR[0][1],4,0,7);g.fill()}
+  for(const p of T.values()){p.r=Math.min(1,p.r+dt*6);const x=p.x*W,y=p.y*H;g.strokeStyle="#0b0b0b38";g.lineWidth=1;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.moveTo(0,y);g.lineTo(W,y);g.stroke();
+   g.strokeStyle="#0b0b0b";g.lineWidth=2;g.beginPath();g.arc(x,y,10+14*p.r,0,7);g.stroke();g.fillStyle="#f2eee5";g.beginPath();g.arc(x,y,5,0,7);g.fill()}})(last);
+ return{set(x){on=x;if(x){bus();fit()}else{[...V.keys()].forEach(vOff);T.clear();delay(false)}}}}
+const KDL=document.createElement("button");KDL.type="button";KDL.className="kdl";KDL.textContent="DELAY";KDL.setAttribute("aria-label","Delay: mantené apretado");KDL.setAttribute("aria-pressed","false");
+PADS.querySelector(".mode").prepend(KDL);
+const K1=kaoss(PADS,[...PADS.querySelectorAll(".pad")],KDL,false);SW.addEventListener("click",()=>K1.set(playMode));
+const LP=[...LPL.querySelectorAll(".lpad")],LDL=document.createElement("button");LDL.type="button";LDL.className="kdl big";LDL.innerHTML="<i></i>DELAY";LDL.setAttribute("aria-label","Delay: mantené apretado");LDL.setAttribute("aria-pressed","false");LPL.appendChild(LDL);
+const K2=kaoss(LPL,LP.slice(0,4),LDL,true,LP[4]);LSW.addEventListener("click",()=>K2.set(lPlay));
 $("hplay").onclick=()=>playing?pause():play();
 /* medidor de la OLED y LEDs al ritmo de la radio */
 const MB=[...document.querySelectorAll(".meter i")],root=document.documentElement;

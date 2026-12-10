@@ -40,6 +40,8 @@ const TR={
 "Sandbox":["Sandbox","Sandbox","サンドボックス","沙盒","सैंडबॉक्स"],
 "Diaria":["Daily","Täglich","日々","日常","रोज़ाना"],
 "Contacto":["Contact","Kontakt","連絡先","联系","संपर्क"],
+"GRAVE → AGUDO":["LOW → HIGH","TIEF → HOCH","低 → 高","低 → 高","नीचा → ऊँचा"],
+"FILTRO →":["FILTER →","FILTER →","フィルター →","滤波 →","फ़िल्टर →"],
 "TEMAS":["TRACKS","TRACKS","曲","曲目","ट्रैक"],
 "AÑO":["YEAR","JAHR","年","年份","वर्ष"],
 "ÁLBUM":["ALBUM","ALBUM","アルバム","专辑","एल्बम"],
