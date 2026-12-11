@@ -193,8 +193,7 @@ body{margin:0;background:var(--bg);font-family:JBM,ui-monospace,monospace;color:
 .hc #hnext.lit{box-shadow:0 0 16px 4px rgba(245,0,127,.55),0 4px 0 color-mix(in srgb,var(--pc) 40%,#000),0 6px 8px rgba(0,0,0,.6)}
 /* vistas de color */
 .scr{--vc:var(--ink)}
-.scr.is-view{background:var(--vc)}
-.scr.is-view .foot{background:var(--vc);color:rgba(11,11,11,.65)}
+.scr.is-view .foot{color:rgba(11,11,11,.65)}
 .scr.is-view .plate{border-color:rgba(11,11,11,.4);color:rgba(11,11,11,.75)}
 .vw{color:var(--ink);padding-bottom:28px}
 .vw .rv-top span{display:flex;gap:6px;align-items:center}
@@ -292,12 +291,142 @@ body{margin:0;background:var(--bg);font-family:JBM,ui-monospace,monospace;color:
 .tl .i,.tl .w,.tl .k2{font-size:11px;opacity:.8}
 .tl .on .i,.tl .on .k2{opacity:1}
 
-/* ---- sitio: sin marco de celular, pantalla completa (en compu se ve centrado con ancho de celu) ---- */
-html,body{background:#0b0b0b}
-body{display:block;padding:0!important}
-.phone{width:100%;max-width:480px;margin:0 auto;border:0;border-radius:0;box-shadow:none}
+/* Chasis y márgenes compartidos por la portada y los catálogos */
+html,body{background:var(--ink)}
+body{display:block;padding:0}
+.phone{width:100%;max-width:920px;margin-inline:auto;border:0;border-radius:0;box-shadow:none}
 .phone::before{display:none}
-.scr{height:100vh;height:100dvh}
+.scr{
+  --edge:max(clamp(16px,4.2vw,38px),env(safe-area-inset-left),env(safe-area-inset-right));
+  --warm:#f2eee5;
+  height:100vh;height:100dvh;
+  color:var(--warm);
+  background-image:radial-gradient(circle at 50% 48%,transparent 30%,rgba(0,0,0,.055) 64%,rgba(0,0,0,.23) 100%),radial-gradient(circle,#0002 .55px,transparent .95px),radial-gradient(ellipse at 82% 18%,#0002,transparent 42%),radial-gradient(ellipse at 12% 72%,#fff1,transparent 35%);
+  background-size:100% 100dvh,3px 3px,100% 100%,100% 100%;
+}
+.scr.is-view{
+  background-color:var(--vc);
+  background-image:radial-gradient(circle at 50% 48%,transparent 30%,rgba(0,0,0,.055) 64%,rgba(0,0,0,.23) 100%),radial-gradient(circle,#0002 .55px,transparent .95px),radial-gradient(ellipse at 82% 18%,#0002,transparent 42%),radial-gradient(ellipse at 12% 72%,#fff1,transparent 35%);
+  background-size:100% 100dvh,3px 3px,100% 100%,100% 100%;
+}
+.scr .foot{background-color:transparent;padding-inline:var(--edge);padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.foot .plate{color:#b6b2aa;line-height:1.5}
+
+/* Portada editorial, pantalla OLED y botonera de color */
+.hero{
+  isolation:isolate;
+  padding:max(clamp(28px,5vw,54px),env(safe-area-inset-top)) var(--edge) 12px;
+  color:var(--warm);
+}
+.hero::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:0 0 auto auto;width:min(60%,440px);height:250px;
+  background:radial-gradient(circle,#f5007f99 .8px,transparent 1.25px) 0 0/4px 4px;
+  mask-image:radial-gradient(ellipse at 72% 32%,#000,transparent 68%);
+}
+.hero .sw3,.hero .sw4{top:12px}
+.model{gap:12px;margin-bottom:18px;color:#bab5ac;letter-spacing:.08em}
+.model span:last-child{text-align:right}
+.hero .h1.uma{
+  width:fit-content;padding:0;border:0;color:var(--warm);
+  font:900 clamp(64px,17vw,116px)/.88 "Arial Black",Arial,sans-serif;
+  letter-spacing:-.075em;
+}
+.hero .claim{
+  max-width:31ch;margin:16px 0 0;color:var(--warm);
+  font-size:clamp(15px,2.5vw,21px);line-height:1.45;text-transform:uppercase;
+}
+.hero .tag{
+  width:fit-content;max-width:100%;margin-top:12px;padding-top:9px;
+  border-top:1px solid #77736e;color:#c9c3b8;font-size:11px;line-height:1.5;
+}
+.orow{
+  max-width:470px;gap:10px;margin-top:16px;padding:10px;
+  border:1px solid #44403e;border-radius:8px;
+  background:linear-gradient(175deg,#242426,#131314);
+  box-shadow:0 4px 0 #050505,inset 0 1px 0 #ffffff18;
+}
+.orow .oled.ho{padding:8px;align-content:center}
+.oled .os{white-space:nowrap}
+.hc .lb{color:#c9c3b8;letter-spacing:.03em}
+.hc #hnext{
+  width:46px;height:44px;border-radius:8px;
+  background:linear-gradient(155deg,#ff7eb9,var(--mag) 56%,#bc005f);
+  box-shadow:0 3px 0 #720037,inset 0 1px 0 #ffffff66;
+}
+.hc #hnext:active{transform:translateY(2px);box-shadow:0 1px 0 #720037}
+.hc #hnext.lit{box-shadow:0 0 12px #f5007fb3,0 3px 0 #720037}
+.pads{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;padding:0 var(--edge) 22px;background:transparent;
+}
+.mode{min-height:44px;padding:0;letter-spacing:.08em;color:#aaa59d}
+.mode .on{text-decoration:underline;text-underline-offset:4px}
+.sw{height:44px}
+.sw .cap{top:9px}
+.pads .pad{
+  isolation:isolate;min-width:0;min-height:92px;max-height:180px;
+  aspect-ratio:1.85;border-radius:10px;padding:12px;
+  justify-content:flex-start;background:var(--pc);
+  box-shadow:inset 0 1px 0 #ffffff44,0 3px 0 #0009;
+}
+.pads .pad::before{
+  z-index:-1;opacity:.5;
+  background:radial-gradient(#0b0b0b55 .65px,transparent 1px) 0 0/4px 4px;
+}
+.pads .pad b{
+  font:800 clamp(17px,4.8vw,28px)/1.1 JBM,ui-monospace,monospace;
+  letter-spacing:-.045em;
+}
+.pads .pad svg{width:clamp(30px,10vw,60px);height:auto;inset:auto 10px 9px auto}
+.pads .pad .led{inset:auto auto 12px 12px}
+.pads .pad:active,.pads .pad.hit{transform:translateY(2px);box-shadow:0 1px 0 #0009}
+.tools{padding:10px var(--edge) 16px;background:transparent;color:var(--warm)}
+.tools b{font:800 clamp(15px,4.5vw,22px)/1.1 JBM,ui-monospace,monospace}
+.tools small{color:#b6b2aa;letter-spacing:.06em}
+.tools .key{width:56px;height:56px;font-size:12px}
+
+/* Vistas de catálogo: cabecera, pantallas y lista de selección */
+.rv-top{
+  gap:12px;flex-wrap:wrap;padding:max(18px,env(safe-area-inset-top)) var(--edge) 0;
+  letter-spacing:.045em;
+}
+.back{display:inline-flex;align-items:center;min-height:44px}
+.vh{padding:18px var(--edge) 0}
+.vh h2{max-width:21ch;font-size:clamp(31px,9.3vw,58px);letter-spacing:-.025em;overflow-wrap:anywhere}
+.vh p,.ni p{font-size:clamp(13px,3.7vw,15px);line-height:1.6}
+.vh p{max-width:48ch}
+.filt{gap:7px;padding-inline:var(--edge)}
+.filt button{min-height:44px;padding-inline:9px;letter-spacing:.03em}
+.deck{position:relative;gap:0;padding-inline:0;scroll-padding-inline:0}
+.deck::before,.deck::after{content:"";flex:0 0 calc(var(--edge) - 5px)}
+.deck .sl{flex-basis:calc(100% - 2 * (var(--edge) - 5px));padding-inline:5px}
+.deck .nd,.deck .sc{max-width:520px;margin-inline:auto}
+.deck .ni{max-width:520px;margin-inline:auto;padding-inline:0;overflow-wrap:anywhere}
+.nd,.sc{box-shadow:0 5px 0 #050505,0 8px 12px #0005,inset 0 1px 0 #ffffff26}
+.sc-in img{object-fit:contain}
+.ni b{font-size:clamp(27px,8vw,42px)}
+.acts{gap:10px}
+.pill,.open,.cp{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.tlh{padding-inline:var(--edge)}
+.tl button{
+  grid-template-columns:2ch minmax(0,1fr) minmax(0,27%);
+  min-height:48px;padding-inline:var(--edge);font-size:13px;overflow-wrap:anywhere;
+}
+.tl .k2{letter-spacing:0}
+.scr :is(a,button,[role="slider"]):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.scr .pad:focus-visible,.scr .tools:focus-visible,.scr .hero :is(button,[role="slider"]):focus-visible{outline-color:var(--warm)}
+.scr :is(.pad,.tools,.tl button):focus-visible{outline-offset:-4px}
+.scr .pill:focus-visible{outline-color:var(--ink)}
+
+@media (max-width:360px){
+  .orow{gap:7px;padding:8px}
+  .tools{gap:9px}
+  .tools img{width:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scr,.sw .cap,.pad svg,.pad b,.tools .key{transition:none}
+}
 </style>
 <div class="phone"><div class="scr">
   <section class="hero" data-home>

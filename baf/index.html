@@ -814,13 +814,13 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
 .wk .tp{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:0;margin-top:5px}
 .wk .brand{font:800 7px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;color:#efefef;white-space:nowrap}
 .wk .kc{position:relative}.wk .kc .lab{display:none}
-.wk .ky,.wk .ky.dk,.wk .ky.pwr{width:16px;height:12px;min-height:0;background:transparent;box-shadow:none;color:#ededed}
-.wk .ky svg,.wk .ky.pwr svg{width:7px;height:7px}.wk .scan svg{fill:#e0453b}
+.wk .ky,.wk .ky.dk,.wk .ky.pwr{width:16px;height:14px;min-height:0;background:linear-gradient(#494c51,#232528);box-shadow:0 1px 2px #000,inset 0 1px 0 #ffffff38;color:#fff}
+.wk .ky svg,.wk .ky.pwr svg{width:9px;height:9px}.wk .scan svg{fill:#e0453b}
 .wk .ky::after{content:"";position:absolute;inset:-10px -5px}
 .wk .ky .ld{display:none}
 .wk .brand{display:grid;gap:2px;margin-right:auto;margin-left:6px}.wk .brand small{font:700 4.5px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.14em;color:#a9abaf}
 .wk .tp{justify-content:flex-start;gap:6px}.wk .kc.tr{display:flex;gap:2px}
-.wk .ky.tx{width:auto;height:11px;padding:0 4px;border-radius:2px;font:800 4.6px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em}
+.wk .ky.tx{width:auto;height:14px;padding:0 4px;border-radius:2px;font:800 4.6px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em}
 .wk .ky.tx svg{display:none}
 .wk .ky.pwr.tx{background:linear-gradient(#e2e3e6,#a6a8ad);color:#151516;box-shadow:0 1px 0 #000,inset 0 1px 0 #fff}
 .wk .ky.scan.tx{background:linear-gradient(#3f8fa6,#1f5d70);color:#e8f6fa;box-shadow:0 1px 0 #000,inset 0 1px 0 #ffffff50}
@@ -838,10 +838,17 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
 .wk .leds .lp.on{background:radial-gradient(circle at 35% 30%,#ffe2b8,#ff8a1f 55%);box-shadow:0 0 0 1px #000,0 0 5px 1px #ff8a1fcc}
 .wk .vus{display:flex;gap:3px}
 .wk .vu{width:38px;height:27px;border-radius:50%/46%;background:#000;box-shadow:0 0 0 1.5px #050505,0 0 0 2.5px #4a4a4d,0 1px 2px 2.5px #000}
-.wk .vn{transform-origin:50px 62px;transform:rotate(-48deg);transition:transform .08s linear}
+.wk .vn{transform-origin:50px 62px;transform:rotate(-48deg)}
 .wk .vuw{position:relative}.wk .vuw::after{content:"";position:absolute;inset:0;border-radius:50%/46%;pointer-events:none;background:linear-gradient(165deg,#ffffff55,transparent 35%,transparent 70%,#00000030)}
 .wk .lr2{display:flex;justify-content:space-around;width:100%}
-.wk .knob{width:16px;height:16px}.wk #kdial{width:22px;height:22px}.wk #kcut{width:14px;height:14px}
+.wk .kn{padding:3px}
+.fp.wk .knob{width:19px;height:19px;background:conic-gradient(#71757b,#333539,#777b81,#252629,#71757b);box-shadow:0 0 0 1px #080809,0 2px 4px #000c,inset 0 1px 0 #ffffff40}
+.fp.wk .knob::before{inset:2px;background:radial-gradient(circle at 36% 26%,#fff,#d5d7db 52%,#8d9198)}
+.fp.wk .knob::after{top:3px;width:2.5px;height:5px;margin-left:-1.25px;background:#222427;box-shadow:0 0 0 .5px #fff7}
+.fp.wk #kdial{width:24px;height:24px}
+.fp.wk #kdial::before{inset:3px}
+.fp.wk #kdial::after{top:4px;height:7px}
+.fp.wk #kcut{width:17px;height:17px}
 .wk .kw{display:flex;flex-direction:column;align-items:center;gap:3px}
 #rv .cab{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:visible}#rv .plg{position:absolute;pointer-events:none;z-index:3;overflow:visible}
 /* ---- U-MA Tools: la tecla ABRIR más chica y pegada al texto ---- */
@@ -1162,12 +1169,70 @@ LPL.querySelectorAll(".lrow").forEach(r=>{
   sv.querySelector(".c1").setAttribute("d",d);sv.querySelector(".c2").setAttribute("d",d)};
  new ResizeObserver(draw).observe(dk);addEventListener("hashchange",()=>setTimeout(draw,60));setTimeout(draw,300)}
 /* VU: cada aguja mide su canal (izquierdo y derecho) con un divisor de canales colgado del analizador de la radio */
-{const nL=document.querySelector("#vuL .vn"),nR=document.querySelector("#vuR .vn"),PK=document.getElementById("pk");let l=0,r=0,aL,aR,tb;
- const tap=()=>{if(aL||!ctx||!an)return;try{const sp=ctx.createChannelSplitter(2),z=ctx.createGain();z.gain.value=0;aL=ctx.createAnalyser();aR=ctx.createAnalyser();aL.fftSize=aR.fftSize=512;tb=new Float32Array(512);
+{
+ const nL=document.querySelector("#vuL .vn"),nR=document.querySelector("#vuR .vn"),PK=document.getElementById("pk");
+ const samples=new Float32Array(512);
+ let l=0,r=0,left=0,right=0,aL,aR,reference=null,deviation=0,peakUntil=0,last=performance.now();
+ const tap=()=>{if(aL||!ctx||!an)return;try{const sp=ctx.createChannelSplitter(2),z=ctx.createGain();z.gain.value=0;aL=ctx.createAnalyser();aR=ctx.createAnalyser();aL.fftSize=aR.fftSize=samples.length;
   an.connect(sp);sp.connect(aL,0);sp.connect(aR,1);aL.connect(z);aR.connect(z);z.connect(ctx.destination)}catch(e){aL=null}};
- const lev=a=>{a.getFloatTimeDomainData(tb);let q=0;for(let i=0;i<tb.length;i++)q+=tb[i]*tb[i];return Math.min(1,Math.sqrt(q/tb.length)*3.2)};
- (function vu(){requestAnimationFrame(vu);let a=0,b=0;if(playing){tap();if(aL){a=lev(aL);b=lev(aR)}}
-  l+=(a-l)*(a>l?.45:.1);r+=(b-r)*(b>r?.45:.1);nL.style.transform=`rotate(${-48+l*96}deg)`;nR.style.transform=`rotate(${-48+r*96}deg)`;PK.classList.toggle("on",Math.max(l,r)>.85)})()}
+ const rms=analyser=>{
+  analyser.getFloatTimeDomainData(samples);
+  let sum=0;
+  for(const sample of samples)sum+=sample*sample;
+  return Math.sqrt(sum/samples.length);
+ };
+ // El centro y la variación del nivel se adaptan despacio y son comunes a L/R.
+ // La curva amplía los golpes y se acerca suavemente a los topes de la escala.
+ const logLevel=value=>Math.log(Math.max(value,0.00001));
+ const level=value=>{
+  const contrast=(logLevel(value)-reference)/Math.max(0.08,deviation);
+  const gate=Math.min(1,value/0.0003);
+  return gate*(0.50+0.495*Math.tanh(contrast*0.55));
+ };
+ // Un escalón de nivel se integra al 95% en unos 300 ms en subida.
+ const follow=(value,target,dt,time)=>value+(target-value)*(-Math.expm1(-dt/time));
+ const integrate=(value,target,dt)=>follow(value,target,dt,target>value ? .100 : .140);
+ function vu(now){
+  requestAnimationFrame(vu);
+  const dt=Math.min(0.05,(now-last)/1000);
+  last=now;
+  let a=0,b=0;
+  if(playing){
+   tap();
+   if(aL){
+    left=integrate(left,rms(aL),dt);
+    right=integrate(right,rms(aR),dt);
+    const signal=Math.max(left,right);
+    if(signal>0.00003){
+     const logSignal=logLevel(signal);
+     if(reference===null){
+      reference=logSignal;
+      deviation=0.25;
+     }
+     const delta=logSignal-reference;
+     const adapt=1-Math.exp(-dt/2);
+     reference+=delta*adapt;
+     deviation+=(Math.abs(delta)-deviation)*adapt;
+     a=level(left);
+     b=level(right);
+    }
+   }
+  }else{
+   left=right=0;
+   reference=null;
+   peakUntil=0;
+  }
+  // La aguja redondea los cambios de dirección después de la curva de escala.
+  l=follow(l,a,dt,.075);
+  r=follow(r,b,dt,.075);
+  nL.style.transform=`rotate(${-48+l*96}deg)`;
+  nR.style.transform=`rotate(${-48+r*96}deg)`;
+  // +3 queda cerca de +34° respecto al centro de la escala.
+  if(playing && Math.max(l,r)>=82/96)peakUntil=now+65;
+  PK.classList.toggle("on",now<peakUntil);
+ }
+ requestAnimationFrame(vu);
+}
 /* ---- PLAY como pad táctil tipo Kaoss: X = acorde de grave a agudo, Y = filtro, varios dedos a la vez, DELAY que se prende y apaga.
    Inicio: sinte de sierras. Links: ring modulator. El pad tapa los pads de colores y toma sus colores en las esquinas ---- */
 function kaoss(box,pads,dl,ring,cell){
