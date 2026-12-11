@@ -122,16 +122,6 @@ NORNS = [
          "ja": "話して歌う女性：本物の声が単語を話し、メロディーで歌い、自作の詩を朗読する。顔は口を動かす",
          "zh": "会说话也会唱歌的女人：真实的人声说出单词、唱成旋律或朗读她写的诗，脸会随之动嘴",
          "hi": "एक औरत जो बोलती और गाती है: असली आवाज़ शब्द बोलती है, उन्हें धुन में गाती है या अपनी कविताएँ पढ़ती है, और चेहरा होंठ हिलाता है"}},
-    {"repo": "bixen", "name": "J. L. Bixen", "family": None, "github": False,
-     "video": "https://www.youtube.com/watch?v=zJLjUnmk3z8",
-     "desc": {
-         "en": "a poetry maker in 7 languages: each word is a note and each syllable a step, with exquisite corpse and a writer mode for MIDI keyboards",
-         "es": "un hacedor de poesía en 7 idiomas: cada palabra es una nota y cada sílaba un paso, con cadáver exquisito y modo writer para teclado MIDI",
-         "fr": "une machine à poésie en 7 langues : chaque mot est une note et chaque syllabe un pas, avec cadavre exquis et mode writer pour clavier MIDI",
-         "de": "ein Poesie-Generator in 7 Sprachen: jedes Wort ist ein Ton und jede Silbe ein Schritt, mit Cadavre exquis und Writer-Modus für MIDI-Keyboards",
-         "ja": "7 か国語の詩の生成器：単語ひとつが音、音節ひとつがステップ。優美な屍骸と MIDI キーボード用のライターモード付き",
-         "zh": "7 种语言的写诗机：每个词是一个音，每个音节是一步，带“精致的尸体”和 MIDI 键盘写作模式",
-         "hi": "7 भाषाओं में कविता बनाने वाला: हर शब्द एक सुर और हर अक्षर एक स्टेप, कैडेवर एक्सक्विज़ और MIDI कीबोर्ड के लिए राइटर मोड के साथ"}},
     {"repo": "dandelions", "name": "Dandelions", "family": None, "github": False,
      "video": "https://www.youtube.com/watch?v=qii29x8pOP0",
      "desc": {
