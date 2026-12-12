@@ -25,7 +25,6 @@ const TR={
 "próximamente":["coming soon","demnächst","近日公開","即将推出","जल्द आ रहा है","bientôt"],
 "Modo play":["Play mode","Play-Modus","プレイモード","演奏模式","प्ले मोड","Mode play"],
 "tocá los pads":["tap the pads","tippe auf die Pads","パッドを叩こう","敲击打击垫","पैड बजाइए","touche les pads"],
-"armá tu ritmo":["build your beat","bau deinen Beat","ビートを組もう","编你的节奏","अपनी बीट बनाइए","compose ton rythme"],
 "Modo button":["Button mode","Button-Modus","ボタンモード","按钮模式","बटन मोड","Mode button"],
 /* ---------- radio ---------- */
 "Sonando":["Now playing","Läuft","再生中","正在播放","चल रहा है","En lecture"],
