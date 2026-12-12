@@ -1642,6 +1642,8 @@ async function cdInit(){
 .tvos svg{display:block;flex:none}
 @keyframes tvos{0%,62%,100%{transform:translateY(-50%) rotate(-4deg) translateX(0)}70%{transform:translateY(-50%) rotate(-4deg) translateX(4px)}78%{transform:translateY(-50%) rotate(-4deg) translateX(0)}86%{transform:translateY(-50%) rotate(-4deg) translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.tvos{animation:none}}
+/* mientras está el cartel, su flecha toca el switch y tapa el rótulo BUTTON (vuelve al usar el switch) */
+.pads .mode:has(.tvos:not(.gone)) #mb{visibility:hidden}
 .pads.play .tvos,.tvos.gone{display:none}
 /* lista de estaciones: la columna de la frecuencia entra entera (101.x no pisa el título) */
 #rv .tl button{grid-template-columns:max(26px,5.6ch) minmax(0,1fr) auto}
@@ -1657,7 +1659,8 @@ async function cdInit(){
 <script>
 /* "Tocá vos!!": desaparece la primera vez que se pasa a PLAY y no vuelve en las próximas visitas */
 (()=>{const t=document.getElementById("tvos"),sw=document.getElementById("sw");if(!t||!sw)return;let k=null;try{k=localStorage.getItem("baf-toco")}catch(e){}
- if(k)t.classList.add("gone");sw.addEventListener("click",()=>{t.classList.add("gone");try{localStorage.setItem("baf-toco","1")}catch(e){}})})();
+ if(k)t.classList.add("gone");
+ const pos=()=>{if(t.classList.contains("gone"))return;t.style.left=Math.max(0,sw.offsetLeft-t.offsetWidth-5)+"px"};pos();addEventListener("resize",pos);addEventListener("load",pos);if(document.fonts)document.fonts.ready.then(pos);new MutationObserver(pos).observe(t,{childList:true,subtree:true,characterData:true});sw.addEventListener("click",()=>{t.classList.add("gone");try{localStorage.setItem("baf-toco","1")}catch(e){}})})();
 /* fotos de Gear: se bajan recién la primera vez que se abre Gear */
 (()=>{const g=()=>{if(location.hash!=="#gear")return;document.querySelectorAll("#gcar img[data-src]").forEach(i=>{i.src=i.dataset.src;i.removeAttribute("data-src")})};addEventListener("hashchange",g);g()})();
 /* puntitos de los carruseles: van debajo de la foto o el video de cada tarjeta, marcan la visible y llevan a cualquiera */
