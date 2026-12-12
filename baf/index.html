@@ -1641,7 +1641,8 @@ async function cdInit(){
 /* carruseles de Música y Gear: una tarjeta entera por vez (sin asomar la siguiente) y puntitos para pasar */
 #mv .mcar,#gv .gcar{padding:0;scroll-padding:0;gap:0}
 #mv .msl,#gv .gsl{flex:0 0 100%;padding-left:var(--edge,16px);padding-right:var(--edge,16px);box-sizing:border-box}
-.cdots{display:flex;justify-content:center;flex-wrap:nowrap;margin:2px 0 6px;padding:0 var(--edge,16px)}
+.cdots{display:flex;justify-content:center;flex-wrap:nowrap;margin:0;padding:0;position:relative;z-index:2;color:#0b0b0b}
+@media(min-width:760px){#gv .gsl>.cdots{grid-column:2;grid-row:5}}
 .cdots button{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0;width:13px;height:26px;display:grid;place-items:center;cursor:pointer;color:inherit;transition:width .25s}
 .cdots button::before{content:"";width:6px;height:6px;border-radius:4px;background:currentColor;opacity:.3;transition:width .25s,opacity .25s}
 .cdots button.on{width:28px}.cdots button.on::before{width:20px;opacity:1}
@@ -1649,12 +1650,14 @@ async function cdInit(){
 <script>
 /* fotos de Gear: se bajan recién la primera vez que se abre Gear */
 (()=>{const g=()=>{if(location.hash!=="#gear")return;document.querySelectorAll("#gcar img[data-src]").forEach(i=>{i.src=i.dataset.src;i.removeAttribute("data-src")})};addEventListener("hashchange",g);g()})();
-/* puntitos de los carruseles: marcan la tarjeta visible y llevan a cualquiera */
+/* puntitos de los carruseles: van debajo de la foto o el video de cada tarjeta, marcan la visible y llevan a cualquiera */
 (()=>{[["mcar","Música"],["gcar","Gear"]].forEach(([id,nm])=>{const car=document.getElementById(id);if(!car)return;
- const n=car.children.length,d=document.createElement("div");d.className="cdots";d.setAttribute("aria-label","Tarjetas de "+nm);
- for(let i=0;i<n;i++){const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Tarjeta "+(i+1)+" de "+n);b.onclick=()=>car.scrollTo({left:i*car.clientWidth,behavior:"smooth"});d.appendChild(b)}
- car.before(d);
- const upd=()=>{const i=Math.round(car.scrollLeft/Math.max(1,car.clientWidth));[...d.children].forEach((b,k)=>{b.classList.toggle("on",k===i);if(k===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")})};
+ const sl=[...car.children],n=sl.length,rows=[];
+ const go=i=>car.scrollTo({left:i*car.clientWidth,behavior:"smooth"});
+ sl.forEach(s=>{const d=document.createElement("div");d.className="cdots";d.setAttribute("aria-label","Tarjetas de "+nm);
+  for(let i=0;i<n;i++){const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Tarjeta "+(i+1)+" de "+n);b.onclick=e=>{e.preventDefault();e.stopPropagation();go(i)};d.appendChild(b)}
+  const ph=s.querySelector(":scope>.gph,:scope>.vid,:scope>.lkb");if(ph)ph.after(d);else s.prepend(d);rows.push(d)});
+ const upd=()=>{const i=Math.round(car.scrollLeft/Math.max(1,car.clientWidth));rows.forEach(d=>[...d.children].forEach((b,k)=>{b.classList.toggle("on",k===i);if(k===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")}))};
  car.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);addEventListener("hashchange",()=>requestAnimationFrame(upd));upd()})})();
 </script>
 </body></html>
