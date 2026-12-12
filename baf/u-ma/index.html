@@ -451,22 +451,26 @@ body{display:block;padding:0}
 .sq-t input{flex:1;min-width:0;accent-color:#f5d802}
 .sq-t b{color:#f2eee5;white-space:nowrap;min-width:7ch;text-align:right;font-weight:700}
 /* portada U-MA: carrusel de sintes y herramientas al azar, como un menú de streaming (en lugar de la pantallita, NEXT y el dial) */
-.umx{margin:18px calc(-1 * var(--edge,22px)) 0}
-.umx-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 var(--edge,22px) 10px;font-family:JBM,ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a86}
+.umx{margin-top:18px}
+.umx-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 10px;font-family:JBM,ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a86}
 .umx-h b{color:#f2eee5;font-weight:700}
-.umx-h a{color:#f2eee5;text-decoration:none;white-space:nowrap}
-.umx-r{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge,22px);padding:0 var(--edge,22px) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.umx-d{display:flex;gap:5px}
+.umx-d i{width:6px;height:6px;border-radius:3px;background:#f2eee5;opacity:.3;transition:width .3s,opacity .3s}
+.umx-d i.on{width:18px;opacity:1}
+.umx-r{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;-webkit-overflow-scrolling:touch}
 .umx-r::-webkit-scrollbar{display:none}
-.umx-c{flex:0 0 clamp(138px,38vw,190px);scroll-snap-align:start;text-decoration:none;color:#f2eee5;display:grid;gap:7px}
-.umx-c i{position:relative;display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#030303;box-shadow:inset 0 0 0 1px #2c2c2c;transition:transform .2s ease,box-shadow .2s ease}
-.umx-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.umx-c.s img{object-fit:contain;object-position:center;padding:8px;box-sizing:border-box}
-.umx-c i::after{content:attr(data-t);position:absolute;left:6px;top:6px;padding:3px 5px;border-radius:3px;background:#0b0b0bd0;font:700 8px/1 JBM,ui-monospace,monospace;letter-spacing:.12em;color:#f5d802}
-.umx-c.t i::after{color:#39d98a}
-.umx-c b{font:700 13px/1.15 JBM,ui-monospace,monospace;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.umx-c small{font:400 9px/1 JBM,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a8a86;margin-top:-3px}
-@media(hover:hover){.umx-c:hover i{transform:scale(1.04);box-shadow:inset 0 0 0 2px #f2eee5}}
-.umx-c:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+.umx-c{flex:0 0 100%;scroll-snap-align:start;position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#030303;color:#f2eee5;text-decoration:none}
+.umx-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transform:scale(1.08);transition:transform 5s ease-out}
+.umx-c.cur img{transform:scale(1)}
+.umx-c.s img{object-fit:contain;object-position:center 30%;padding:5% 12% 24%;box-sizing:border-box;image-rendering:pixelated}
+.umx-c::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 40%,#000000e6)}
+.umx-c span{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;display:grid;gap:6px}
+.umx-c em{justify-self:start;font-style:normal;padding:3px 6px;border-radius:3px;background:#f5d802;color:#0b0b0b;font:700 9px/1 JBM,ui-monospace,monospace;letter-spacing:.12em}
+.umx-c.t em{background:#39d98a}
+.umx-c b{font:700 22px/1.05 JBM,ui-monospace,monospace;letter-spacing:-.02em}
+.umx-c small{font:400 10px/1 JBM,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#c9c5bd}
+.umx-c:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.umx-c img{transition:none;transform:none}}
 </style>
 <div class="phone"><div class="scr">
   <section class="hero" data-home>
@@ -476,7 +480,7 @@ body{display:block;padding:0}
     <p class="claim">Instrumentos y herramientas para hacer música.</p>
     <p class="tag">#norns #webapps #diy #opensource</p>
     <div class="umx" aria-label="Sintes y herramientas de U-MA, al azar">
-      <div class="umx-h"><b>Sintes y herramientas</b></div>
+      <div class="umx-h"><b>Sintes y herramientas</b><span class="umx-d" id="umxd" aria-hidden="true"></span></div>
       <div class="umx-r" id="umx"></div>
     </div>
   </section>
@@ -496,7 +500,7 @@ body{display:block;padding:0}
       <b>DIY</b></a>
     <span class="screw sw1"></span><span class="screw sw2"></span>
   </nav>
-  <a class="tools" data-home href="../" aria-label="Buenos Aires Front: radio y música">
+  <a class="tools" data-home href="../#radio" onclick="try{sessionStorage.setItem('baf-radio-on','1')}catch(e){}" aria-label="Buenos Aires Front: radio y música">
     <img src="../img/img-8b13c664.png" alt="" width="52" height="41"><span class="tt"><b>BAF Radio</b><small>MÚSICA · 15 TEMAS</small></span><span class="key"><i></i><em>↗</em><span>Abrir</span></span>
   </a>
 
@@ -536,9 +540,16 @@ const NORNS=D.norns,WEB=D.web,DIY=D.diy;
 (()=>{const A=[...NORNS.map((x,j)=>({n:x.name,k:x.kind.split(" · ")[0],i:x.img,h:"#norns",t:"s",j})),...TOOLS.concat(WEB).map(x=>({n:x.name,k:x.kind.split(" · ")[0],i:x.img,h:x.href,t:"t"}))];
  for(let i=A.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[A[i],A[j]]=[A[j],A[i]]}
  const e=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),R=$("umx");
- R.innerHTML=A.slice(0,10).map(x=>`<a class="umx-c ${x.t}" href="${e(x.h)}"${x.t==="s"?` data-n="${x.j}"`:' target="_blank" rel="noopener"'}><i data-t="${x.t==="s"?"NORNS":"WEB"}"><img src="${e(x.i)}" alt="" loading="lazy"></i><b>${e(x.n)}</b><small>${e(x.k)}</small></a>`).join("");
+ R.innerHTML=A.slice(0,10).map(x=>`<a class="umx-c ${x.t}" href="${e(x.h)}"${x.t==="s"?` data-n="${x.j}"`:' target="_blank" rel="noopener"'}><img src="${e(x.i)}" alt="" loading="lazy"><span><em>${x.t==="s"?"NORNS":"WEB"}</em><b>${e(x.n)}</b><small>${e(x.k)}</small></span></a>`).join("");
  /* un sinte abre la vista Norns en ese script */
- R.addEventListener("click",ev=>{const a=ev.target.closest("[data-n]");if(!a)return;ev.preventDefault();location.hash="norns";setTimeout(()=>selN(+a.dataset.n),60)})})();
+ R.addEventListener("click",ev=>{const a=ev.target.closest("[data-n]");if(!a)return;ev.preventDefault();location.hash="norns";setTimeout(()=>selN(+a.dataset.n),60)});
+ /* de a uno, como el banner de una plataforma de streaming: pasa solo cada 4,5 s y se frena mientras lo tocás o lo deslizás */
+ const C=[...R.children],D=$("umxd"),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;let k=0,hold=0,st;
+ D.innerHTML=C.map(()=>"<i></i>").join("");
+ const mark=i=>{k=i;C.forEach((c,j)=>c.classList.toggle("cur",j===i));[...D.children].forEach((d,j)=>d.classList.toggle("on",j===i))};mark(0);
+ R.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{if(R.clientWidth)mark(Math.round(R.scrollLeft/R.clientWidth))},80)},{passive:true});
+ const wait=()=>{hold=Date.now()+7000};["pointerdown","touchstart","wheel","focusin"].forEach(t=>R.addEventListener(t,wait,{passive:true}));
+ setInterval(()=>{if(document.hidden||!R.offsetParent||Date.now()<hold)return;const n=(k+1)%C.length;R.scrollTo({left:n*R.clientWidth,behavior:RM?"auto":"smooth"});mark(n)},4500)})();
 const pad2=n=>String(n).padStart(2,"0");
 const ghOf=it=>it.gh||(it.href&&it.href.includes("github.com")?it.href:null);
 

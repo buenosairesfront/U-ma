@@ -1338,6 +1338,9 @@ au.addEventListener("error",()=>{if(!on||held)return;if(brk>0)return endBreak();
 au.addEventListener("pause",()=>{if(on&&!tuning&&!au.ended&&playing)setTimeout(()=>{if(on&&!tuning&&au.paused&&!au.ended)au.play().catch(()=>{})},400)});
 function power(){if(playing||tuning)return off();if(!tuned){tuned=true;return tune(idx,"pick")}on=true;play();T(ng&&ng.gain,.002,.6)}
 $("play").onclick=power;$("hplay").onclick=power;
+/* si se llega desde el botón BAF Radio de U-MA: abre la radio y arranca a sonar. Si el navegador no deja sonar sin un toque, arranca con el primero */
+try{if(sessionStorage.getItem("baf-radio-on")){sessionStorage.removeItem("baf-radio-on");if(location.hash!=="#radio")location.hash="radio";
+ setTimeout(()=>{power();addEventListener("pointerdown",e=>{if(!playing&&!tuning&&!e.target.closest("#play,#hplay"))power()},{once:true,capture:true})},400)}}catch(e){}
 $("prev").onclick=()=>{tuned=true;tune(idx-1,"step")};$("next").onclick=()=>{tuned=true;tune(idx+1,"step")};
 $("scan").onclick=()=>{tuned=true;tune(idx+1+Math.floor(Math.random()*(TR.length-1)),"scan")};
 [...tl.children].forEach((li,i)=>{li.querySelector(".i").textContent=fq(i);li.firstChild.onclick=()=>{tuned=true;tune(i,"pick")}});
