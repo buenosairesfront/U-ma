@@ -796,6 +796,26 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
 .kdl.big.on{background:#f2eee5;transform:translateY(5px);box-shadow:0 1px 0 #5a5b5e}
 .kdl.big i{display:none}
 .kdl:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* secuenciador del modo PLAY de la botonera */
+.sq{position:absolute;z-index:3;display:flex;flex-direction:column;gap:8px;padding:10px;box-sizing:border-box;border-radius:14px;background:#0b0b0b;border:1px solid #2c2c2c;opacity:0;pointer-events:none;transition:opacity .3s ease .05s;font-family:JBM,ui-monospace,monospace}
+.pads.play .sq{opacity:1;pointer-events:auto}
+.sq-g{flex:1;min-height:0;display:grid;grid-template-columns:auto repeat(16,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:5px 3px;touch-action:none;user-select:none;-webkit-user-select:none}
+.sq-n{align-self:center;font-size:9px;font-weight:700;letter-spacing:.08em;padding-right:6px;white-space:nowrap}
+.sq-c{appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;min-width:0;border-radius:3px;background:#ffffff17;cursor:pointer;transition:background .08s}
+.sq-c.q{background:#ffffff2e}
+.sq-c.on{background:var(--rc)}
+.sq-c.sq-now{box-shadow:inset 0 0 0 2px #f2eee5}
+.sq-c.on.sq-now{filter:brightness(1.3)}
+.sq-c:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.sq-b{display:flex;align-items:center;gap:12px}
+.sq-p{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid #444;border-radius:8px;background:#111;color:#d6d6d1;font:700 11px/1 JBM,ui-monospace,monospace;letter-spacing:.12em;cursor:pointer;touch-action:manipulation}
+.sq-p i{width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.sq-p[aria-pressed="true"]{background:#f2eee5;color:#0b0b0b;border-color:#f2eee5}
+.sq-p[aria-pressed="true"] i{width:8px;height:8px;border:0;background:#f5007f}
+.sq-p:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sq-t{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-size:10px;letter-spacing:.1em;color:#a3a39e}
+.sq-t input{flex:1;min-width:0;accent-color:#f5d802}
+.sq-t b{color:#f2eee5;white-space:nowrap;min-width:7ch;text-align:right;font-weight:700}
 /* ---- radio: frente estilo grabador de cassette profesional, chico; el cable de PHONES se va por detrás ---- */
 #rv .deck{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;padding-top:0;margin-top:56px}
 #rv .deck .fp.wk{z-index:2}
@@ -910,6 +930,36 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
     <img src="img/x-0100ba8e.webp" alt="U-MA サウンド" width="58" height="36">
     <span class="tt"><b>U-MA Tools</b><small>SYNTH LAB · NORNS</small></span><span class="key"><i></i><em>↗</em><span>Abrir</span></span>
   </a>
+<style>
+/* portada: fila de sintes y herramientas al azar, como un menú de streaming */
+.umx{background:var(--ink);padding:0 0 26px}
+.umx-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 var(--edge,22px) 10px;font-family:JBM,ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a86}
+.umx-h b{color:#f2eee5;font-weight:700}
+.umx-h a{color:#f2eee5;text-decoration:none;white-space:nowrap}
+.umx-r{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge,22px);padding:0 var(--edge,22px) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.umx-r::-webkit-scrollbar{display:none}
+.umx-c{flex:0 0 clamp(138px,38vw,190px);scroll-snap-align:start;text-decoration:none;color:#f2eee5;display:grid;gap:7px}
+.umx-c i{position:relative;display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#030303;box-shadow:inset 0 0 0 1px #2c2c2c;transition:transform .2s ease,box-shadow .2s ease}
+.umx-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.umx-c.s img{object-fit:contain;object-position:center;padding:8px;box-sizing:border-box}
+.umx-c i::after{content:attr(data-t);position:absolute;left:6px;top:6px;padding:3px 5px;border-radius:3px;background:#0b0b0bd0;font:700 8px/1 JBM,ui-monospace,monospace;letter-spacing:.12em;color:#f5d802}
+.umx-c.t i::after{color:#39d98a}
+.umx-c b{font:700 13px/1.15 JBM,ui-monospace,monospace;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.umx-c small{font:400 9px/1 JBM,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a8a86;margin-top:-3px}
+@media(hover:hover){.umx-c:hover i{transform:scale(1.04);box-shadow:inset 0 0 0 2px #f2eee5}}
+.umx-c:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+</style>
+<div class="umx" aria-label="Sintes y herramientas de U-MA, al azar">
+  <div class="umx-h"><b>Sintes y herramientas</b><a href="u-ma/">Ver todo ↗</a></div>
+  <div class="umx-r" id="umx"></div>
+</div>
+<script>
+/* cada visita muestra 10 al azar entre los sintes de norns y las herramientas web de U-MA (los datos salen de u-ma/index.html) */
+(()=>{const A=[{"n":"Chordex 80","k":"Polisynth","i":"img/img-4fe17681.png","h":"u-ma/#norns","t":"s"},{"n":"Chordex FM","k":"FM","i":"img/img-ce33c863.png","h":"u-ma/#norns","t":"s"},{"n":"ChordexSTG","k":"Cuerdas","i":"img/img-99478188.png","h":"u-ma/#norns","t":"s"},{"n":"Chordex WT","k":"Wavetable","i":"img/img-031d058c.png","h":"u-ma/#norns","t":"s"},{"n":"Chordex CHIP","k":"Chiptune","i":"img/img-f00dfc86.png","h":"u-ma/#norns","t":"s"},{"n":"Chordex ABNT","k":"Pads","i":"img/img-9b448ba3.png","h":"u-ma/#norns","t":"s"},{"n":"Chordex Filo","k":"Lo-fi","i":"img/oled-chordexfilo.png","h":"u-ma/#norns","t":"s"},{"n":"alto","k":"Sinte","i":"img/img-f52edabf.png","h":"u-ma/#norns","t":"s"},{"n":"alan","k":"Drone","i":"img/img-5990611b.png","h":"u-ma/#norns","t":"s"},{"n":"umi","k":"Sinte","i":"img/img-897838d7.png","h":"u-ma/#norns","t":"s"},{"n":"glitch","k":"Batería","i":"img/img-d5390fac.png","h":"u-ma/#norns","t":"s"},{"n":"EMMA Z","k":"Voz","i":"img/oled-emmaz.png","h":"u-ma/#norns","t":"s"},{"n":"Dandelions","k":"Sinte","i":"img/oled-dandelions.png","h":"u-ma/#norns","t":"s"},{"n":"Norns Canvas","k":"Editor de pantalla","i":"img/tool-nornscanvas.webp","h":"https://buenosairesfront.github.io/nornscanvas/","t":"t"},{"n":"Norns Sound Creator","k":"Diseño de sonido","i":"img/tool-nornssoundcreator.webp","h":"https://buenosairesfront.github.io/nornssoundcreator/","t":"t"},{"n":"Gate-03","k":"Secuenciador","i":"img/tool-gate303.webp","h":"https://buenosairesfront.github.io/gate303/","t":"t"},{"n":"Matriz de patcheo","k":"Sinte modular web","i":"img/tool-matrizdepatcheo.webp","h":"https://buenosairesfront.github.io/matrizdepatcheo/","t":"t"},{"n":"Drum Patterns","k":"Caja de ritmos","i":"img/tool-drumpatterns.webp","h":"https://buenosairesfront.github.io/drumpatterns/","t":"t"},{"n":"Atari Punk","k":"Simulador de circuito","i":"img/tool-ataripunk.webp","h":"https://buenosairesfront.github.io/ataripunk/","t":"t"},{"n":"CMOS 40XX","k":"Chips","i":"img/tool-ic4040.webp","h":"https://buenosairesfront.github.io/ic4040/","t":"t"},{"n":"Escalas","k":"Piano","i":"img/tool-escalas.webp","h":"https://buenosairesfront.github.io/escalas/","t":"t"},{"n":"Hanon","k":"Piano","i":"img/tool-hanon.webp","h":"https://buenosairesfront.github.io/hanon/","t":"t"},{"n":"SuperCollider Lab","k":"Curso","i":"img/tool-supercollider.webp","h":"https://buenosairesfront.github.io/supercollider/","t":"t"},{"n":"Laboratorio Pd","k":"Curso","i":"img/tool-puredata.webp","h":"https://buenosairesfront.github.io/puredata/","t":"t"},{"n":"Nodo a Nodo","k":"Curso","i":"img/tool-nodo.webp","h":"https://buenosairesfront.github.io/U-ma/nodo/","t":"t"},{"n":"Una aproximación a las Síntesis","k":"Síntesis","i":"img/tool-synthlab-2.webp","h":"https://buenosairesfront.github.io/synthlab-2/","t":"t"}];
+ for(let i=A.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[A[i],A[j]]=[A[j],A[i]]}
+ const e=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ document.getElementById("umx").innerHTML=A.slice(0,10).map(x=>`<a class="umx-c ${x.t}" href="${e(x.h)}"${x.h.startsWith("http")?' target="_blank" rel="noopener"':""}><i data-t="${x.t==="s"?"NORNS":"WEB"}"><img src="${e(x.i)}" alt="" loading="lazy"></i><b>${e(x.n)}</b><small>${e(x.k)}</small></a>`).join("")})();
+</script>
     <section class="rv" id="rv" hidden>
     <div class="rv-top"><a class="back" href="#inicio">← INICIO</a><span class="live off" id="live">● RADIO BAF</span></div>
     <div class="hp">
@@ -1132,7 +1182,7 @@ function oled(msg){if(msg){OL.textContent=msg;clearTimeout(msgT);msgT=setTimeout
  OL.textContent=(playing?"Sonando · ":"Radio BAF · en pausa · ")+cap(TR[idx][0])+" · tocá para escuchar";OS.textContent="FM "+fq(idx)}
 const NAME={kick:"Radio",stab:"Música",acid:"Gear",hat:"Links"};
 const PADS=$("pads"),SW=$("sw");let playMode=false;
-SW.onclick=()=>{playMode=!playMode;SW.setAttribute("aria-checked",playMode);PADS.classList.toggle("play",playMode);$("mp").classList.toggle("on",playMode);$("mb").classList.toggle("on",!playMode);oled(playMode?"Modo play · tocá los pads":"Modo button · links")};
+SW.onclick=()=>{playMode=!playMode;SW.setAttribute("aria-checked",playMode);PADS.classList.toggle("play",playMode);$("mp").classList.toggle("on",playMode);$("mb").classList.toggle("on",!playMode);oled(playMode?"Modo play · armá tu ritmo":"Modo button · links")};
 document.querySelectorAll(".pad").forEach(p=>{
  const flash=()=>{p.classList.add("hit");setTimeout(()=>p.classList.remove("hit"),140)};
  const hit=e=>{e.preventDefault();flash();
@@ -1287,9 +1337,64 @@ function kaoss(box,pads,dl,ring,cell){
   for(const p of T.values()){p.r=Math.min(1,p.r+dt*6);const x=p.x*W,y=p.y*H;g.strokeStyle="#0b0b0b38";g.lineWidth=1;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.moveTo(0,y);g.lineTo(W,y);g.stroke();
    g.strokeStyle="#0b0b0b";g.lineWidth=2;g.beginPath();g.arc(x,y,10+14*p.r,0,7);g.stroke();g.fillStyle="#f2eee5";g.beginPath();g.arc(x,y,5,0,7);g.fill()}})(last);
  return{set(x){on=x;if(x){bus();fit()}else{[...V.keys()].forEach(vOff);T.clear();delay(false)}}}}
-const KDL=document.createElement("button");KDL.type="button";KDL.className="kdl";KDL.textContent="DELAY";KDL.setAttribute("aria-label","Delay: tocá para prender o apagar");KDL.setAttribute("aria-pressed","false");
-PADS.querySelector(".mode").prepend(KDL);
-const K1=kaoss(PADS,[...PADS.querySelectorAll(".pad")],KDL,false);SW.addEventListener("click",()=>K1.set(playMode));
+/* modo PLAY de la botonera: secuenciador de 16 pasos (bombo, caja, hi-hat abierto y tom disco) en el mismo lugar que los cuatro pads.
+   Tocá un paso para prenderlo o apagarlo; arrastrando el dedo pintás varios. El patrón y el tempo quedan guardados en el navegador. */
+function seq(box,pads){
+ const R=[["KICK","kick"],["SNARE","snare"],["OPEN HH","oh"],["DISCO","tom"]],N=16,KEY="baf-seq";
+ let P=[[0,4,8,12],[4,12],[2,6,10,14],[7,14]].map(on=>Array.from({length:N},(_,i)=>on.includes(i))),bpm=120;
+ try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.p)&&s.p.length===4){P=s.p.map(r=>Array.from({length:N},(_,i)=>!!r[i]));bpm=Math.min(200,Math.max(40,+s.b||120))}}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:P.map(r=>r.map(Number)),b:bpm}))}catch(e){}};
+ const SQ=document.createElement("div");SQ.className="sq";SQ.setAttribute("role","group");SQ.setAttribute("aria-label","Secuenciador de 16 pasos");
+ SQ.innerHTML='<div class="sq-g"></div><div class="sq-b"><button type="button" class="sq-p" aria-pressed="false"><i></i><span>PLAY</span></button><label class="sq-t"><span>TEMPO</span><input type="range" min="40" max="200" step="1" aria-label="Tempo en BPM"><b></b></label></div>';
+ box.appendChild(SQ);
+ const G=SQ.querySelector(".sq-g"),PB=SQ.querySelector(".sq-p"),TI=SQ.querySelector("input"),TB=SQ.querySelector(".sq-t b"),C=[];
+ R.forEach(([n],r)=>{const l=document.createElement("span");l.className="sq-n";l.textContent=n;l.style.color=`var(--c${r})`;G.appendChild(l);C[r]=[];
+  for(let i=0;i<N;i++){const b=document.createElement("button");b.type="button";b.className="sq-c"+(i%4?"":" q");b.dataset.r=r;b.dataset.i=i;b.style.setProperty("--rc",`var(--c${r})`);b.setAttribute("aria-label",`${n} paso ${i+1}`);G.appendChild(b);C[r][i]=b}});
+ const paint=(r,i)=>{C[r][i].classList.toggle("on",P[r][i]);C[r][i].setAttribute("aria-pressed",P[r][i])};
+ P.forEach((row,r)=>row.forEach((_,i)=>paint(r,i)));
+ const showT=()=>{TI.value=bpm;TB.textContent=bpm+" BPM"};showT();
+ TI.addEventListener("input",()=>{bpm=+TI.value;showT();save()});
+ /* colores: los de los pads que tapa */
+ const tint=()=>pads.forEach((p,r)=>{if(r<4)G.style.setProperty("--c"+r,getComputedStyle(p).backgroundColor)});
+ /* audio */
+ let out,noise;
+ const bus=()=>{const c=ac();if(!c)return null;if(!out){const m=c.createDynamicsCompressor();m.threshold.value=-12;m.ratio.value=4;m.connect(c.destination);out=c.createGain();out.gain.value=.9;out.connect(m);
+  noise=c.createBuffer(1,c.sampleRate*.6,c.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return c};
+ const amp=(c,t,a,d)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(out);return g};
+ const nz=(c,t,d)=>{const s=c.createBufferSource();s.buffer=noise;s.start(t);s.stop(t+d+.02);return s};
+ const SN={
+  kick(c,t){const o=c.createOscillator();o.type="sine";o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(48,t+.11);o.connect(amp(c,t,.95,.42));o.start(t);o.stop(t+.45);
+   const k=c.createOscillator();k.type="triangle";k.frequency.value=1100;k.connect(amp(c,t,.18,.018));k.start(t);k.stop(t+.03)},
+  snare(c,t){const f=c.createBiquadFilter();f.type="highpass";f.frequency.value=1500;nz(c,t,.2).connect(f).connect(amp(c,t,.5,.19));
+   const o=c.createOscillator();o.type="triangle";o.frequency.setValueAtTime(230,t);o.frequency.exponentialRampToValueAtTime(170,t+.08);o.connect(amp(c,t,.38,.1));o.start(t);o.stop(t+.12)},
+  oh(c,t){const f=c.createBiquadFilter();f.type="highpass";f.frequency.value=7200;const b=c.createBiquadFilter();b.type="peaking";b.frequency.value=10000;b.gain.value=6;nz(c,t,.38).connect(f).connect(b).connect(amp(c,t,.3,.36))},
+  /* tom disco tipo syndrum: senoidal que cae de agudo a grave, con un poco de aire */
+  tom(c,t){const o=c.createOscillator();o.type="sine";o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(140,t+.32);o.connect(amp(c,t,.5,.4));o.start(t);o.stop(t+.42);
+   const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=3000;nz(c,t,.06).connect(f).connect(amp(c,t,.08,.05))}
+ };
+ const hit=(r,t)=>{const c=bus();if(c)SN[R[r][1]](c,t??c.currentTime+.01)};
+ /* tocar pasos: apoyar prende o apaga; arrastrar pinta igual */
+ let mode=null;
+ const set=(b,pre)=>{if(!b||!b.classList.contains("sq-c"))return;const r=+b.dataset.r,i=+b.dataset.i;if(P[r][i]===mode)return;P[r][i]=mode;paint(r,i);if(mode&&pre)hit(r);save()};
+ G.addEventListener("pointerdown",e=>{const b=e.target.closest(".sq-c");if(!b)return;e.preventDefault();mode=!P[+b.dataset.r][+b.dataset.i];set(b,!run)});
+ G.addEventListener("pointermove",e=>{if(mode===null)return;set(document.elementFromPoint(e.clientX,e.clientY),false)});
+ const up=()=>{mode=null};["pointerup","pointercancel"].forEach(k=>addEventListener(k,up));
+ G.addEventListener("click",e=>{const b=e.target.closest(".sq-c");if(b&&e.detail===0){mode=!P[+b.dataset.r][+b.dataset.i];set(b,!run);mode=null}});/* teclado */
+ G.addEventListener("contextmenu",e=>e.preventDefault());
+ /* reloj: programa los golpes un poco por adelantado con el reloj del audio */
+ let run=false,step=0,next=0,tm=0,now=-1;const Q=[];
+ const tick=()=>{const c=ctx;if(!c)return;while(next<c.currentTime+.12){P.forEach((row,r)=>{if(row[step])hit(r,next)});Q.push([next,step]);next+=60/bpm/4;step=(step+1)%N}};
+ const head=s=>{if(now>=0)C.forEach(row=>row[now].classList.remove("sq-now"));now=s;if(s>=0)C.forEach(row=>row[s].classList.add("sq-now"))};
+ const start=()=>{const c=bus();if(!c)return;run=true;step=0;Q.length=0;next=c.currentTime+.06;tick();tm=setInterval(tick,25);PB.setAttribute("aria-pressed","true");PB.querySelector("span").textContent="STOP";(function f(){if(!run)return;requestAnimationFrame(f);while(Q.length&&Q[0][0]<=ctx.currentTime)head(Q.shift()[1])})()};
+ const stop=()=>{run=false;clearInterval(tm);Q.length=0;head(-1);PB.setAttribute("aria-pressed","false");PB.querySelector("span").textContent="PLAY"};
+ PB.addEventListener("click",()=>run?stop():start());
+ /* lugar: exactamente el rectángulo que ocupan los cuatro pads */
+ let on=false;
+ const fit=()=>{if(!on)return;const b=box.getBoundingClientRect();let l=1e9,t=1e9,r=-1e9,d=-1e9;pads.forEach(p=>{const q=p.getBoundingClientRect();l=Math.min(l,q.left);t=Math.min(t,q.top);r=Math.max(r,q.right);d=Math.max(d,q.bottom)});
+  Object.assign(SQ.style,{left:l-b.left-box.clientLeft+"px",top:t-b.top-box.clientTop+"px",width:r-l+"px",height:d-t+"px"})};
+ new ResizeObserver(fit).observe(box);
+ return{set(x){on=x;if(x){tint();fit();bus()}else stop()}}}
+const SQ1=seq(PADS,[...PADS.querySelectorAll(".pad")]);SW.addEventListener("click",()=>SQ1.set(playMode));
 const LP=[...LPL.querySelectorAll(".lpad")],LDL=document.createElement("button");LDL.type="button";LDL.className="kdl big";LDL.innerHTML="<i></i>DELAY";LDL.setAttribute("aria-label","Delay: tocá para prender o apagar");LDL.setAttribute("aria-pressed","false");LPL.appendChild(LDL);
 const K2=kaoss(LPL,LP.slice(0,4),LDL,true,LP[4]);LSW.addEventListener("click",()=>K2.set(lPlay));
 $("hplay").onclick=()=>playing?pause():play();
