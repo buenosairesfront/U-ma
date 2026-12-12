@@ -7,6 +7,7 @@ const L=["es","en","de","ja","zh","hi"],NM={es:"Español",en:"English",de:"Deuts
 const TR={
 /* ---------- comunes ---------- */
 "← INICIO":["← HOME","← START","← ホーム","← 首页","← होम"],
+"Tocá vos!!":["Your turn!!","Du bist dran!!","弾いてみて!!","你来弹!!","अब आप बजाइए!!"],
 "Abrir":["Open","Öffnen","開く","打开","खोलें"],
 "Próximamente":["Coming soon","Demnächst","近日公開","即将推出","जल्द आ रहा है"],
 "Hecho en San Telmo, Ciudad autónoma de Buenos Aires":["Made in San Telmo, Autonomous City of Buenos Aires","Gemacht in San Telmo, Autonome Stadt Buenos Aires","ブエノスアイレス自治市サン・テルモ製","布宜诺斯艾利斯自治市圣特尔莫制造","सान तेल्मो, ब्यूनस आयर्स स्वायत्त शहर में बना"],
