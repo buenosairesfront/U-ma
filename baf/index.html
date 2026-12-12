@@ -910,36 +910,6 @@ body *:not(.hero .h1):not(.orow, .orow *){font-family:JBM,ui-monospace,monospace
     <img src="img/x-0100ba8e.webp" alt="U-MA サウンド" width="58" height="36">
     <span class="tt"><b>U-MA Tools</b><small>SYNTH LAB · NORNS</small></span><span class="key"><i></i><em>↗</em><span>Abrir</span></span>
   </a>
-<style>
-/* portada: fila de sintes y herramientas al azar, como un menú de streaming */
-.umx{background:var(--ink);padding:0 0 26px}
-.umx-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 var(--edge,22px) 10px;font-family:JBM,ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a86}
-.umx-h b{color:#f2eee5;font-weight:700}
-.umx-h a{color:#f2eee5;text-decoration:none;white-space:nowrap}
-.umx-r{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge,22px);padding:0 var(--edge,22px) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.umx-r::-webkit-scrollbar{display:none}
-.umx-c{flex:0 0 clamp(138px,38vw,190px);scroll-snap-align:start;text-decoration:none;color:#f2eee5;display:grid;gap:7px}
-.umx-c i{position:relative;display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#030303;box-shadow:inset 0 0 0 1px #2c2c2c;transition:transform .2s ease,box-shadow .2s ease}
-.umx-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.umx-c.s img{object-fit:contain;object-position:center;padding:8px;box-sizing:border-box}
-.umx-c i::after{content:attr(data-t);position:absolute;left:6px;top:6px;padding:3px 5px;border-radius:3px;background:#0b0b0bd0;font:700 8px/1 JBM,ui-monospace,monospace;letter-spacing:.12em;color:#f5d802}
-.umx-c.t i::after{color:#39d98a}
-.umx-c b{font:700 13px/1.15 JBM,ui-monospace,monospace;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.umx-c small{font:400 9px/1 JBM,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a8a86;margin-top:-3px}
-@media(hover:hover){.umx-c:hover i{transform:scale(1.04);box-shadow:inset 0 0 0 2px #f2eee5}}
-.umx-c:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
-</style>
-<div class="umx" aria-label="Sintes y herramientas de U-MA, al azar">
-  <div class="umx-h"><b>Sintes y herramientas</b><a href="u-ma/">Ver todo ↗</a></div>
-  <div class="umx-r" id="umx"></div>
-</div>
-<script>
-/* cada visita muestra 10 al azar entre los sintes de norns y las herramientas web de U-MA (los datos salen de u-ma/index.html) */
-(()=>{const A=[{"n":"Chordex 80","k":"Polisynth","i":"img/img-4fe17681.png","h":"u-ma/#norns","t":"s"},{"n":"Chordex FM","k":"FM","i":"img/img-ce33c863.png","h":"u-ma/#norns","t":"s"},{"n":"ChordexSTG","k":"Cuerdas","i":"img/img-99478188.png","h":"u-ma/#norns","t":"s"},{"n":"Chordex WT","k":"Wavetable","i":"img/img-031d058c.png","h":"u-ma/#norns","t":"s"},{"n":"Chordex CHIP","k":"Chiptune","i":"img/img-f00dfc86.png","h":"u-ma/#norns","t":"s"},{"n":"Chordex ABNT","k":"Pads","i":"img/img-9b448ba3.png","h":"u-ma/#norns","t":"s"},{"n":"Chordex Filo","k":"Lo-fi","i":"img/oled-chordexfilo.png","h":"u-ma/#norns","t":"s"},{"n":"alto","k":"Sinte","i":"img/img-f52edabf.png","h":"u-ma/#norns","t":"s"},{"n":"alan","k":"Drone","i":"img/img-5990611b.png","h":"u-ma/#norns","t":"s"},{"n":"umi","k":"Sinte","i":"img/img-897838d7.png","h":"u-ma/#norns","t":"s"},{"n":"glitch","k":"Batería","i":"img/img-d5390fac.png","h":"u-ma/#norns","t":"s"},{"n":"EMMA Z","k":"Voz","i":"img/oled-emmaz.png","h":"u-ma/#norns","t":"s"},{"n":"Dandelions","k":"Sinte","i":"img/oled-dandelions.png","h":"u-ma/#norns","t":"s"},{"n":"Norns Canvas","k":"Editor de pantalla","i":"img/tool-nornscanvas.webp","h":"https://buenosairesfront.github.io/nornscanvas/","t":"t"},{"n":"Norns Sound Creator","k":"Diseño de sonido","i":"img/tool-nornssoundcreator.webp","h":"https://buenosairesfront.github.io/nornssoundcreator/","t":"t"},{"n":"Gate-03","k":"Secuenciador","i":"img/tool-gate303.webp","h":"https://buenosairesfront.github.io/gate303/","t":"t"},{"n":"Matriz de patcheo","k":"Sinte modular web","i":"img/tool-matrizdepatcheo.webp","h":"https://buenosairesfront.github.io/matrizdepatcheo/","t":"t"},{"n":"Drum Patterns","k":"Caja de ritmos","i":"img/tool-drumpatterns.webp","h":"https://buenosairesfront.github.io/drumpatterns/","t":"t"},{"n":"Atari Punk","k":"Simulador de circuito","i":"img/tool-ataripunk.webp","h":"https://buenosairesfront.github.io/ataripunk/","t":"t"},{"n":"CMOS 40XX","k":"Chips","i":"img/tool-ic4040.webp","h":"https://buenosairesfront.github.io/ic4040/","t":"t"},{"n":"Escalas","k":"Piano","i":"img/tool-escalas.webp","h":"https://buenosairesfront.github.io/escalas/","t":"t"},{"n":"Hanon","k":"Piano","i":"img/tool-hanon.webp","h":"https://buenosairesfront.github.io/hanon/","t":"t"},{"n":"SuperCollider Lab","k":"Curso","i":"img/tool-supercollider.webp","h":"https://buenosairesfront.github.io/supercollider/","t":"t"},{"n":"Laboratorio Pd","k":"Curso","i":"img/tool-puredata.webp","h":"https://buenosairesfront.github.io/puredata/","t":"t"},{"n":"Nodo a Nodo","k":"Curso","i":"img/tool-nodo.webp","h":"https://buenosairesfront.github.io/U-ma/nodo/","t":"t"},{"n":"Una aproximación a las Síntesis","k":"Síntesis","i":"img/tool-synthlab-2.webp","h":"https://buenosairesfront.github.io/synthlab-2/","t":"t"}];
- for(let i=A.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[A[i],A[j]]=[A[j],A[i]]}
- const e=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
- document.getElementById("umx").innerHTML=A.slice(0,10).map(x=>`<a class="umx-c ${x.t}" href="${e(x.h)}"${x.h.startsWith("http")?' target="_blank" rel="noopener"':""}><i data-t="${x.t==="s"?"NORNS":"WEB"}"><img src="${e(x.i)}" alt="" loading="lazy"></i><b>${e(x.n)}</b><small>${e(x.k)}</small></a>`).join("")})();
-</script>
     <section class="rv" id="rv" hidden>
     <div class="rv-top"><a class="back" href="#inicio">← INICIO</a><span class="live off" id="live">● RADIO BAF</span></div>
     <div class="hp">

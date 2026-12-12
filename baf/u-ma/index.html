@@ -450,6 +450,23 @@ body{display:block;padding:0}
 .sq-t{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-size:10px;letter-spacing:.1em;color:#a3a39e}
 .sq-t input{flex:1;min-width:0;accent-color:#f5d802}
 .sq-t b{color:#f2eee5;white-space:nowrap;min-width:7ch;text-align:right;font-weight:700}
+/* portada U-MA: carrusel de sintes y herramientas al azar, como un menú de streaming (en lugar de la pantallita, NEXT y el dial) */
+.umx{margin:18px calc(-1 * var(--edge,22px)) 0}
+.umx-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 var(--edge,22px) 10px;font-family:JBM,ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a86}
+.umx-h b{color:#f2eee5;font-weight:700}
+.umx-h a{color:#f2eee5;text-decoration:none;white-space:nowrap}
+.umx-r{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge,22px);padding:0 var(--edge,22px) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.umx-r::-webkit-scrollbar{display:none}
+.umx-c{flex:0 0 clamp(138px,38vw,190px);scroll-snap-align:start;text-decoration:none;color:#f2eee5;display:grid;gap:7px}
+.umx-c i{position:relative;display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#030303;box-shadow:inset 0 0 0 1px #2c2c2c;transition:transform .2s ease,box-shadow .2s ease}
+.umx-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.umx-c.s img{object-fit:contain;object-position:center;padding:8px;box-sizing:border-box}
+.umx-c i::after{content:attr(data-t);position:absolute;left:6px;top:6px;padding:3px 5px;border-radius:3px;background:#0b0b0bd0;font:700 8px/1 JBM,ui-monospace,monospace;letter-spacing:.12em;color:#f5d802}
+.umx-c.t i::after{color:#39d98a}
+.umx-c b{font:700 13px/1.15 JBM,ui-monospace,monospace;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.umx-c small{font:400 9px/1 JBM,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a8a86;margin-top:-3px}
+@media(hover:hover){.umx-c:hover i{transform:scale(1.04);box-shadow:inset 0 0 0 2px #f2eee5}}
+.umx-c:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
 </style>
 <div class="phone"><div class="scr">
   <section class="hero" data-home>
@@ -458,10 +475,9 @@ body{display:block;padding:0}
     <h1 class="h1 uma">U-<span>MA</span></h1>
     <p class="claim">Instrumentos y herramientas para hacer música.</p>
     <p class="tag">#norns #webapps #diy #opensource</p>
-    <div class="orow">
-      <a class="oled ho" id="ho" href="#norns" aria-label="Pantalla: abrir este script en Norns"><span class="ol"><span id="hol">Chordex 80</span></span><span class="os" id="hos">SCR 01</span><img class="shot" id="hoimg" alt="" width="512" height="256"><span class="shot txt" id="hotxt" hidden></span></a>
-      <div class="hc"><button class="cb play" id="hnext" aria-label="Siguiente script en la pantalla"><svg viewBox="0 0 24 24"><path d="M3 5v14l9-7zM12 5v14l9-7z"/></svg></button><span class="lb">NEXT</span></div>
-      <div class="hc"><button class="knob sm" id="hsel" data-sel="home" aria-label="Elegir script: girar o arrastrar" role="slider" aria-valuemin="1"></button><span class="lb" id="hsl">SCR 01</span></div>
+    <div class="umx" aria-label="Sintes y herramientas de U-MA, al azar">
+      <div class="umx-h"><b>Sintes y herramientas</b></div>
+      <div class="umx-r" id="umx"></div>
     </div>
   </section>
   <nav class="grid pads" id="pads" aria-label="Secciones" data-home>
@@ -516,6 +532,13 @@ const TOOLS=[
  {name:"Norns Sound Creator",kind:"Diseño de sonido",desc:"Explorá las posibilidades de sonido de la norns, ¡con motores que ni sabías que existían! Probalos, sumalos, restalos y llevate el código para tu script.",img:"../img/tool-nornssoundcreator.webp",href:"https://buenosairesfront.github.io/nornssoundcreator/",gh:"https://github.com/buenosairesfront/nornssoundcreator"}
 ];
 const NORNS=D.norns,WEB=D.web,DIY=D.diy;
+/* ---------- portada: carrusel con 10 al azar entre los sintes de norns y las herramientas ---------- */
+(()=>{const A=[...NORNS.map((x,j)=>({n:x.name,k:x.kind.split(" · ")[0],i:x.img,h:"#norns",t:"s",j})),...TOOLS.concat(WEB).map(x=>({n:x.name,k:x.kind.split(" · ")[0],i:x.img,h:x.href,t:"t"}))];
+ for(let i=A.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[A[i],A[j]]=[A[j],A[i]]}
+ const e=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),R=$("umx");
+ R.innerHTML=A.slice(0,10).map(x=>`<a class="umx-c ${x.t}" href="${e(x.h)}"${x.t==="s"?` data-n="${x.j}"`:' target="_blank" rel="noopener"'}><i data-t="${x.t==="s"?"NORNS":"WEB"}"><img src="${e(x.i)}" alt="" loading="lazy"></i><b>${e(x.n)}</b><small>${e(x.k)}</small></a>`).join("");
+ /* un sinte abre la vista Norns en ese script */
+ R.addEventListener("click",ev=>{const a=ev.target.closest("[data-n]");if(!a)return;ev.preventDefault();location.hash="norns";setTimeout(()=>selN(+a.dataset.n),60)})})();
 const pad2=n=>String(n).padStart(2,"0");
 const ghOf=it=>it.gh||(it.href&&it.href.includes("github.com")?it.href:null);
 
@@ -608,7 +631,7 @@ function openCat(k){
 }
 
 /* ---------- perillas: arrastrar, rueda o flechas para recorrer los scripts ---------- */
-function knobs(){document.querySelectorAll("[data-sel]").forEach(el=>{el.style.setProperty("--r",(-135+270*ni/(NORNS.length-1))+"deg");el.setAttribute("aria-valuenow",ni+1);el.setAttribute("aria-valuemax",NORNS.length)});$("hsl").textContent="SCR "+pad2(ni+1)}
+function knobs(){document.querySelectorAll("[data-sel]").forEach(el=>{el.style.setProperty("--r",(-135+270*ni/(NORNS.length-1))+"deg");el.setAttribute("aria-valuenow",ni+1);el.setAttribute("aria-valuemax",NORNS.length)});if($("hsl"))$("hsl").textContent="SCR "+pad2(ni+1)}
 document.querySelectorAll("[data-sel]").forEach(el=>{let y0=null,i0;
  el.addEventListener("pointerdown",e=>{y0=e.clientY;i0=ni;el.setPointerCapture(e.pointerId)});
  el.addEventListener("pointermove",e=>{if(y0==null)return;const j=Math.max(0,Math.min(NORNS.length-1,i0+Math.round((y0-e.clientY)/22)));if(j!==ni)selN(j)});
@@ -617,8 +640,8 @@ document.querySelectorAll("[data-sel]").forEach(el=>{let y0=null,i0;
  el.addEventListener("keydown",e=>{if(e.key==="ArrowUp"||e.key==="ArrowRight"){selN(ni+1);e.preventDefault()}if(e.key==="ArrowDown"||e.key==="ArrowLeft"){selN(ni-1);e.preventDefault()}})});
 
 /* ---------- portada: la pantalla muestra el script elegido ---------- */
-function home(){const it=NORNS[ni];$("hol").textContent=it.name+" · "+it.kind+" · tocá para abrir";$("hos").textContent="SCR "+pad2(ni+1);shot($("hoimg"),$("hotxt"),it)}
-$("hnext").onclick=()=>{selN(ni+1);const b=$("hnext");b.classList.add("lit");setTimeout(()=>b.classList.remove("lit"),200)};
+function home(){if(!$("hol"))return;const it=NORNS[ni];$("hol").textContent=it.name+" · "+it.kind+" · tocá para abrir";$("hos").textContent="SCR "+pad2(ni+1);shot($("hoimg"),$("hotxt"),it)}
+if($("hnext"))$("hnext").onclick=()=>{selN(ni+1);const b=$("hnext");b.classList.add("lit");setTimeout(()=>b.classList.remove("lit"),200)};
 
 /* ---------- pads: BUTTON abre la sección, PLAY los toca ---------- */
 let ctx;
